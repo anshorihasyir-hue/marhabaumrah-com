@@ -1,11 +1,10 @@
-<!-- test -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marhaba Umrah Service</title>
-<meta name="description" content="Menemani Tamu Allah di Setiap Langkah">
+<meta name="description" content="Menemani Tamu Allah di Setiap Langkah — Full Handling, Partial Handling, Sewa Transmitter, Umrah Private & MAPS">
 <meta property="og:title" content="Marhaba Umrah Service">
 <meta property="og:description" content="Menemani Tamu Allah di Setiap Langkah">
 <meta property="og:type" content="website">
@@ -15,812 +14,793 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Marhaba">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="icon" href="marhabaicon.webp" type="image/x-icon">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        :root {
-            --gold: #C9A84C;
-            --gold-light: #E8D5A3;
-            --dark: #1A1A1A;
-            --dark-green: #0F2B23;
-            --green: #1B4332;
-            --cream: #F9F6F0;
-            --white: #FFFFFF;
-            --gray-100: #F7F7F7;
-            --gray-200: #E8E8E8;
-            --gray-400: #999;
-            --gray-600: #666;
-            --gray-800: #333;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--white);
-            color: var(--dark);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-        .container {
-            width: 88%;
-            max-width: 1200px;
-            margin: auto;
-        }
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 20px;
-        }
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(30px, 4vw, 44px);
-            font-weight: 600;
-            color: var(--dark-green);
-            line-height: 1.25;
-            margin-bottom: 18px;
-        }
-        .section-subtitle {
-            color: var(--gray-600);
-            font-size: 16px;
-            max-width: 600px;
-            line-height: 1.8;
-        }
-        /* ==================== NAVBAR ==================== */
-        .navbar {
-            position: fixed;
-            width: 100%;
-            z-index: 1000;
-            padding: 0;
-        }
-        .navbar::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-        }
-        .nav-inner {
-            height: 72px;
+<style>
+    *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    :root {
+        --gold: #C9A84C;
+        --gold-light: #E8D5A3;
+        --dark: #1A1A1A;
+        --dark-green: #0F2B23;
+        --green: #1B4332;
+        --cream: #F9F6F0;
+        --white: #FFFFFF;
+        --gray-100: #F7F7F7;
+        --gray-200: #E8E8E8;
+        --gray-400: #999;
+        --gray-600: #666;
+        --gray-800: #333;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--white);
+        color: var(--dark);
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+    .container {
+        width: 88%;
+        max-width: 1200px;
+        margin: auto;
+    }
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 18px;
+    }
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 600;
+        color: var(--dark-green);
+        line-height: 1.25;
+        margin-bottom: 18px;
+    }
+    .section-subtitle {
+        color: var(--gray-600);
+        font-size: 16px;
+        max-width: 660px;
+        line-height: 1.8;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        padding: 0;
+    }
+    .navbar::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .nav-inner {
+        height: 72px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+    .nav-logo-icon img {
+        display: block;
+        height: 42px;
+        width: auto;
+    }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+    }
+    .nav-links a {
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--gray-600);
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+        position: relative;
+        white-space: nowrap;
+    }
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--gold);
+        transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+    .nav-links a:hover {
+        color: var(--dark);
+    }
+    .nav-cta {
+        padding: 10px 20px;
+        background: var(--gold);
+        color: white !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease !important;
+    }
+    .nav-cta::after {
+        display: none;
+    }
+    .nav-cta:hover {
+        background: #B8943F !important;
+        color: #fff !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(184, 148, 63, 0.25);
+    }
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 1001;
+    }
+    .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--dark);
+        transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ==================== MOBILE MENU ==================== */
+    .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s;
+    }
+    .mobile-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background: var(--dark-green);
+        z-index: 999;
+        padding: 100px 40px 40px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.active {
+        right: 0;
+    }
+    .mobile-menu a {
+        display: block;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: color 0.3s;
+    }
+    .mobile-menu a:hover {
+        color: var(--gold);
+    }
+    @media (max-width: 1080px) {
+        .hamburger {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-        .nav-logo-icon img {
-            display: block;
-            height: 42px;
-            width: auto;
-            filter: none;
-        }
-        .nav-logo-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--dark-green);
         }
         .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 36px;
-            list-style: none;
-        }
-        .nav-links a {
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 500;
-            color: var(--gray-600);
-            letter-spacing: 0.3px;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1.5px;
-            background: var(--gold);
-            transition: width 0.3s ease;
-        }
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        .nav-links a:hover {
-            color: var(--dark);
-        }
-        .nav-cta {
-            padding: 10px 24px;
-            background: var(--gold);
-            color: white !important;
-            font-size: 13px !important;
-            font-weight: 600 !important;
-            letter-spacing: 0.3px;
-            transition: all 0.3s ease !important;
-        }
-        .nav-cta::after {
             display: none;
         }
-        .nav-cta:hover {
-            background: #B8943F !important;
-            color: #fff !important;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(184, 148, 63, 0.25);
-        }
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 5px;
-            z-index: 1001;
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--dark);
-            transition: all 0.3s ease;
-        }
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(5px, -5px);
-        }
-        /* ==================== MOBILE MENU ==================== */
-        .mobile-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 998;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s;
-        }
-        .mobile-overlay.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-        .mobile-menu {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 300px;
-            height: 100vh;
-            background: var(--dark-green);
-            z-index: 999;
-            padding: 100px 40px 40px;
-            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .mobile-menu.active {
-            right: 0;
-        }
-        .mobile-menu a {
-            display: block;
-            color: rgba(255, 255, 255, 0.85);
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            transition: color 0.3s;
-        }
-        .mobile-menu a:hover {
-            color: var(--gold);
-        }
-        /* ==================== MOBILE NAV LINKS DROPDOWN (alternative, hidden on mobile) ==================== */
-        @media (max-width: 992px) {
-            .hamburger {
-                display: flex;
-            }
-            .nav-links {
-                display: none;
-            }
-        }
-        /* ==================== HERO ==================== */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            background: url("marhabahead.webp") center/cover no-repeat;
-        }
-        .hero-bg::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                135deg,
-                rgba(15, 43, 35, 0.88) 0%,
-                rgba(15, 43, 35, 0.65) 50%,
-                rgba(15, 43, 35, 0.5) 100%
-            );
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            padding: 120px 0 80px;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 18px;
-            background: rgba(201, 168, 76, 0.15);
-            border: 1px solid rgba(201, 168, 76, 0.3);
-            color: var(--gold-light);
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 30px;
-        }
-        .hero-badge i {
-            font-size: 10px;
-        }
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(38px, 6vw, 72px);
-            font-weight: 600;
-            color: white;
-            line-height: 1.15;
-            margin-bottom: 24px;
-            max-width: 750px;
-        }
-        .hero h1 em {
-            font-style: italic;
-            color: var(--gold-light);
-        }
-        .hero-desc {
-            color: rgba(255, 255, 255, 0.75);
-            font-size: 17px;
-            line-height: 1.8;
-            max-width: 560px;
-            margin-bottom: 40px;
-        }
-        .hero-desc strong {
-            color: var(--gold-light);
-            font-weight: 500;
-        }
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 36px;
-            background: var(--gold);
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            transition: all 0.3s;
-        }
-        .btn-primary:hover {
-            background: #B8943F;
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(201, 168, 76, 0.3);
-        }
-        .btn-ghost {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 36px;
-            background: transparent;
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            transition: all 0.3s;
-        }
-        .btn-ghost:hover {
-            border-color: rgba(255, 255, 255, 0.5);
-            background: rgba(255, 255, 255, 0.08);
-        }
-        .hero-scroll {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-decoration: none;
-        }
-        .hero-scroll .line {
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, var(--gold), transparent);
-            animation: scrollLine 2s ease-in-out infinite;
-        }
-        @keyframes scrollLine {
-            0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
-            50% { opacity: 1; transform: scaleY(1); }
-        }
-        /* ==================== WHY MARHABA ==================== */
-        .why-section {
-            padding: 110px 0;
-        }
-        .why-header {
-            text-align: center;
-            margin-bottom: 70px;
-        }
-        .why-header .section-subtitle {
-            margin: auto;
-        }
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-        .why-card {
-            padding: 44px 36px;
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .why-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--gold);
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-        }
-        .why-card:hover::before {
-            transform: scaleX(1);
-        }
-        .why-card:hover {
-            border-color: transparent;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-            transform: translateY(-6px);
-        }
-        .why-icon {
-            width: 56px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(201, 168, 76, 0.04));
-            color: var(--gold);
-            font-size: 22px;
-            margin-bottom: 24px;
-        }
-        .why-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--dark-green);
-            margin-bottom: 12px;
-        }
-        .why-card p {
-            color: var(--gray-600);
-            font-size: 14.5px;
-            line-height: 1.75;
-        }
-		/*==================== SERVICES ====================*/
-		.services-section{
-		padding:110px 0;
-		background:var(--cream);
-		}
-		.services-header{
-		text-align:center;
-		margin-bottom:70px;
-		}
-		.services-header .section-subtitle{
-		margin:auto;
-		max-width:700px;
-		}
-		.services-grid{
-		display:grid;
-		grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-		gap:28px;
-		}
-		.service-card{
-		background:white;
-		border:1px solid var(--gray-200);
-		padding:38px 32px;
-		transition:.35s;
-		position:relative;
-		overflow:hidden;
-		}
-		.service-card::before{
-		content:"";
-		position:absolute;
-		left:0;
-		top:0;
-		width:100%;
-		height:3px;
-		background:var(--gold);
-		transform:scaleX(0);
-		transition:.35s;
-		}
-		.service-card:hover{
-		transform:translateY(-8px);
-		box-shadow:0 18px 40px rgba(0,0,0,.08);
-		border-color:transparent;
-		}
-		.service-card:hover::before{
-		transform:scaleX(1);
-		}
-		.service-icon{
-		width:60px;
-		height:60px;
-		display:flex;
-		align-items:center;
-		justify-content:center;
-		background:linear-gradient(
-		135deg,
-		rgba(201,168,76,.15),
-		rgba(201,168,76,.05)
-		);
-		color:var(--gold);
-		font-size:24px;
-		margin-bottom:24px;
-		}
-		.service-card h3{
-		font-family:'Playfair Display',serif;
-		font-size:22px;
-		color:var(--dark-green);
-		margin-bottom:12px;
-		}
-		.service-card p{
-		font-size:14.5px;
-		color:var(--gray-600);
-		line-height:1.8;
-		}
-        /* ==================== DOKUMENTASI ==================== */
-        .docs-section {
-            padding: 110px 0;
-            background: var(--dark-green);
-            color: white;
-        }
-        .docs-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        .docs-header .section-title {
-            color: white;
-        }
-        .docs-header .section-subtitle {
-            color: rgba(255, 255, 255, 0.6);
-            margin: auto;
-        }
-        .docs-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: auto auto;
-            gap: 16px;
-        }
-        .doc-item {
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            aspect-ratio: 1;
-        }
-        .doc-item.tall {
-            grid-row: span 2;
-            aspect-ratio: auto;
-        }
-        .doc-item.wide {
-            grid-column: span 2;
-            aspect-ratio: 16/9;
-        }
-        .doc-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-        .doc-item:hover img {
-            transform: scale(1.08);
-        }
-        .doc-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(15, 43, 35, 0.85) 0%, transparent 60%);
-            display: flex;
-            align-items: flex-end;
-            padding: 24px;
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-        .doc-item:hover .doc-overlay {
-            opacity: 1;
-        }
-        .doc-overlay span {
-            color: white;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        .doc-overlay small {
-            display: block;
-            color: var(--gold-light);
-            font-size: 12px;
-            margin-top: 4px;
-        }
-        /* ==================== VISION ==================== */
-        .vision-section {
-            padding: 110px 0;
-            text-align: center;
-            background: var(--white);
-            position: relative;
-        }
-        .vision-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: var(--gold);
-        }
-        .vision-inner {
-            max-width: 750px;
-            margin: auto;
-        }
-        .vision-inner .section-title {
-            font-size: clamp(28px, 3.5vw, 40px);
-            margin-bottom: 24px;
-        }
-        .vision-inner p {
-            color: var(--gray-600);
-            font-size: 16px;
-            line-height: 1.85;
-            margin-bottom: 40px;
-        }
-        .btn-dark {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 36px;
-            background: var(--dark-green);
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        .btn-dark:hover {
-            background: var(--green);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(15, 43, 35, 0.25);
-        }
-        /* ==================== FOOTER ==================== */
-        footer {
-            padding: 80px 0 0;
-            background: var(--dark);
-            color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ==================== 1. PERKENALAN / HERO ==================== */
+    .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url("marhabahead.webp") center/cover no-repeat;
+    }
+    .hero-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            rgba(15, 43, 35, 0.9) 0%,
+            rgba(15, 43, 35, 0.7) 55%,
+            rgba(15, 43, 35, 0.55) 100%
+        );
+    }
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 120px 0 80px;
+        width: 100%;
+    }
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        background: rgba(201, 168, 76, 0.15);
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        color: var(--gold-light);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 26px;
+    }
+    .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(34px, 5.2vw, 62px);
+        font-weight: 600;
+        color: white;
+        line-height: 1.15;
+        margin-bottom: 20px;
+        max-width: 820px;
+    }
+    .hero h1 em {
+        font-style: italic;
+        color: var(--gold-light);
+    }
+    .hero-desc {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 680px;
+        margin-bottom: 36px;
+    }
+    .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 32px;
+        background: var(--gold);
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        transition: all 0.3s;
+    }
+    .btn-primary:hover {
+        background: #B8943F;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(201, 168, 76, 0.3);
+    }
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 32px;
+        background: transparent;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        border: 1.5px solid rgba(255, 255, 255, 0.25);
+        transition: all 0.3s;
+    }
+    .btn-ghost:hover {
+        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.08);
+    }
+    .hero-scroll {
+        position: absolute;
+        bottom: 36px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+    .hero-scroll .line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+        0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+        50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ==================== 2. MAPS SECTION ==================== */
+    .maps-section {
+        padding: 110px 0;
+        background: var(--white);
+    }
+    .maps-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 32px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+    }
+    .maps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+    .maps-card {
+        padding: 38px 32px;
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .maps-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+    .maps-card:hover::before {
+        transform: scaleX(1);
+    }
+    .maps-card:hover {
+        border-color: transparent;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        transform: translateY(-6px);
+    }
+    .maps-icon {
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(201, 168, 76, 0.05));
+        color: var(--gold);
+        font-size: 22px;
+        margin-bottom: 22px;
+    }
+    .maps-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+        font-weight: 600;
+        color: var(--dark-green);
+        margin-bottom: 12px;
+    }
+    .maps-card p {
+        color: var(--gray-600);
+        font-size: 14.5px;
+        line-height: 1.75;
+    }
+    .btn-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 30px;
+        background: var(--dark-green);
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+    .btn-dark:hover {
+        background: var(--green);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(15, 43, 35, 0.25);
+    }
+    .btn-gold-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        background: transparent;
+        color: var(--dark-green);
+        border: 1.5px solid var(--gold);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    .btn-gold-outline:hover {
+        background: var(--gold);
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+    /* ==================== 3. LAYANAN KAMI (2 LAYANAN + 2 CTA BANGUN BERSAMA) ==================== */
+    .services-section {
+        padding: 110px 0;
+        background: var(--cream);
+    }
+    .services-header {
+        text-align: center;
+        margin-bottom: 64px;
+    }
+    .services-header .section-subtitle {
+        margin: auto;
+    }
+    .services-two-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+    .service-feature-card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        padding: 44px 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.35s ease;
+    }
+    .service-feature-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transition: transform 0.35s ease;
+    }
+    .service-feature-card:hover::before {
+        transform: scaleX(1);
+    }
+    .service-feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+        border-color: transparent;
+    }
+    .service-icon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(201, 168, 76, 0.16), rgba(201, 168, 76, 0.05));
+        color: var(--gold);
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+    .service-feature-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        color: var(--dark-green);
+        margin-bottom: 14px;
+    }
+    .service-feature-card p {
+        font-size: 15px;
+        color: var(--gray-600);
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+    .service-points {
+        list-style: none;
+        margin-bottom: 32px;
+        border-top: 1px solid var(--gray-200);
+        padding-top: 18px;
+    }
+    .service-points li {
+        font-size: 14px;
+        color: var(--gray-800);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .service-points li i {
+        color: var(--gold);
+        font-size: 13px;
+    }
+    .service-cta-box {
+        background: var(--cream);
+        border-left: 3px solid var(--gold);
+        padding: 20px 22px;
+    }
+    .service-cta-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+    }
+    .service-cta-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--dark-green);
+        margin-bottom: 8px;
+    }
+    .service-cta-desc {
+        font-size: 13.5px !important;
+        color: var(--gray-600);
+        line-height: 1.65 !important;
+        margin-bottom: 16px !important;
+    }
+
+    /* ==================== 4. TESTIMONI (FOTO PROFIL DI DALAM KONTAINER) ==================== */
+    .testimonials-section {
+        padding: 110px 0;
+        background: var(--dark-green);
+        color: white;
+    }
+    .testimonials-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    .testimonials-header .section-title {
+        color: white;
+    }
+    .testimonials-header .section-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        margin: auto;
+    }
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+    .testimonial-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(232, 213, 163, 0.18);
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .testimonial-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+    .testimonial-profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+    .testimonial-avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--gold);
+        background: var(--green);
+        flex-shrink: 0;
+    }
+    .testimonial-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .testimonial-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--gold-light);
+        line-height: 1.3;
+        margin-bottom: 3px;
+    }
+    .testimonial-role {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.45;
+    }
+    .testimonial-quote {
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.9);
+        font-style: italic;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 18px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+        padding: 80px 0 0;
+        background: var(--dark);
+        color: rgba(255, 255, 255, 0.6);
+    }
+    .footer-top {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+        gap: 44px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-brand p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-top: 16px;
+        max-width: 320px;
+    }
+    .footer-brand-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: white;
+    }
+    .footer-col h4 {
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+    .footer-col ul {
+        list-style: none;
+    }
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+        color: rgba(255, 255, 255, 0.55);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+    .footer-col ul li a:hover {
+        color: var(--gold);
+    }
+    .sosmed-col ul li i {
+        margin-right: 8px;
+        color: var(--gold);
+        width: 16px;
+        text-align: center;
+    }
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 28px 0;
+        font-size: 13px;
+    }
+    .footer-bottom a {
+        color: var(--gold);
+        text-decoration: none;
+    }
+
+    /* ==================== SCROLL REVEAL ==================== */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+        .maps-grid,
+        .testimonials-grid {
+            grid-template-columns: repeat(2, 1fr);
         }
         .footer-top {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-            gap: 50px;
-            padding-bottom: 60px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
         }
-        .footer-brand p {
-            font-size: 14px;
-            line-height: 1.8;
-            margin-top: 16px;
-            max-width: 300px;
+    }
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: clamp(32px, 8vw, 46px);
         }
-        .footer-brand-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            font-weight: 600;
-            color: white;
+        .hero-actions {
+            flex-direction: column;
         }
-        .footer-col h4 {
-            color: white;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-        .footer-col ul {
-            list-style: none;
-        }
-        .footer-col ul li {
-            margin-bottom: 10px;
-        }
-        .footer-col ul li a {
-            color: rgba(255, 255, 255, 0.55);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-        .footer-col ul li a:hover {
-            color: var(--gold);
-        }
-        .social-row {
-            display: flex;
-            gap: 12px;
-            margin-top: 24px;
-        }
-        .social-row a {
-            display: flex;
-            align-items: center;
+        .btn-primary, .btn-ghost, .btn-dark, .btn-gold-outline {
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.6);
-            text-decoration: none;
-            transition: all 0.3s;
-            font-size: 15px;
         }
-        .social-row a:hover {
-            background: var(--gold);
-            color: white;
-            transform: translateY(-2px);
+        .services-two-grid,
+        .maps-grid,
+        .testimonials-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
         }
-        .sosmed-col ul li i {
-            margin-right: 8px;
-            color: var(--gold);
-            width: 16px;
-            text-align: center;
+        .service-feature-card,
+        .maps-card,
+        .testimonial-card {
+            padding: 28px 24px;
+        }
+        .footer-top {
+            grid-template-columns: 1fr;
+            gap: 32px;
         }
         .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 28px 0;
-            font-size: 13px;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
         }
-        .footer-bottom a {
-            color: var(--gold);
-            text-decoration: none;
+        .maps-section,
+        .services-section,
+        .testimonials-section {
+            padding: 80px 0;
         }
-        /* ==================== SCROLL REVEAL ==================== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        .hero-scroll {
+            display: none;
         }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+    }
+    @media (max-width: 480px) {
+        .container {
+            width: 90%;
         }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-        /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 1024px) {
-            .why-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .private-grid {
-                gap: 50px;
-            }
-            .footer-top {
-                grid-template-columns: 1fr 1fr;
-                gap: 40px;
-            }
-        }
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: clamp(32px, 8vw, 48px);
-            }
-            .hero-actions {
-                flex-direction: column;
-            }
-            .btn-primary, .btn-ghost {
-                justify-content: center;
-            }
-            .why-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .why-card {
-                padding: 32px 28px;
-            }
-            .private-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            .private-content {
-                padding-right: 0;
-            }
-            .private-image {
-                aspect-ratio: 16/10;
-            }
-            .works-timeline {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            .works-timeline::before {
-                display: none;
-            }
-            .docs-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .doc-item.wide {
-                grid-column: span: 2;
-            }
-            .doc-item.tall {
-                grid-row: span 1;
-                aspect-ratio: 1;
-            }
-            .footer-top {
-                grid-template-columns: 1fr;
-                gap: 36px;
-            }
-            .footer-bottom {
-                flex-direction: column;
-                gap: 8px;
-                text-align: center;
-            }
-            section, .why-section, .private-section, .works-section, .docs-section, .vision-section {
-                padding: 80px 0;
-            }
-            .hero-scroll {
-                display: none;
-            }
-        }
-        @media (max-width: 480px) {
-            .container {
-                width: 90%;
-            }
-            .docs-grid {
-                grid-template-columns: 1fr;
-            }
-            .doc-item.wide {
-                grid-column: span 1;
-            }
-        }
-    </style>
+    }
+</style>
 </head>
 <body>
     <!-- Navigation -->
@@ -832,11 +812,12 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a href="#about">Kenapa Marhaba</a></li>
-                <li><a href="#services">Layanan Kami</a></li>
-                <li><a href="#docs">Dokumentasi</a></li>
-                <li><a href="https://marhabaumrah.com/handling-form">Ground Handling</a></li>
-                <li><a href="#umrah" class="nav-cta">Kontak Kami</a></li>
+                <li><a href="#perkenalan">Perkenalan</a></li>
+                <li><a href="#maps">MAPS</a></li>
+                <li><a href="#layanan">Layanan Kami</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener">Portal MAPS</a></li>
+                <li><a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener" class="nav-cta">Request Ground Handling</a></li>
             </ul>
             <div class="hamburger" id="hamburger">
                 <span></span>
@@ -845,182 +826,188 @@
             </div>
         </div>
     </nav>
-    <!-- Mobile Overlay -->
+
+    <!-- Mobile Overlay & Menu -->
     <div class="mobile-overlay" id="mobileOverlay"></div>
-    <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="#about" class="mobile-link">Kenapa Marhaba</a>
-        <a href="#services" class="mobile-link">Layanan Kami</a>
-        <a href="#docs" class="mobile-link">Dokumentasi</a>
-        <a href="https://marhabaumrah.com/handling-form">Ground Handling</a>
-        <a href="#umrah" class="mobile-link" style="color: var(--gold); border: none; margin-top: 16px;">Kontak Kami</a>
+        <a href="#perkenalan" class="mobile-link">Perkenalan</a>
+        <a href="#maps" class="mobile-link">MAPS</a>
+        <a href="#layanan" class="mobile-link">Layanan Kami</a>
+        <a href="#testimoni" class="mobile-link">Testimoni</a>
+        <a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener" class="mobile-link">Portal MAPS</a>
+        <a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener" class="mobile-link" style="color: var(--gold); border: none; margin-top: 16px;">Ground Handling</a>
     </div>
-    <!-- Hero Section -->
-    <section class="hero">
+
+    <!-- 1. SEGMEN PERKENALAN -->
+    <section class="hero" id="perkenalan">
         <div class="hero-bg"></div>
         <div class="container hero-content">
             <div class="hero-badge">Marhaba Umrah Service</div>
-            <h1>Menemani Tamu Allah<br>di <em>Setiap Langkah</em></h1>
-            <p class="hero-desc">Marhaba menghadirkan layanan umrah yang lebih personal melalui <strong>paket umrah, ground handling, muthawif</strong>, hingga berbagai kebutuhan operasional di Arab Saudi.</p>
+            <h1>Ground Handling,<br>Transmitter &amp; <em>Umrah Private</em></h1>
+            <p class="hero-desc">Layanan operasional umrah dan perjalanan ibadah yang terstruktur untuk travel maupun jamaah—mulai dari penanganan bagasi dan lapangan, perangkat audio ibadah, hingga pendampingan umrah private yang personal.</p>
             <div class="hero-actions">
-                <a href="#about" class="btn-primary">Pelajari Lebih Lanjut <i class="fas fa-arrow-right" style="font-size:12px;"></i></a>
-                <a href="#docs" class="btn-ghost"><i class="fas fa-play" style="font-size:11px;"></i> Potret Perjalanan Kami</a>
+                <a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener" class="btn-primary">
+                    Request Ground Handling <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+                </a>
+                <a href="#layanan" class="btn-ghost">
+                    Lihat Layanan Kami
+                </a>
             </div>
         </div>
-        <a href="#about" class="hero-scroll">
+        <a href="#maps" class="hero-scroll" aria-label="Gulir ke MAPS">
             <span class="line"></span>
         </a>
     </section>
-    <!-- Why Marhaba Section -->
-    <section class="why-section" id="about">
+
+    <!-- 2. SEGMEN MAPS -->
+    <section class="maps-section" id="maps">
         <div class="container">
-            <div class="why-header reveal">
-                <div class="section-label">Kenapa Marhaba</div>
-                <h2 class="section-title">Kami Hadir</h2>
-                <p class="section-subtitle">Setiap tamu Allah memiliki perjalanan yang berbeda. Karena itu setiap keberangkatan kami perlakukan dengan lebih personal, transparan dan eksklusif. Kami percaya pengalaman ibadah yang baik dimulai jauh sebelum jamaah tiba di Tanah Suci.</p>
+            <div class="maps-top reveal">
+                <div>
+                    <div class="section-label">MAPS &bull; Marhaba Assisted Pilgrimage System</div>
+                    <h2 class="section-title">Program Umrah yang Terpantau<br>di Setiap Langkah</h2>
+                    <p class="section-subtitle">Sistem terintegrasi untuk ground handling Marhaba: jamaah cukup memasukkan nomor paspor dan format DDMM tanggal-bulan lahir tanpa instal aplikasi, sementara tim pembimbing dan travel memantau status keberangkatan, pembagian kamar, serta jejak koper secara langsung.</p>
+                </div>
+                <a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener" class="btn-dark">
+                    Buka MAPS <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i>
+                </a>
             </div>
-            <div class="why-grid">
-                <div class="why-card reveal reveal-delay-1">
-                    <div class="why-icon"><i class="fas fa-user-shield"></i></div>
-                    <h3>Solusi Umrah Menyeluruh</h3>
-                    <p>Setiap keberangkatan umrah, jadwal perjalanan dan jumlah pax dibuat berdasarkan kebutuhan jamaah.</p>
+            <div class="maps-grid">
+                <div class="maps-card reveal reveal-delay-1">
+                    <div class="maps-icon"><i class="fas fa-route"></i></div>
+                    <h3>Jadwal &amp; Status Jamaah</h3>
+                    <p>Informasi keberangkatan, titik kumpul bandara, itinerary harian, dan progres persiapan tampil jelas di portal jamaah sehingga pertanyaan berulang di grup berkurang.</p>
                 </div>
-                <div class="why-card reveal reveal-delay-2">
-                    <div class="why-icon"><i class="fas fa-house-chimney"></i></div>
-                    <h3>Bimbingan Maksimal</h3>
-                    <p>Tim kami datang langsung ke rumah calon jamaah agar seluruh keluarga dapat berdiskusi dengan nyaman.</p>
+                <div class="maps-card reveal reveal-delay-2">
+                    <div class="maps-icon"><i class="fas fa-bed"></i></div>
+                    <h3>Pembagian Kamar &amp; Portal Pembimbing</h3>
+                    <p>Pembagian kamar Makkah dan Madinah terkelola dari manifest hingga input lapangan, terhubung dengan Portal Lapangan Pembimbing untuk memantau jamaah dan agenda harian.</p>
                 </div>
-                <div class="why-card reveal reveal-delay-3">
-                    <div class="why-icon"><i class="fas fa-scale-balanced"></i></div>
-                    <h3>Transparansi Harga</h3>
-                    <p>Seluruh komponen biaya dijelaskan secara terbuka. Marhaba memperoleh service fee secara transparan kepada jamaah.</p>
-                </div>	
+                <div class="maps-card reveal reveal-delay-3">
+                    <div class="maps-icon"><i class="fas fa-suitcase-rolling"></i></div>
+                    <h3>Lacak Handling Koper</h3>
+                    <p>Setiap koper diberi stiker dan dipindai per tahapan—dari serah terima bandara, loading, lobi hotel, hingga depan kamar—dengan catatan waktu dan petugas yang jelas.</p>
+                </div>
             </div>
         </div>
     </section>
-    <!-- Private Umrah Section -->
-    <section class="services-section" id="services">
-		<div class="container">
-			<div class="services-header reveal">
-				<div class="section-label">
-				Layanan Kami
-				</div>
-				<h2 class="section-title">
-				Semua Kebutuhan Umrah<br>
-				 dalam Satu Tempat
-				</h2>
-				<p class="section-subtitle">
-				Marhaba menghadirkan berbagai layanan yang dapat digunakan secara terpisah maupun dikombinasikan sesuai kebutuhan jamaah maupun travel.
-				</p>
-			</div>
-			<div class="services-grid">
-				<div class="service-card reveal reveal-delay-1">
-					<div class="service-icon">
-					<i class="fas fa-kaaba"></i>
-					</div>
-					<h3>Paket Umrah</h3>
-					<p>
-					Bangun paket umrah sesuai kebutuhan Anda. Tentukan sendiri maskapai, hotel, durasi, hingga itinerary perjalanan.
-					</p>
-				</div>
-				<div class="service-card reveal reveal-delay-2">
-					<div class="service-icon">
-					<i class="fas fa-microphone"></i>
-					</div>
-					<h3>Audio Transmitter</h3>
-					<p>
-					Penyewaan audio transmitter berkualitas tinggi agar penyampaian materi muthawif tetap jelas selama ibadah maupun city tour.
-					</p>
-				</div>
-				<div class="service-card reveal reveal-delay-3">
-					<div class="service-icon">
-					<i class="fas fa-handshake"></i>
-					</div>
-					<h3>Ground Handling</h3>
-					<p>
-					Ground handling profesional untuk travel umrah Indonesia mulai dari penjemputan, check-in & out hotel, transportasi hingga koordinasi operasional.
-					</p>
-				</div>
-				<div class="service-card reveal">
-					<div class="service-icon">
-					<i class="fas fa-user-tie"></i>
-					</div>
-					<h3>Muthawif</h3>
-					<p>
-					Pendamping ibadah berpengalaman yang siap menemani jamaah selama perjalanan umrah dengan pelayanan profesional.
-					</p>
-				</div>
-			</div>            
-		</div>
-	</section>
-    <!-- Dokumentasi Section -->
-    <section class="docs-section" id="docs">
+
+    <!-- 3. SEGMEN LAYANAN KAMI (2 LAYANAN + 2 CTA BANGUN BERSAMA) -->
+    <section class="services-section" id="layanan">
         <div class="container">
-            <div class="docs-header reveal">
-                <div class="section-label">Galeri</div>
-                <h2 class="section-title">Potret Perjalanan</h2>
-                <p class="section-subtitle">Momen-momen berkesan yang kami abadikan dari setiap perjalanan umrah private bersama keluarga jamaah.</p>
+            <div class="services-header reveal">
+                <div class="section-label" style="justify-content: center;">Layanan Kami</div>
+                <h2 class="section-title">Ground Handling &amp; Umrah Private</h2>
+                <p class="section-subtitle">Dua fokus layanan utama kami untuk mendukung operasional travel penyelenggara maupun perjalanan ibadah keluarga yang lebih personal.</p>
             </div>
-            <div class="docs-grid reveal">
-                <div class="doc-item">
-                    <img src="marhabadocs1.webp">
-                    <div class="doc-overlay">
-                        <div>
-                            <span>Prosesi Ihram</span>
-                            <small>1446 H</small>
-                        </div>
+            <div class="services-two-grid">
+                <!-- Layanan 1: Ground Handling -->
+                <div class="service-feature-card reveal reveal-delay-1">
+                    <div>
+                        <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Ground Handling</h3>
+                        <p>Dukungan operasional lapangan dan perangkat pendukung perjalanan untuk travel umrah, mencakup Full Handling (8 titik penanganan hingga depan kamar), Partial Handling (check-in &amp; check-out hotel dari manifest), serta Sewa Transmitter.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check"></i> Full Handling &amp; Partial Handling terintegrasi MAPS</li>
+                            <li><i class="fas fa-check"></i> Sewa Transmitter untuk bimbingan ibadah &amp; city tour</li>
+                            <li><i class="fas fa-check"></i> Koordinasi bagasi, hotel, dan operasional lapangan</li>
+                        </ul>
+                    </div>
+                    <div class="service-cta-box">
+                        <div class="service-cta-label">Bangun Bersama</div>
+                        <div class="service-cta-title">Bangun Bersama Operasional Handling Travel Anda</div>
+                        <p class="service-cta-desc">Ajukan kebutuhan Full Handling, Partial Handling, maupun Sewa Transmitter langsung melalui formulir resmi kami.</p>
+                        <a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener" class="btn-dark">
+                            Request Ground Handling <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="doc-item">
-                    <img src="marhabadocs2.webp">
-                    <div class="doc-overlay">
-                        <div>
-                            <span>Prosesi Thawaf</span>
-                            <small>1446 H</small>
-                        </div>
+
+                <!-- Layanan 2: Umrah Private -->
+                <div class="service-feature-card reveal reveal-delay-2">
+                    <div>
+                        <div class="service-icon"><i class="fas fa-kaaba"></i></div>
+                        <h3>Umrah Private</h3>
+                        <p>Perjalanan umrah yang dirancang khusus sesuai kebutuhan keluarga atau rombongan private—mulai dari pilihan jadwal, durasi, akomodasi, hingga pendampingan ibadah yang terarah dan transparan.</p>
+                        <ul class="service-points">
+                            <li><i class="fas fa-check"></i> Rencana perjalanan &amp; kebutuhan pax disesuaikan</li>
+                            <li><i class="fas fa-check"></i> Pendampingan muthawif &amp; koordinasi perjalanan</li>
+                            <li><i class="fas fa-check"></i> Rincian biaya terbuka dan komunikatif</li>
+                        </ul>
                     </div>
-                </div>
-                <div class="doc-item">
-                    <img src="marhabadocs3.webp">
-                    <div class="doc-overlay">
-                        <div>
-                            <span>City Tour Mekkah</span>
-                            <small>1447 H</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="doc-item">
-                    <img src="marhabadocs4.webp">
-                    <div class="doc-overlay">
-                        <div>
-                            <span>City Tour Thaif</span>
-                            <small>1447 H</small>
-                        </div>
+                    <div class="service-cta-box">
+                        <div class="service-cta-label">Bangun Bersama</div>
+                        <div class="service-cta-title">Bangun Bersama Program Umrah Impian Anda</div>
+                        <p class="service-cta-desc">Diskusikan rencana keberangkatan, jadwal, dan kebutuhan khusus keluarga Anda bersama tim Marhaba.</p>
+                        <a href="https://wa.me/628211505052" target="_blank" rel="noopener" class="btn-gold-outline">
+                            Diskusikan Umrah Private <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- Vision Section -->
-    <section class="vision-section" id="umrah">
+
+    <!-- 4. SEGMEN TESTIMONI -->
+    <section class="testimonials-section" id="testimoni">
         <div class="container">
-            <div class="vision-inner reveal">
-                <div class="section-label" style="justify-content: center;">Mari Bangun Perjalanan Umrah yang Tepat</div>
-                <h2 class="section-title">Bangun Bersama<br>Program Umrah Impian Anda</h2>
-                <p>Kami membangun kepercayaan melalui pelayanan yang personal, transparan, dan penuh pendampingan. Karena setiap tamu Allah berhak mendapatkan perjalanan yang dirancang khusus dan spesial.</p>
-                <a href="https://wa.me/628211505052" target="blank" class="btn-dark">Diskusikan Kebutuhan Umrah Anda<i class="fas fa-arrow-right" style="font-size:12px;"></i></a>
+            <div class="testimonials-header reveal">
+                <div class="section-label" style="justify-content: center;">Testimoni</div>
+                <h2 class="section-title">Cerita &amp; Kepercayaan Klien</h2>
+                <p class="section-subtitle">Pengalaman langsung pengguna layanan sewa transmitter, jamaah umrah private, dan pendamping perjalanan bersama Marhaba.</p>
+            </div>
+            <div class="testimonials-grid">
+                <!-- Testimoni 1: Ustadz Ilmi (Sewa Transmitter) -->
+                <article class="testimonial-card reveal reveal-delay-1">
+                    <div>
+                        <div class="testimonial-profile">
+                            <div class="testimonial-avatar">
+                                <img src="marhabadocs1.webp" alt="Foto Profil Ustadz Ilmi">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Ustadz Ilmi</div>
+                                <div class="testimonial-role">Klien Sewa Transmitter</div>
+                            </div>
+                        </div>
+                        <p class="testimonial-quote">&ldquo;Siapp ustdz alhamdulillah lancar semua inshaAllah sudah saya rekomendasikan ke tf untuk sewa transmitter. Kebetulan travel ini sering sewa.&rdquo;</p>
+                    </div>
+                </article>
+
+                <!-- Testimoni 2: Bapak Effendy & Istri (Umrah Private) -->
+                <article class="testimonial-card reveal reveal-delay-2">
+                    <div>
+                        <div class="testimonial-profile">
+                            <div class="testimonial-avatar">
+                                <img src="marhabadocs2.webp" alt="Foto Profil Bapak Effendy dan Istri">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Bapak Effendy &amp; Istri</div>
+                                <div class="testimonial-role">Jamaah Umrah Private &bull; 12 OKT '26</div>
+                            </div>
+                        </div>
+                        <p class="testimonial-quote">&ldquo;Waalaikum sallam ww, alhamdulillah, perjalanan dari kedatangan sampai kepulangan, semua berjalan lancar sesuai dengan rencana, hanya sedikit kondisi penerbangan saya mau pulang, namun, setelah itu kami kembali ke Indonesia berjalan lancar, alhamdulillah.&rdquo;</p>
+                    </div>
+                </article>
+
+                <!-- Testimoni 3: Dari Video (Teks) -->
+                <article class="testimonial-card reveal reveal-delay-3">
+                    <div>
+                        <div class="testimonial-profile">
+                            <div class="testimonial-avatar">
+                                <img src="marhabadocs3.webp" alt="Foto Profil Testimoni Perjalanan Umrah 14 Hari">
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Ibu Meylany</div>
+                                <div class="testimonial-role">Jamaah Umrah Private &bull; 12 OKT '26</div>
+                            </div>
+                        </div>
+                        <p class="testimonial-quote">&ldquo;Alhamdulillah, kita sudah selesai melakukan semua prosesi umrah walaupun suara masih serak-serak basah, tapi semua lancar. Kita pergi 14 hari total. Semua smooth, lancar, hanya beberapa kali kendala-kendala, pihak Marhaba ikut serta bersama kita untuk menyelesaikan masalah. Insya Allah kita pakai Marhaba lagi.&rdquo;</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
-    <section class="vision-section" id="handling">
-        <div class="container">
-            <div class="vision-inner reveal">
-                <div class="section-label" style="justify-content: center;">Ground Handling</div>
-                <p>Request layanan kami menjadi lebih mudah dengan Portal Ground Handling Marhaba.</p>
-				<a href="https://marhabaumrah.com/handling-form" target="blank" class="btn-dark">Portal Ground Handling Marhaba<i class="fas fa-arrow-right" style="font-size:12px;"></i></a>
-            </div>
-        </div>
-	</section>
+
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1029,16 +1016,25 @@
                     <div class="footer-brand-name">Marhaba</div>
                     <p>Menemani Tamu Allah di Setiap Langkah.</p>
                 </div>
+                <div class="footer-col">
+                    <h4>Tautan Utama</h4>
+                    <ul>
+                        <li><a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener">MAPS</a></li>
+                        <li><a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener">Ground Handling</a></li>
+                        <li><a href="#layanan">Layanan Kami</a></li>
+                        <li><a href="#testimoni">Testimoni</a></li>
+                    </ul>
+                </div>
                 <div class="footer-col sosmed-col">
                     <h4>Sosial Media</h4>
                     <ul>
-                        <li><a href="https://instagram.com/marhabaumrah" target="blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://instagram.com/marhabaumrah" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a></li>
                     </ul>
                 </div>
-                <div class="footer-col">
+                <div class="footer-col sosmed-col">
                     <h4>Kontak</h4>
                     <ul>
-                        <li><a href="https://wa.me/628211505052" target="blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                        <li><a href="https://wa.me/628211505052" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
@@ -1048,22 +1044,24 @@
             </div>
         </div>
     </footer>
+
     <script>
-        // Mobile menu toggle
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
         const mobileOverlay = document.getElementById('mobileOverlay');
         const mobileLinks = document.querySelectorAll('.mobile-link');
+
         function toggleMenu() {
             hamburger.classList.toggle('active');
             mobileMenu.classList.toggle('active');
             mobileOverlay.classList.toggle('active');
             document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
         }
+
         hamburger.addEventListener('click', toggleMenu);
         mobileOverlay.addEventListener('click', toggleMenu);
         mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
-        // Scroll reveal
+
         const reveals = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
