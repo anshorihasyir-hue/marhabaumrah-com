@@ -1087,6 +1087,10 @@ function fillSub() {
   const selectedCat = $("cat").value;
   const selectedProd = $("prod").value;
   const rows = DB.filter(r => r.cat === selectedCat && r.prod === selectedProd);
+  const subLabel = $("subWrap").querySelector("label");
+  if (subLabel) {
+    subLabel.textContent = selectedCat === "HOTEL" ? "Tipe kamar" : "Layanan / rute";
+  }
   $("subWrap").style.display = isTiered() ? "none" : "block";
   $("sub").innerHTML = rows.map((r, i) => `<option value="${i}">${esc(r.sub)}</option>`).join("");
   refresh();
