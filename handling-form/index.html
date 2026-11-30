@@ -1,264 +1,830 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marhaba Handling Form — Marhaba Umrah Service</title>
-<meta name="description" content="Pesan ground handling, check-in/out hotel dan transportasi umrah bersama Marhaba.">
+<meta name="description" content="Pesan ground handling, check-in/out hotel, hotel, dan transportasi umrah bersama Marhaba.">
 <meta property="og:title" content="Marhaba Handling Portal">
-<meta property="og:description" content="Pesan ground handling, check-in/out hotel dan transportasi umrah bersama Marhaba.">
+<meta property="og:description" content="Pesan ground handling, check-in/out hotel, hotel, dan transportasi umrah bersama Marhaba.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://marhabaumrah.com/handling-form">
 <meta property="og:image" content="https://marhabaumrah.com/preview.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Marhaba">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="icon" href="https://marhabaumrah.com/marhabaicon.webp" type="image/x-icon">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --gold: #C9A84C;
-  --gold-light: #E8D5A3;
-  --dark: #1A1A1A;
-  --dark-green: #0F2B23;
-  --green: #1B4332;
-  --cream: #F9F6F0;
-  --white: #FFFFFF;
-  --gray-200: #E8E8E8;
-  --gray-400: #999;
-  --gray-600: #666;
-  --danger: #B3402F;
+    *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    :root {
+        --gold: #C9A84C;
+        --gold-light: #E8D5A3;
+        --dark: #1A1A1A;
+        --dark-green: #0F2B23;
+        --green: #1B4332;
+        --cream: #F9F6F0;
+        --white: #FFFFFF;
+        --gray-100: #F7F7F7;
+        --gray-200: #E8E8E8;
+        --gray-400: #999;
+        --gray-600: #666;
+        --gray-800: #333;
+        --danger: #B3402F;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+    .container {
+        width: 88%;
+        max-width: 1200px;
+        margin: auto;
+    }
 
-}
-html { scroll-behavior: smooth; }
-body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--dark); line-height: 1.7; overflow-x: hidden; }
-.container { width: 88%; max-width: 1200px; margin: auto; }
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 0;
+    }
+    .navbar::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .nav-inner {
+        height: 72px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+    .nav-logo-icon img {
+        display: block;
+        height: 42px;
+        width: auto;
+    }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+    }
+    .nav-links a {
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--gray-600);
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+        position: relative;
+        white-space: nowrap;
+    }
+    .nav-links a:not(.nav-cta)::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--gold);
+        transition: width 0.3s ease;
+    }
+    .nav-links a:not(.nav-cta):hover::after,
+    .nav-links a:not(.nav-cta).active::after {
+        width: 100%;
+    }
+    .nav-links a:not(.nav-cta):hover,
+    .nav-links a:not(.nav-cta).active {
+        color: var(--dark);
+    }
+    .nav-cta {
+        padding: 10px 20px;
+        background: var(--gold);
+        color: var(--white) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease !important;
+    }
+    .nav-cta:hover {
+        background: #B8943F !important;
+        color: var(--white) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(184, 148, 63, 0.25);
+    }
 
-/* ==================== NAVBAR ==================== */
-.navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; }
-.navbar::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.06); }
-.nav-inner { height: 72px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
-.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-logo-icon img { display: block; height: 42px; width: auto; }
-.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-.nav-links a { text-decoration: none; font-size: 13.5px; font-weight: 500; color: var(--gray-600); letter-spacing: 0.3px; transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; position: relative; }
-.nav-links a:not(.nav-cta)::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s ease; }
-.nav-links a:not(.nav-cta):hover::after, .nav-links a:not(.nav-cta).active::after { width: 100%; }
-.nav-links a:not(.nav-cta):hover, .nav-links a:not(.nav-cta).active { color: var(--dark); }
-.nav-cta { padding: 10px 24px; background: var(--gold); color: var(--white); font-size: 13px; font-weight: 600; letter-spacing: 0.3px; }
-.nav-cta:hover { background: #B8943F; color: var(--white); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,148,63,0.25); }
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 1001;
+        background: none;
+        border: 0;
+    }
+    .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--dark);
+        transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
 
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; z-index: 1001; background: none; border: 0; }
-.hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); transition: all 0.3s ease; }
-.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-.hamburger.active span:nth-child(2) { opacity: 0; }
-.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    /* ==================== MOBILE MENU ==================== */
+    .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+    }
+    .mobile-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background: var(--dark-green);
+        z-index: 999;
+        padding: 100px 40px 40px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.active {
+        right: 0;
+    }
+    .mobile-menu a {
+        display: block;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: color 0.3s ease;
+    }
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+        color: var(--gold);
+    }
+    .mobile-menu a.mobile-cta {
+        color: var(--gold);
+        border-bottom: 0;
+        margin-top: 16px;
+    }
+    @media (max-width: 1080px) {
+        .hamburger {
+            display: flex;
+        }
+        .nav-links {
+            display: none;
+        }
+    }
 
-.mobile-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
-.mobile-overlay.active { opacity: 1; pointer-events: all; }
-.mobile-menu { position: fixed; top: 0; right: -100%; width: 300px; height: 100vh; background: var(--dark-green); z-index: 999; padding: 100px 40px 40px; transition: right 0.4s cubic-bezier(0.4,0,0.2,1); }
-.mobile-menu.active { right: 0; }
-.mobile-menu a { display: block; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 16px; font-weight: 500; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.3s ease; }
-.mobile-menu a:hover, .mobile-menu a.active { color: var(--gold); }
-.mobile-menu a.mobile-cta { color: var(--gold); border-bottom: 0; margin-top: 16px; }
+    /* ==================== HERO ==================== */
+    .hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url("https://marhabaumrah.com/marhabahead.webp") center/cover no-repeat;
+        background-color: var(--dark-green);
+    }
+    .hero-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            rgba(15, 43, 35, 0.9) 0%,
+            rgba(15, 43, 35, 0.7) 55%,
+            rgba(15, 43, 35, 0.55) 100%
+        );
+    }
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 150px 0 130px;
+        width: 100%;
+    }
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        background: rgba(201, 168, 76, 0.15);
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        color: var(--gold-light);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 26px;
+    }
+    .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(34px, 5.2vw, 60px);
+        font-weight: 600;
+        color: var(--white);
+        line-height: 1.15;
+        margin-bottom: 20px;
+        max-width: 760px;
+    }
+    .hero h1 em {
+        font-style: italic;
+        color: var(--gold-light);
+    }
+    .hero-desc {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 600px;
+    }
 
-@media (max-width: 992px) {
-  .hamburger { display: flex; }
-  .nav-links { display: none; }
-}
+    /* ==================== MAIN & CARDS ==================== */
+    main {
+        margin-top: -64px;
+        position: relative;
+        z-index: 2;
+        padding-bottom: 110px;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 28px;
+        align-items: start;
+    }
+    @media (max-width: 900px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }
 
-/* ==================== HERO ==================== */
-.hero { position: relative; display: flex; align-items: center; overflow: hidden; }
-.hero-bg { position: absolute; inset: 0; background: url("https://marhabaumrah.com/marhabahead.webp") center/cover no-repeat; background-color: var(--dark-green); }
-.hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,43,35,0.88) 0%, rgba(15,43,35,0.65) 50%, rgba(15,43,35,0.5) 100%); }
-.hero-content { position: relative; z-index: 2; padding: 150px 0 130px; }
-.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; }
-.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 5vw, 60px); font-weight: 600; color: var(--white); line-height: 1.15; margin-bottom: 24px; max-width: 750px; }
-.hero h1 em { font-style: italic; color: var(--gold-light); }
-.hero-desc { color: rgba(255,255,255,0.75); font-size: 17px; line-height: 1.8; max-width: 580px; }
+    .card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        padding: 38px 36px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+        margin-bottom: 28px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gold);
+    }
+    .card:hover {
+        box-shadow: 0 24px 65px rgba(0, 0, 0, 0.09);
+    }
+    .card h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--dark-green);
+        line-height: 1.25;
+        margin-bottom: 6px;
+    }
+    .card .sub {
+        color: var(--gray-600);
+        font-size: 14.5px;
+        line-height: 1.75;
+        margin: 0 0 24px;
+    }
+    .step {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, rgba(201, 168, 76, 0.18), rgba(201, 168, 76, 0.06));
+        color: var(--gold);
+        font: 700 15px 'Playfair Display', serif;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        vertical-align: middle;
+    }
 
-/* ==================== MAIN & CARDS ==================== */
-main { margin-top: -64px; position: relative; z-index: 2; padding-bottom: 100px; }
-.grid { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: start; }
-@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    @media (max-width: 600px) {
+        .row {
+            grid-template-columns: 1fr;
+        }
+        .card {
+            padding: 30px 24px;
+        }
+    }
 
-.card { background: var(--white); border: 1px solid var(--gray-200); padding: 38px 36px; box-shadow: 0 20px 60px rgba(0,0,0,0.08); margin-bottom: 28px; position: relative; overflow: hidden; }
-.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
-.card h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--dark-green); line-height: 1.25; margin-bottom: 6px; }
-.card .sub { color: var(--gray-600); font-size: 14.5px; line-height: 1.75; margin: 0 0 24px; }
-.step { display: inline-flex; width: 34px; height: 34px; background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(201,168,76,0.06)); color: var(--gold); font: 700 15px 'Playfair Display', serif; align-items: center; justify-content: center; margin-right: 12px; vertical-align: middle; }
+    label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--dark-green);
+        margin: 0 0 8px;
+    }
+    .f {
+        margin-bottom: 18px;
+    }
+    input, select, textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 13px 14px;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        color: var(--dark);
+        border-radius: 0;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.18);
+    }
+    textarea {
+        min-height: 96px;
+        resize: vertical;
+    }
+    .hint {
+        font-size: 12.5px;
+        color: var(--gray-600);
+        margin-top: 6px;
+    }
 
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 600px) {
-  .row { grid-template-columns: 1fr; }
-  .card { padding: 30px 24px; }
-}
+    input[type="date"] {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        min-height: 48px;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        padding: 8px;
+        transform: scale(1.2);
+    }
 
-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--dark-green); margin: 0 0 8px; }
-.f { margin-bottom: 18px; }
-input, select, textarea { width: 100%; font: inherit; font-size: 15px; padding: 13px 14px; border: 1px solid var(--gray-200); background: var(--white); color: var(--dark); border-radius: 0; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.18); }
-textarea { min-height: 96px; resize: vertical; }
-.hint { font-size: 12.5px; color: var(--gray-600); margin-top: 6px; }
+    .pricebox {
+        background: var(--cream);
+        border-left: 3px solid var(--gold);
+        padding: 15px 18px;
+        font-size: 14px;
+        margin: 6px 0 20px;
+        color: var(--dark-green);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .pricebox b {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        font-weight: 600;
+    }
 
-input[type="date"] { appearance: none; -webkit-appearance: none; -moz-appearance: none; min-height: 48px; }
-input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; padding: 8px; transform: scale(1.2); }
+    /* ==================== BUTTONS ==================== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        padding: 16px 32px;
+        font: 500 14px 'Inter', sans-serif;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 0;
+    }
+    .btn.gold {
+        background: var(--gold);
+        color: var(--white);
+    }
+    .btn.gold:hover {
+        background: #B8943F;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(201, 168, 76, 0.3);
+    }
+    .btn.wa {
+        background: var(--dark-green);
+        color: var(--white);
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 14px;
+    }
+    .btn.wa i {
+        color: var(--gold);
+        font-size: 17px;
+    }
+    .btn.wa:hover {
+        background: var(--green);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(15, 43, 35, 0.25);
+    }
 
-.pricebox { background: rgba(201,168,76,0.1); border-left: 3px solid var(--gold); padding: 14px 16px; font-size: 14px; margin: 6px 0 20px; color: var(--dark-green); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.pricebox b { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; }
+    /* ==================== ORDER SUMMARY ==================== */
+    .aside {
+        position: sticky;
+        top: 92px;
+    }
+    @media (max-width: 900px) {
+        .aside {
+            position: static;
+        }
+    }
 
-/* ==================== BUTTONS ==================== */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; padding: 16px 36px; font: 500 14px 'Inter', sans-serif; letter-spacing: 0.3px; cursor: pointer; transition: all 0.3s ease; border-radius: 0; }
-.btn.gold { background: var(--gold); color: var(--white); }
-.btn.gold:hover { background: #B8943F; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,168,76,0.3); }
-.btn.wa { background: var(--dark-green); color: var(--white); width: 100%; padding: 17px; font-size: 14px; }
-.btn.wa svg { color: var(--gold); }
-.btn.wa:hover { background: var(--green); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(15,43,35,0.25); }
+    .cur {
+        display: flex;
+        gap: 6px;
+        background: var(--cream);
+        padding: 4px;
+        margin-bottom: 18px;
+        border: 1px solid var(--gray-200);
+    }
+    .cur button {
+        flex: 1;
+        border: 0;
+        background: transparent;
+        padding: 8px;
+        font: 600 12.5px 'Inter', sans-serif;
+        letter-spacing: 1px;
+        color: var(--gray-600);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .cur button:hover {
+        color: var(--dark-green);
+    }
+    .cur button.on {
+        background: var(--dark-green);
+        color: var(--white);
+    }
 
-/* ==================== ORDER SUMMARY ==================== */
-.aside { position: sticky; top: 92px; }
-@media (max-width: 900px) { .aside { position: static; } }
+    .empty {
+        color: var(--gray-400);
+        font-size: 14px;
+        text-align: center;
+        padding: 22px 6px;
+        border: 1px dashed var(--gray-200);
+    }
+    .item {
+        border-bottom: 1px solid var(--gray-200);
+        padding: 14px 28px 14px 0;
+        position: relative;
+    }
+    .item:last-child {
+        border-bottom: 0;
+    }
+    .item .t {
+        font-weight: 600;
+        font-size: 14.5px;
+        color: var(--dark-green);
+    }
+    .item .d {
+        font-size: 13px;
+        color: var(--gray-600);
+    }
+    .item .p {
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 2px;
+        color: var(--dark);
+    }
+    .item button {
+        position: absolute;
+        right: 0;
+        top: 12px;
+        border: 0;
+        background: none;
+        color: var(--danger);
+        font-size: 20px;
+        cursor: pointer;
+        line-height: 1;
+        transition: transform 0.3s ease;
+    }
+    .item button:hover {
+        transform: scale(1.2);
+    }
 
-.cur { display: flex; gap: 6px; background: var(--cream); padding: 4px; margin-bottom: 18px; border: 1px solid var(--gray-200); }
-.cur button { flex: 1; border: 0; background: transparent; padding: 8px; font: 600 12.5px 'Inter', sans-serif; letter-spacing: 1px; color: var(--gray-600); cursor: pointer; transition: all 0.3s ease; }
-.cur button:hover { color: var(--dark-green); }
-.cur button.on { background: var(--dark-green); color: var(--white); }
+    .total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 2px solid var(--gold);
+        margin-top: 12px;
+        padding-top: 14px;
+    }
+    .total span {
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--dark-green);
+    }
+    .total b {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--dark-green);
+    }
+    .alt {
+        font-size: 12.5px;
+        color: var(--gray-600);
+        text-align: right;
+        margin-bottom: 20px;
+    }
+    .note {
+        font-size: 12.5px;
+        color: var(--gray-600);
+        margin-top: 14px;
+        text-align: center;
+    }
+    .sync {
+        font-size: 12px;
+        color: var(--gray-600);
+        margin-top: 10px;
+    }
+    .err {
+        color: var(--danger);
+        font-size: 13px;
+        margin-top: 8px;
+        min-height: 18px;
+    }
 
-.empty { color: var(--gray-400); font-size: 14px; text-align: center; padding: 22px 6px; border: 1px dashed var(--gray-200); }
-.item { border-bottom: 1px solid var(--gray-200); padding: 14px 28px 14px 0; position: relative; }
-.item:last-child { border-bottom: 0; }
-.item .t { font-weight: 600; font-size: 14.5px; color: var(--dark-green); }
-.item .d { font-size: 13px; color: var(--gray-600); }
-.item .p { font-weight: 600; font-size: 14px; margin-top: 2px; color: var(--dark); }
-.item button { position: absolute; right: 0; top: 12px; border: 0; background: none; color: var(--danger); font-size: 20px; cursor: pointer; line-height: 1; transition: transform 0.3s ease; }
-.item button:hover { transform: scale(1.2); }
+    /* ==================== FOOTER ==================== */
+    footer {
+        padding: 80px 0 0;
+        background: var(--dark);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+    }
+    .footer-top {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+        gap: 44px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-brand p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-top: 16px;
+        max-width: 320px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+    .footer-brand-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--white);
+    }
+    .footer-col h4 {
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+    .footer-col ul {
+        list-style: none;
+    }
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+        color: rgba(255, 255, 255, 0.55);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s ease;
+    }
+    .footer-col ul li a:hover {
+        color: var(--gold);
+    }
+    .sosmed-col ul li i {
+        margin-right: 8px;
+        color: var(--gold);
+        width: 16px;
+        text-align: center;
+    }
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 28px 0;
+        font-size: 13px;
+    }
+    .footer-bottom a {
+        color: var(--gold);
+        text-decoration: none;
+    }
 
-.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--gold); margin-top: 12px; padding-top: 14px; }
-.total span { font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--dark-green); }
-.total b { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--dark-green); }
-.alt { font-size: 12.5px; color: var(--gray-600); text-align: right; margin-bottom: 20px; }
-.note { font-size: 12.5px; color: var(--gray-600); margin-top: 14px; text-align: center; }
-.sync { font-size: 12px; color: var(--gray-600); margin-top: 10px; }
-.err { color: var(--danger); font-size: 13px; margin-top: 8px; min-height: 18px; }
+    /* ==================== SCROLL REVEAL ==================== */
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
 
-/* ==================== FOOTER ==================== */
-footer { padding: 80px 0 0; background: var(--dark); color: rgba(255,255,255,0.6); text-align: left; font-size: 14px; }
-.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.footer-brand p { font-size: 14px; line-height: 1.8; margin-top: 16px; max-width: 300px; color: rgba(255,255,255,0.6); }
-.footer-brand-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--white); margin: 0; }
-.footer-col h4 { color: var(--white); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
-.footer-col ul { list-style: none; }
-.footer-col ul li { margin-bottom: 10px; }
-.footer-col ul li a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 14px; transition: color 0.3s ease; }
-.footer-col ul li a:hover { color: var(--gold); }
-.sosmed-col ul li i { margin-right: 8px; color: var(--gold); width: 16px; text-align: center; }
-.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; font-size: 13px; }
-.footer-bottom a { color: var(--gold); text-decoration: none; }
-
-@media (max-width: 1024px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; } }
-@media (max-width: 768px) {
-  .hero h1 { font-size: clamp(30px, 8vw, 44px); }
-  .hero-content { padding: 130px 0 110px; }
-  .footer-top { grid-template-columns: 1fr; gap: 36px; }
-  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
-}
-@media (max-width: 480px) { .container { width: 90%; } }
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+        .footer-top {
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+        }
+    }
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: clamp(30px, 8vw, 44px);
+        }
+        .hero-content {
+            padding: 130px 0 110px;
+        }
+        .footer-top {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        .footer-bottom {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+    @media (max-width: 480px) {
+        .container {
+            width: 90%;
+        }
+    }
 </style>
 </head>
 <body>
 
-<!-- Navigation -->
-<nav class="navbar" id="navbar" aria-label="Navigasi Utama">
-  <div class="container nav-inner">
-    <a href="https://marhabaumrah.com" class="nav-logo">
-      <div class="nav-logo-icon"><img src="https://marhabaumrah.com/marhabalogo.webp" alt="Marhaba Logo"></div>
-    </a>
-    <ul class="nav-links">
-      <li><a href="https://marhabaumrah.com" class="nav-cta">Kembali ke Beranda</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" type="button" aria-label="Buka atau tutup menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="mobile-overlay" id="mobileOverlay"></div>
-<div class="mobile-menu" id="mobileMenu" aria-label="Menu Mobile">
-  <a href="https://marhabaumrah.com" class="mobile-link mobile-cta">Kembali ke Beranda</a>
-</div>
-
-<!-- Hero -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="container hero-content">
-    <div class="hero-badge">Portal Ground Handling</div>
-    <h1>Pesan Layanan <em>Ground Handling</em> dengan Mudah</h1>
-    <p class="hero-desc">Pilih layanan, jumlah jamaah, dan jadwal. Estimasi biaya dihitung otomatis, lalu pesanan Anda langsung terkirim lewat WhatsApp ke tim Marhaba.</p>
-  </div>
-</section>
-
-<main>
-  <div class="container grid">
-    <div>
-      <section class="card">
-        <h2><span class="step">1</span>Data Pemesan</h2>
-        <p class="sub">Informasi untuk kami hubungi kembali.</p>
-        <div class="row">
-          <div class="f"><label for="nama">Nama lengkap *</label><input id="nama" placeholder="Nama Anda"></div>
-          <div class="f"><label for="wa">No. WhatsApp *</label><input id="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" aria-label="Navigasi Utama">
+        <div class="container nav-inner">
+            <a href="https://marhabaumrah.com" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <img src="https://marhabaumrah.com/marhabalogo.webp" alt="Marhaba Logo">
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a>
+            </ul>
+            <button class="hamburger" id="hamburger" type="button" aria-label="Buka atau tutup menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
-        <div class="row">
-          <div class="f"><label for="travel">Nama travel / grup</label><input id="travel" placeholder="Opsional"></div>
-          <div class="f"><label for="tiba">Tanggal tiba di Arab Saudi</label><input id="tiba" type="date"></div>
-        </div>
-      </section>
+    </nav>
 
-      <section class="card">
-        <h2><span class="step">2</span>Pilih Layanan</h2>
-        <p class="sub">Tambahkan satu atau beberapa layanan ke pesanan Anda.</p>
-        <div class="row">
-          <div class="f"><label for="cat">Kategori</label><select id="cat"></select></div>
-          <div class="f"><label for="prod">Produk</label><select id="prod"></select></div>
-        </div>
-        <div class="row">
-          <div class="f" id="subWrap"><label for="sub">Layanan / rute</label><select id="sub"></select></div>
-          <div class="f"><label for="qty" id="qtyLabel">Jumlah</label><input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric"><div class="hint" id="qtyHint"></div></div>
-        </div>
-        <div class="f"><label for="itemNote">Tanggal / jam / keterangan layanan</label><input id="itemNote" placeholder="Contoh: 12 Desember 2026, 14.00 WSA, Hotel Anjum"></div>
-        <div class="pricebox"><span id="pbLabel">Harga</span><b id="pbVal">-</b></div>
-        <button class="btn gold" id="add" type="button">+ Tambah ke Pesanan</button>
-        <div class="err" id="err1"></div>
-        <div class="sync" id="sync"></div>
-      </section>
-
-      <section class="card">
-        <h2><span class="step">3</span>Catatan Tambahan</h2>
-        <p class="sub">Opsional, misalnya detail penerbangan, hotel, atau permintaan khusus.</p>
-        <div class="f"><textarea id="catatan" placeholder="Tulis catatan Anda di sini"></textarea></div>
-      </section>
+    <!-- Mobile Overlay & Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu" aria-label="Menu Mobile">
+        <a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a>
     </div>
 
-    <aside class="aside">
-      <section class="card">
-        <h2>Ringkasan Pesanan</h2>
-        <p class="sub">Estimasi biaya sesuai database harga Marhaba.</p>
-        <div class="cur" id="cur"></div>
-        <div id="items"></div>
-        <div class="total"><span>Estimasi Total</span><b id="grand">-</b></div>
-        <div class="alt" id="alt"></div>
-        <button class="btn wa" id="send" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 12 23.8h0A11.8 11.8 0 0 0 20.5 3.5zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 1 1 8.4 4.7zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.6.9 3.5.7a3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3z"/></svg>
-          Kirim Pesanan via WhatsApp
-        </button>
-        <div class="err" id="err2"></div>
-        <p class="note">Harga bersifat estimasi dan akan dikonfirmasi oleh tim Marhaba.</p>
-      </section>
-    </aside>
-  </div>
-</main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">Portal Ground Handling</div>
+            <h1>Pesan Layanan <em>Ground Handling</em> dengan Mudah</h1>
+            <p class="hero-desc">Pilih layanan, jumlah jamaah, dan jadwal. Estimasi biaya dihitung otomatis, lalu pesanan Anda langsung terkirim lewat WhatsApp ke tim Marhaba.</p>
+        </div>
+    </section>
 
+    <main>
+        <div class="container grid">
+            <div>
+                <section class="card reveal">
+                    <h2><span class="step">1</span>Data Pemesan</h2>
+                    <p class="sub">Informasi untuk kami hubungi kembali.</p>
+                    <div class="row">
+                        <div class="f"><label for="nama">Nama lengkap *</label><input id="nama" placeholder="Nama Anda"></div>
+                        <div class="f"><label for="wa">No. WhatsApp *</label><input id="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+                    </div>
+                    <div class="row">
+                        <div class="f"><label for="travel">Nama travel / grup</label><input id="travel" placeholder="Opsional"></div>
+                        <div class="f"><label for="tiba">Tanggal tiba di Arab Saudi</label><input id="tiba" type="date"></div>
+                    </div>
+                </section>
+
+                <section class="card reveal reveal-delay-1">
+                    <h2><span class="step">2</span>Pilih Layanan</h2>
+                    <p class="sub">Tambahkan satu atau beberapa layanan ke pesanan Anda.</p>
+                    <div class="row">
+                        <div class="f"><label for="cat">Kategori</label><select id="cat"></select></div>
+                        <div class="f"><label for="prod">Produk</label><select id="prod"></select></div>
+                    </div>
+                    <div class="row">
+                        <div class="f" id="subWrap"><label for="sub">Layanan / rute</label><select id="sub"></select></div>
+                        <div class="f">
+                            <label for="qty" id="qtyLabel">Jumlah</label>
+                            <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+                            <div class="hint" id="qtyHint"></div>
+                        </div>
+                    </div>
+                    <div class="f"><label for="itemNote">Tanggal / jam / keterangan layanan</label><input id="itemNote" placeholder="Contoh: 12 Desember 2026, 14.00 WSA, Hotel Anjum"></div>
+                    <div class="pricebox"><span id="pbLabel">Harga</span><b id="pbVal">-</b></div>
+                    <button class="btn gold" id="add" type="button">
+                        <i class="fas fa-plus" style="font-size:12px;"></i> Tambah ke Pesanan
+                    </button>
+                    <div class="err" id="err1"></div>
+                    <div class="sync" id="sync"></div>
+                </section>
+
+                <section class="card reveal reveal-delay-2">
+                    <h2><span class="step">3</span>Catatan Tambahan</h2>
+                    <p class="sub">Opsional, misalnya detail penerbangan, hotel, atau permintaan khusus.</p>
+                    <div class="f"><textarea id="catatan" placeholder="Tulis catatan Anda di sini"></textarea></div>
+                </section>
+            </div>
+
+            <aside class="aside">
+                <section class="card reveal reveal-delay-1">
+                    <h2>Ringkasan Pesanan</h2>
+                    <p class="sub">Estimasi biaya sesuai database harga Marhaba.</p>
+                    <div class="cur" id="cur"></div>
+                    <div id="items"></div>
+                    <div class="total"><span>Estimasi Total</span><b id="grand">-</b></div>
+                    <div class="alt" id="alt"></div>
+                    <button class="btn wa" id="send" type="button">
+                        <i class="fab fa-whatsapp"></i> Kirim Pesanan via WhatsApp
+                    </button>
+                    <div class="err" id="err2"></div>
+                    <p class="note">Harga bersifat estimasi dan akan dikonfirmasi oleh tim Marhaba.</p>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-top">
@@ -270,9 +836,9 @@ footer { padding: 80px 0 0; background: var(--dark); color: rgba(255,255,255,0.6
                     <h4>Tautan Utama</h4>
                     <ul>
                         <li><a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener">MAPS</a></li>
-                        <li><a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener">Ground Handling</a></li>
-                        <li><a href="#layanan">Layanan Kami</a></li>
-                        <li><a href="#testimoni">Testimoni</a></li>
+                        <li><a href="https://marhabaumrah.com/handling-form">Ground Handling</a></li>
+                        <li><a href="https://marhabaumrah.com/#layanan">Layanan Kami</a></li>
+                        <li><a href="https://marhabaumrah.com/#testimoni">Testimoni</a></li>
                     </ul>
                 </div>
                 <div class="footer-col sosmed-col">
@@ -290,7 +856,7 @@ footer { padding: 80px 0 0; background: var(--dark); color: rgba(255,255,255,0.6
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 Marhaba Umrah Service. All Rights Reserved.</span>
-                <span><a href="https://anshorihasyir.my.canva.site" target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition hover:text-cream">Designed &amp; Developed by Hasyir</a></span>
+                <span><a href="https://anshorihasyir.my.canva.site" target="_blank" rel="noopener">Designed &amp; Developed by Hasyir</a></span>
             </div>
         </div>
     </footer>
@@ -298,44 +864,48 @@ footer { padding: 80px 0 0; background: var(--dark); color: rgba(255,255,255,0.6
 <script>
 const WA_NUMBER = "628211505052";
 const SHEET_ID = "1r-b3tWIuCVptdROmqFk3-js9ejFuqtFnLRaGI-Bgnl4";
-const SAR_USD = 3.75, SAR_IDR = 4900;
+const SAR_USD = 3.75;
+const SAR_IDR = 4900;
 
 /* Data cadangan internal */
 const EMBED = [
-  ["FULL HANDLING", "Ekonomi", "1 PAX", 1125.0, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "2 PAX", 562.5, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "3 PAX", 375.0, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "4 PAX", 337.5, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "5-9 PAX", 300.0, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "10-14 PAX", 262.5, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "15-19 PAX", 225.0, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "20-24 PAX", 187.5, "/pax"],
-  ["FULL HANDLING", "Ekonomi", "25++ PAX", 150.0, "/pax"],
-  ["FULL HANDLING", "Reguler", "1 PAX", 1500.0, "/pax"],
-  ["FULL HANDLING", "Reguler", "2 PAX", 750.0, "/pax"],
-  ["FULL HANDLING", "Reguler", "3 PAX", 562.5, "/pax"],
-  ["FULL HANDLING", "Reguler", "4 PAX", 412.5, "/pax"],
-  ["FULL HANDLING", "Reguler", "5-9 PAX", 375.0, "/pax"],
-  ["FULL HANDLING", "Reguler", "10-14 PAX", 337.5, "/pax"],
-  ["FULL HANDLING", "Reguler", "15-19 PAX", 300.0, "/pax"],
-  ["FULL HANDLING", "Reguler", "20-24 PAX", 262.5, "/pax"],
-  ["FULL HANDLING", "Reguler", "25++ PAX", 225.0, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "1 PAX", 1875.0, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "2 PAX", 937.5, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "3 PAX", 750.0, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "4 PAX", 562.5, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "5-9 PAX", 487.5, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "10-14 PAX", 412.5, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "15-19 PAX", 337.5, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "20-24 PAX", 300.0, "/pax"],
-  ["FULL HANDLING", "Eksklusif", "25++ PAX", 262.5, "/pax"],
-  ["TRANSMITTER", "SEWA HARIAN", "1-19 UNIT", 10, "/unit"],
-  ["TRANSMITTER", "SEWA HARIAN", "20-50 UNIT", 7, "/unit"],
-  ["TRANSMITTER", "SEWA HARIAN", "51-99 UNIT", 6, "/unit"],
-  ["TRANSMITTER", "SEWA HARIAN", "100++ UNIT", 5, "/unit"],
-  ["CHECK-IN/OUT", "Check-in & Out", "Check-in Only", 100, "/group atau hotel"],
-  ["CHECK-IN/OUT", "Check-in & Out", "Check-out Only", 100, "/group atau hotel"],
-  ["CHECK-IN/OUT", "Check-in & Out", "Check-in + Out", 150, "/group atau hotel"],
+  ["FULL HANDLING", "Ekonomi", "1 PAX", 4087.5, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "2 PAX", 1837.5, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "3 PAX", 1275.0, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "4 PAX", 900.0, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "5-9 PAX", 712.5, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "10-14 PAX", 348.75, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "15-19 PAX", 273.75, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "20-24 PAX", 236.25, "/pax"],
+  ["FULL HANDLING", "Ekonomi", "25++ PAX", 217.5, "/pax"],
+  ["FULL HANDLING", "Reguler", "1 PAX", 4125.0, "/pax"],
+  ["FULL HANDLING", "Reguler", "2 PAX", 1875.0, "/pax"],
+  ["FULL HANDLING", "Reguler", "3 PAX", 1312.5, "/pax"],
+  ["FULL HANDLING", "Reguler", "4 PAX", 937.5, "/pax"],
+  ["FULL HANDLING", "Reguler", "5-9 PAX", 750.0, "/pax"],
+  ["FULL HANDLING", "Reguler", "10-14 PAX", 386.25, "/pax"],
+  ["FULL HANDLING", "Reguler", "15-19 PAX", 311.25, "/pax"],
+  ["FULL HANDLING", "Reguler", "20-24 PAX", 273.75, "/pax"],
+  ["FULL HANDLING", "Reguler", "25++ PAX", 255.0, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "1 PAX", 5325.0, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "2 PAX", 2062.5, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "3 PAX", 1462.5, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "4 PAX", 1087.5, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "5-9 PAX", 900.0, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "10-14 PAX", 498.75, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "15-19 PAX", 423.75, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "20-24 PAX", 386.25, "/pax"],
+  ["FULL HANDLING", "Eksklusif", "25++ PAX", 367.5, "/pax"],
+  ["TRANSMITTER", "Sewa Per-Event", "1-19 PAX", 8, "/unit"],
+  ["TRANSMITTER", "Sewa Per-Event", "20-50 PAX", 7, "/unit"],
+  ["TRANSMITTER", "Sewa Per-Event", "51-99 PAX", 6, "/unit"],
+  ["TRANSMITTER", "Sewa Per-Event", "100++ PAX", 5, "/unit"],
+  ["CHECK-IN/OUT", "Grup Kecil 1-4 Kamar", "Check-in Only", 150, "/group atau hotel"],
+  ["CHECK-IN/OUT", "Grup Kecil 1-4 Kamar", "Check-out Only", 100, "/group atau hotel"],
+  ["CHECK-IN/OUT", "Grup Kecil 1-4 Kamar", "Check-in + Out", 250, "/group atau hotel"],
+  ["CHECK-IN/OUT", "Grup Besar 5++ Kamar", "Check-in Only", 150, "/group atau hotel"],
+  ["CHECK-IN/OUT", "Grup Besar 5++ Kamar", "Check-out Only", 100, "/group atau hotel"],
+  ["CHECK-IN/OUT", "Grup Besar 5++ Kamar", "Check-in + Out", 250, "/group atau hotel"],
   ["TRANSPORT", "HIACE", "Jeddah - Jeddah Airport", 250, "/vehicle"],
   ["TRANSPORT", "HIACE", "Jeddah Airport - Jeddah", 250, "/vehicle"],
   ["TRANSPORT", "HIACE", "Mekkah - Jeddah", 400, "/vehicle"],
@@ -406,10 +976,32 @@ const EMBED = [
   ["TRANSPORT", "BUS", "City Tour Madinah", 450, "/vehicle"],
   ["TRANSPORT", "BUS", "Madinah - Madinah Train", 350, "/vehicle"],
   ["TRANSPORT", "BUS", "Mekkah - Mekkah Train", 350, "/vehicle"],
-  ["TRANSPORT", "BUS", "Full Package", 3200, "/vehicle"],
-  ["TRANSPORT", "BUS", "Full Package + Thaif", 3800, "/vehicle"],
-  ["MUTHAWIF", "MUTHAWIF", "Full Pendamping", 250, "/muthawif"],
-  ["VISA", "VISA", "VISA", 450, "/visa"],
+  ["TRANSPORT", "BUS", "Full Package", 3000, "/vehicle"],
+  ["TRANSPORT", "BUS", "Full Package + Thaif", 3600, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Jeddah - Jeddah Airport", 250, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Jeddah Airport - Jeddah", 250, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Mekkah - Jeddah", 400, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Jeddah - Mekkah", 400, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Mekkah - Thaif", 450, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Thaif - Mekkah", 450, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Mekkah - Madinah", 900, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Madinah - Mekkah", 900, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Jeddah - Madinah", 900, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Madinah - Jeddah", 900, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Madinah Airport - Madinah", 350, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Madinah - Madinah Airport", 350, "/vehicle"],
+  ["TRANSPORT", "COASTER", "City Tour Mekkah", 450, "/vehicle"],
+  ["TRANSPORT", "COASTER", "City Tour Madinah", 450, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Madinah - Madinah Train", 350, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Mekkah - Mekkah Train", 350, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Full Package", 3000, "/vehicle"],
+  ["TRANSPORT", "COASTER", "Full Package + Thaif", 3600, "/vehicle"],
+  ["MUTHAWIF", "Muthawif", "Full Pendamping", 350, "/hari"],
+  ["MUTHAWIF", "Muthawif", "Pengantaran Only", 350, "/hari"],
+  ["VISA", "Visa", "Visa Only", 468.75, "/pax"],
+  ["VISA", "Visa", "Visa + Raudhah", 506.25, "/pax"],
+  ["VISA", "Visa", "Visa + Bus", 506.25, "/pax"],
+  ["VISA", "Visa", "Visa + Bus + Raudhah", 562.50, "/pax"]
 ];
 
 const mk = r => ({
@@ -434,7 +1026,7 @@ const money = (r, c = cur) => c === "IDR"
   : c === "SAR"
     ? "SAR " + nf.format(+r.sar.toFixed(2))
     : "USD " + nf.format(+r.usd.toFixed(2));
-const totalOf = c => items.reduce((a, i) => ({
+const totalOf = () => items.reduce((a, i) => ({
   idr: a.idr + i.row.idr * i.qty,
   sar: a.sar + i.row.sar * i.qty,
   usd: a.usd + i.row.usd * i.qty
@@ -456,22 +1048,25 @@ function tierMatch(sub, n) {
 
 function unitText(row) {
   if (!row) return "pax";
+  const u = row.unit.toLowerCase();
   if (row.cat === "CHECK-IN/OUT") return "grup/hotel";
-  if (row.unit.includes("vehicle")) return "kendaraan";
-  if (row.unit.includes("muthawif")) return "hari";
-  if (row.unit.includes("visa")) return "pax";
-  if (row.unit.includes("unit")) return "unit";
+  if (u.includes("malam") || u.includes("night")) return "malam";
+  if (u.includes("hari") || u.includes("muthawif")) return "hari";
+  if (u.includes("vehicle")) return "kendaraan";
+  if (u.includes("unit")) return "unit";
+  if (u.includes("visa") || u.includes("pax")) return "pax";
   return "pax";
 }
 
 function quantityLabel(row) {
   if (!row) return "Jumlah";
+  const u = row.unit.toLowerCase();
   if (row.cat === "FULL HANDLING") return "Jumlah jamaah (pax)";
   if (row.cat === "TRANSMITTER") return "Jumlah unit transmitter";
   if (row.cat === "CHECK-IN/OUT") return "Jumlah grup / hotel";
-  if (row.unit.includes("vehicle")) return "Jumlah kendaraan";
-  if (row.unit.includes("muthawif")) return "Jumlah hari";
-  if (row.unit.includes("visa")) return "Jumlah jamaah (pax)";
+  if (u.includes("malam") || u.includes("night")) return "Jumlah malam";
+  if (u.includes("hari") || u.includes("muthawif")) return "Jumlah hari";
+  if (u.includes("vehicle")) return "Jumlah kendaraan";
   return "Jumlah jamaah (pax)";
 }
 
@@ -518,9 +1113,11 @@ function refresh() {
   $("qtyLabel").textContent = quantityLabel(row);
   $("qtyHint").textContent = row.cat === "CHECK-IN/OUT"
     ? "Isi jumlah grup atau hotel yang membutuhkan layanan check-in / check-out."
-    : tiered
-      ? (row.cat === "TRANSMITTER" ? "Harga otomatis menyesuaikan jumlah unit: " : "Paket otomatis berdasarkan jumlah jamaah: ") + row.sub
-      : "";
+    : row.unit.toLowerCase().includes("malam")
+      ? "Isi jumlah malam menginap untuk hotel yang dipilih."
+      : tiered
+        ? (row.cat === "TRANSMITTER" ? "Harga otomatis menyesuaikan jumlah unit: " : "Paket otomatis berdasarkan jumlah jamaah: ") + row.sub
+        : "";
 
   const u = unitText(row);
   $("pbLabel").textContent = `${money(row)} ${row.unit.trim()} × ${qty} ${u}`;
@@ -544,6 +1141,7 @@ function formatItemTitle(r) {
   if (r.cat === "TRANSMITTER") return `Transmitter · ${r.prod}`;
   if (r.cat === "TRANSPORT") return `${r.prod} · ${r.sub}`;
   if (r.cat === "CHECK-IN/OUT") return `Check-in / Check-out · ${r.sub}`;
+  if (r.cat === "HOTEL") return `Hotel · ${r.prod} (${r.sub})`;
   return r.sub;
 }
 
@@ -643,7 +1241,9 @@ $("send").onclick = () => {
           ? `Transport ${r.prod}: ${r.sub}`
           : r.cat === "CHECK-IN/OUT"
             ? `Check-in / Check-out: ${r.sub}`
-            : `${r.cat}: ${r.sub}`;
+            : r.cat === "HOTEL"
+              ? `Hotel ${r.prod}: ${r.sub}`
+              : `${r.cat}: ${r.sub}`;
     m += `${k + 1}. ${title}\n   Jumlah: ${i.qty} ${unitText(r)} × ${money(r, "IDR")}\n`;
     if (i.note) m += `   Jadwal/Ket: ${i.note}\n`;
     m += `   Subtotal: ${money(sub, "IDR")}\n`;
@@ -687,7 +1287,15 @@ async function sync() {
       if (isNaN(sar)) return null;
       if (isNaN(idr) || idr < sar * 100) idr = sar * SAR_IDR;
       if (isNaN(usd)) usd = sar / SAR_USD;
-      return { cat: r[0].trim(), prod: r[1].trim(), sub: r[2].trim(), sar, usd, idr, unit: (r[6] || "/pax").trim() };
+      return {
+        cat: r[0].trim(),
+        prod: r[1].trim(),
+        sub: r[2].trim(),
+        sar,
+        usd,
+        idr,
+        unit: (r[6] || "/pax").trim()
+      };
     }).filter(Boolean);
     if (out.length < 5) throw new Error("Format CSV tidak valid");
     DB = out;
@@ -698,7 +1306,7 @@ async function sync() {
   }
 }
 
-/* Mobile menu */
+/* Mobile Menu & Scroll Reveal (selaras dengan indexhome.html) */
 (function () {
   const hamburger = document.getElementById("hamburger");
   const mobileMenu = document.getElementById("mobileMenu");
@@ -719,6 +1327,17 @@ async function sync() {
   mobileLinks.forEach(link => {
     link.addEventListener("click", () => setMenuState(false));
   });
+
+  const reveals = document.querySelectorAll(".reveal");
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+  reveals.forEach(el => revealObserver.observe(el));
 })();
 
 fillCat();
