@@ -302,7 +302,7 @@
     }
     .grid {
         display: grid;
-        grid-template-columns: 1fr 400px;
+        grid-template-columns: 1fr 410px;
         gap: 28px;
         align-items: start;
     }
@@ -425,7 +425,7 @@
         transform: scale(1.2);
     }
 
-    /* Pax Banner */
+    /* Pax & FOC Banner */
     .pax-banner {
         background: var(--dark-green);
         color: var(--white);
@@ -470,14 +470,36 @@
         color: var(--white);
     }
     .pax-control input {
-        width: 72px;
+        width: 68px;
         text-align: center;
-        padding: 7px 8px;
+        padding: 7px 6px;
         font-weight: 700;
         font-size: 16px;
         background: var(--white);
         color: var(--dark-green);
         border: 0;
+    }
+    .foc-row {
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        border-left: 4px solid var(--green);
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+    .foc-info {
+        font-size: 13px;
+        color: var(--dark-green);
+        line-height: 1.55;
+    }
+    .foc-info small {
+        display: block;
+        color: var(--gray-600);
+        font-size: 12px;
     }
 
     /* Alert & Info Boxes */
@@ -691,11 +713,13 @@
         color: var(--dark-green);
         margin-bottom: 14px;
         font-weight: 600;
+        gap: 8px;
     }
     .summary-pax-pill span {
         color: var(--gold);
         font-family: 'Playfair Display', serif;
-        font-size: 15px;
+        font-size: 14.5px;
+        text-align: right;
     }
 
     .empty {
@@ -759,6 +783,33 @@
     }
     .item button:hover {
         transform: scale(1.2);
+    }
+
+    .room-breakdown-box {
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        border-left: 3px solid var(--green);
+        padding: 12px 14px;
+        margin-top: 12px;
+        font-size: 12.5px;
+        color: var(--dark-green);
+    }
+    .room-breakdown-box strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+    }
+    .room-breakdown-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 0;
+        border-bottom: 1px dashed rgba(15, 43, 35, 0.12);
+    }
+    .room-breakdown-line:last-child {
+        border-bottom: 0;
     }
 
     .total {
@@ -950,11 +1001,11 @@
     </nav>
 
     <!-- Mobile Overlay & Menu -->
-   <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
     <div class="mobile-menu" id="mobileMenu" aria-label="Menu Mobile">
         <a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a>
     </div>
-	
+
     <!-- Hero -->
     <section class="hero">
         <div class="hero-bg"></div>
@@ -982,17 +1033,29 @@
                     </div>
 
                     <div class="pax-banner">
-                        <div class="pax-banner-info">	
+                        <div class="pax-banner-info">
                             <i class="fas fa-users"></i>
                             <div>
                                 <strong>Total Jamaah (Pax)</strong><br>
-                                <span>Otomatis menyesuaikan paket handling, kapasitas kamar, armada, &amp; pembagian biaya per-pax.</span>
+                                <span>Otomatis menyesuaikan paket handling, akumulasi kapasitas kamar, armada, &amp; pembagian biaya per-pax.</span>
                             </div>
                         </div>
                         <div class="pax-control">
                             <button type="button" id="paxMinus" aria-label="Kurangi jamaah">−</button>
                             <input id="pax" type="number" min="1" step="1" value="4" inputmode="numeric" aria-label="Jumlah jamaah (pax)">
                             <button type="button" id="paxPlus" aria-label="Tambah jamaah">+</button>
+                        </div>
+                    </div>
+
+                    <div class="foc-row">
+                        <div class="foc-info">
+                            <strong><i class="fas fa-gift" style="color:var(--green);margin-right:6px;"></i>F.O.C (Free of Charge / Gratis TL atau Pembimbing)</strong>
+                            <small id="focSummaryHint">0 F.O.C — 4 pax berbayar dari total 4 pax rombongan.</small>
+                        </div>
+                        <div class="pax-control">
+                            <button type="button" id="focMinus" aria-label="Kurangi F.O.C">−</button>
+                            <input id="foc" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="Jumlah F.O.C">
+                            <button type="button" id="focPlus" aria-label="Tambah F.O.C">+</button>
                         </div>
                     </div>
                 </section>
@@ -1085,8 +1148,8 @@
                     <p class="sub">Pilih mata uang &amp; mode tampilan biaya (Gabungan atau Satuan Per-Pax).</p>
 
                     <div class="summary-pax-pill">
-                        <div><i class="fas fa-users" style="color:var(--gold);margin-right:6px;"></i> Kapasitas Rombongan</div>
-                        <span id="summaryPaxText">4 Pax</span>
+                        <div><i class="fas fa-users" style="color:var(--gold);margin-right:6px;"></i> Rombongan</div>
+                        <span id="summaryPaxText">4 Pax (Bayar 4)</span>
                     </div>
 
                     <!-- Currency Toggle -->
@@ -1099,6 +1162,8 @@
                     </div>
 
                     <div id="items"></div>
+
+                    <div id="roomBreakdownBox"></div>
 
                     <div class="total">
                         <span id="grandLabel">Total Gabungan</span>
@@ -1129,8 +1194,10 @@
                     <h4>Tautan Utama</h4>
                     <ul>
                         <li><a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener">MAPS</a></li>
-                        <li><a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener">Ground Handling</a></li>
-						<li><a href="https://marhabaumrah.com/umrah-form/" target="_blank" rel="noopener">Umrah Private</a></li>
+                        <li><a href="https://marhabaumrah.com/handling-form">Ground Handling</a></li>
+                        <li><a href="https://marhabaumrah.com/umrah-form">Umrah Private</a></li>
+                        <li><a href="https://marhabaumrah.com/#layanan">Layanan Kami</a></li>
+                        <li><a href="https://marhabaumrah.com/#testimoni">Testimoni</a></li>
                     </ul>
                 </div>
                 <div class="footer-col sosmed-col">
@@ -1148,14 +1215,13 @@
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 Marhaba Umrah Service. All Rights Reserved.</span>
-                <span><a href="https://anshorihasyir.my.canva.site" target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition hover:text-cream">Designed &amp; Developed by Hasyir</a></span>
+                <span><a href="https://anshorihasyir.my.canva.site" target="_blank" rel="noopener">Designed &amp; Developed by Hasyir</a></span>
             </div>
         </div>
     </footer>
 
 <script>
 const WA_NUMBER = "628211505052";
-/* Ganti SHEET_ID di bawah ini dengan ID Google Spreadsheet "Marhaba Personalized Umrah Form Database" Anda */
 const SHEET_ID = "1kR7po9RB-mi7ycPFjwyQaxVVWWQydB121ecGwiFTW8I";
 const SAR_USD = 3.75;
 const SAR_IDR = 4900;
@@ -1340,6 +1406,16 @@ function getPax() {
   return Math.max(1, Math.floor(Number($("pax").value) || 1));
 }
 
+function getFoc() {
+  const pax = getPax();
+  const raw = Math.floor(Number($("foc").value) || 0);
+  return Math.max(0, Math.min(Math.max(0, pax - 1), raw));
+}
+
+function getPayingPax() {
+  return Math.max(1, getPax() - getFoc());
+}
+
 const moneyVal = (sarVal, c = cur) => {
   const idrVal = sarVal * SAR_IDR;
   const usdVal = sarVal / SAR_USD;
@@ -1356,7 +1432,6 @@ const money = (r, c = cur) => c === "IDR"
 
 const uniq = a => [...new Set(a)];
 
-/* Kategori bertingkat otomatis menyesuaikan Total Pax */
 const TIERED_CATS = ["FULL HANDLING", "TRANSMITTER"];
 const isTieredCat = c => TIERED_CATS.includes(c);
 const isTiered = () => isTieredCat($("cat").value);
@@ -1369,7 +1444,6 @@ function tierMatch(sub, n) {
   return false;
 }
 
-/* Kapasitas tipe kamar hotel */
 function roomCapacity(sub) {
   const s = String(sub || "").toLowerCase();
   if (s.includes("single") || s.includes("1")) return 1;
@@ -1380,7 +1454,6 @@ function roomCapacity(sub) {
   return 2;
 }
 
-/* Rekomendasi jumlah armada berdasarkan Total Pax */
 function recommendedVehicles(prod, pax) {
   const p = String(prod || "").toUpperCase();
   let cap = 7;
@@ -1392,7 +1465,6 @@ function recommendedVehicles(prod, pax) {
   return Math.max(1, Math.ceil(pax / cap));
 }
 
-/* Cek kecocokan baris database hotel dengan tanggal check-in */
 function resolveHotelRow(cat, prod, sub, dateStr) {
   const candidates = DB.filter(r => r.cat === cat && r.prod === prod && r.sub === sub);
   if (!candidates.length) return { status: "UNAVAILABLE", row: null };
@@ -1400,10 +1472,8 @@ function resolveHotelRow(cat, prod, sub, dateStr) {
   const datedRows = candidates.filter(r => r.startDate || r.endDate);
   const openRows = candidates.filter(r => !r.startDate && !r.endDate);
 
-  // Jika ada entri berbasis tanggal di database
   if (datedRows.length > 0) {
     if (!dateStr) {
-      // Jika user belum mengisi tanggal, pakai openRow jika ada, atau baris pertama
       const fallback = openRows[0] || datedRows[0];
       const unavail = fallback.sar <= 0 || fallback.unit.toUpperCase().includes("TIDAK TERSEDIA");
       return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: fallback };
@@ -1417,7 +1487,6 @@ function resolveHotelRow(cat, prod, sub, dateStr) {
       const unavail = matched.sar <= 0 || matched.unit.toUpperCase().includes("TIDAK TERSEDIA");
       return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: matched };
     }
-    // Jika tanggal di luar rentang yang terdaftar dan tidak ada tarif umum, tandai tidak tersedia
     if (openRows.length === 0) {
       return { status: "UNAVAILABLE", row: null };
     }
@@ -1452,36 +1521,40 @@ function quantityLabel(row) {
 }
 
 function fillCat() {
-  // Urutan kategori yang nyaman untuk Personalized Umrah
   const preferredOrder = ["HOTEL", "FULL HANDLING", "TRANSPORT", "MUTHAWIF", "VISA", "TRANSMITTER", "CHECK-IN/OUT"];
   const allCats = uniq(DB.map(r => r.cat));
   const sortedCats = [
     ...preferredOrder.filter(c => allCats.includes(c)),
     ...allCats.filter(c => !preferredOrder.includes(c))
   ];
+  const prevCat = $("cat").value;
   $("cat").innerHTML = sortedCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  if (prevCat && sortedCats.includes(prevCat)) $("cat").value = prevCat;
   fillProd();
 }
 
 function fillProd() {
   const selectedCat = $("cat").value;
   const prods = uniq(DB.filter(r => r.cat === selectedCat).map(r => r.prod));
+  const prevProd = $("prod").value;
   $("prod").innerHTML = prods.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-  fillSub();
+  if (prevProd && prods.includes(prevProd)) $("prod").value = prevProd;
+  fillSub(true);
 }
 
 function fillSub(preserveAutoQty = true) {
   const selectedCat = $("cat").value;
   const selectedProd = $("prod").value;
-  const pax = getPax();
   const rows = DB.filter(r => r.cat === selectedCat && r.prod === selectedProd);
   const uniqueSubs = uniq(rows.map(r => r.sub));
+  const prevSub = $("sub").value;
 
   $("subLabel").textContent = selectedCat === "HOTEL" ? "Tipe kamar" : "Layanan / rute";
   $("subWrap").style.display = isTiered() ? "none" : "block";
   $("hotelDateWrap").style.display = selectedCat === "HOTEL" ? "grid" : "none";
 
   $("sub").innerHTML = uniqueSubs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  if (prevSub && uniqueSubs.includes(prevSub)) $("sub").value = prevSub;
 
   if (preserveAutoQty) {
     applySmartDefaults();
@@ -1497,7 +1570,6 @@ function applySmartDefaults() {
 
   if (cat === "HOTEL") {
     const cap = roomCapacity(sub);
-    // Default jumlah kamar otomatis menyesuaikan jumlah pax (misal 5 pax Quad -> default 1 kamar agar peringatan sisa jamaah langsung terlihat, atau user bisa ubah)
     $("qty").value = Math.max(1, Math.floor(pax / cap));
     if (!$("hotelCheckIn").value && $("tiba").value) {
       $("hotelCheckIn").value = $("tiba").value;
@@ -1520,7 +1592,6 @@ function current() {
   const qty = Math.max(1, Math.floor(Number($("qty").value) || 1));
 
   if (isTiered()) {
-    // Tier mengikuti Total Pax rombongan
     const matched = rows.find(r => tierMatch(r.sub, pax)) || rows[0] || null;
     return { row: matched, qty, available: !!matched, nights: 1 };
   }
@@ -1542,6 +1613,44 @@ function current() {
   return { row: matched, qty, available: !!matched, nights: 1 };
 }
 
+/* Akumulasi kapasitas kamar per (Hotel + Tanggal Check-in + Malam) */
+function getAccumulatedHotelCapacity(prod, dateStr, nights, extraItem = null) {
+  const keyDate = dateStr || "";
+  const keyNights = nights || 1;
+  let totalCap = 0;
+  let totalRooms = 0;
+  const breakdown = [];
+
+  items.forEach(it => {
+    if (it.row.cat === "HOTEL" && it.row.prod === prod && (it.dateStr || "") === keyDate && (it.nights || 1) === keyNights) {
+      const cap = roomCapacity(it.row.sub) * it.qty;
+      totalCap += cap;
+      totalRooms += it.qty;
+      breakdown.push(`${it.qty} ${it.row.sub} (${cap} bed)`);
+    }
+  });
+
+  if (extraItem && extraItem.row && extraItem.row.cat === "HOTEL" && extraItem.row.prod === prod && (extraItem.dateStr || "") === keyDate && (extraItem.nights || 1) === keyNights) {
+    const cap = roomCapacity(extraItem.row.sub) * extraItem.qty;
+    totalCap += cap;
+    totalRooms += extraItem.qty;
+    breakdown.push(`${extraItem.qty} ${extraItem.row.sub} (${cap} bed)`);
+  }
+
+  return { totalCap, totalRooms, breakdown };
+}
+
+function updatePaxAndFocUI() {
+  const pax = getPax();
+  const foc = getFoc();
+  const payingPax = getPayingPax();
+  $("foc").value = foc;
+  $("focSummaryHint").textContent = `${foc} F.O.C — ${payingPax} pax berbayar dari total ${pax} pax rombongan.`;
+  $("summaryPaxText").textContent = foc > 0
+    ? `${pax} Pax (${foc} F.O.C · Bayar ${payingPax})`
+    : `${pax} Pax`;
+}
+
 function refresh() {
   const cat = $("cat").value;
   const prod = $("prod").value;
@@ -1550,9 +1659,8 @@ function refresh() {
   const alertBox = $("dynamicAlert");
   alertBox.innerHTML = "";
 
-  $("summaryPaxText").textContent = `${pax} Pax`;
+  updatePaxAndFocUI();
 
-  // Update checkout hint untuk hotel
   if (cat === "HOTEL") {
     if (dateStr) {
       const dIn = new Date(dateStr + "T00:00");
@@ -1580,17 +1688,18 @@ function refresh() {
   $("add").disabled = false;
   $("qtyLabel").textContent = quantityLabel(row);
 
-  // Hint & validasi kapasitas sesuai jumlah pax
   if (cat === "HOTEL") {
-    const cap = roomCapacity(row.sub);
-    const totalCap = qty * cap;
-    const diff = pax - totalCap;
-    $("qtyHint").textContent = `Kapasitas 1 kamar ${row.sub}: maks. ${cap} jamaah (Total kapasitas dipilih: ${totalCap} pax).`;
+    const capUnit = roomCapacity(row.sub);
+    const acc = getAccumulatedHotelCapacity(prod, dateStr, nights, { row, qty, dateStr, nights });
+    const diff = pax - acc.totalCap;
+    $("qtyHint").textContent = `1 kamar ${row.sub} = maks. ${capUnit} pax · Akumulasi ${esc(prod)} (${acc.breakdown.join(" + ")}): ${acc.totalCap} bed.`;
 
     if (diff > 0) {
-      alertBox.innerHTML = `<div class="alert-box warn"><i class="fas fa-triangle-exclamation"></i><div><strong>Perhatian Kapasitas Kamar:</strong> Total rombongan <b>${pax} jamaah</b>, sedangkan ${qty} kamar <b>${esc(row.sub)}</b> hanya menampung <b>${totalCap} jamaah</b>. Terdeteksi <b>${diff} jamaah belum mendapatkan kamar</b> (silakan tambah jumlah kamar atau tambah tipe kamar lain).</div></div>`;
-    } else if (totalCap > pax) {
-      alertBox.innerHTML = `<div class="alert-box info"><i class="fas fa-circle-info"></i><div>Kapasitas ${qty} kamar <b>${esc(row.sub)}</b> (${totalCap} bed) mencukupi untuk <b>${pax} jamaah</b> (tersisa ${totalCap - pax} bed kosong).</div></div>`;
+      alertBox.innerHTML = `<div class="alert-box warn"><i class="fas fa-triangle-exclamation"></i><div><strong>Akumulasi Kapasitas Kamar:</strong> Total rombongan <b>${pax} jamaah</b>, akumulasi kamar <b>${esc(prod)}</b> pada jadwal ini baru menampung <b>${acc.totalCap} jamaah</b> (${esc(acc.breakdown.join(" + "))}). Masih ada <b>${diff} jamaah belum mendapatkan kamar</b>.</div></div>`;
+    } else if (acc.totalCap > pax) {
+      alertBox.innerHTML = `<div class="alert-box info"><i class="fas fa-circle-info"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")} = <b>${acc.totalCap} bed</b>) mencukupi untuk <b>${pax} jamaah</b> (sisa ${acc.totalCap - pax} bed kosong).</div></div>`;
+    } else {
+      alertBox.innerHTML = `<div class="alert-box info"><i class="fas fa-circle-check"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")}) sudah pas <b>${pax} jamaah</b>.</div></div>`;
     }
 
     const totalSar = row.sar * qty * nights;
@@ -1660,10 +1769,79 @@ function totalSarAll() {
   return items.reduce((sum, it) => sum + itemTotalSar(it), 0);
 }
 
+function nonHotelSarAll() {
+  return items
+    .filter(it => it.row.cat !== "HOTEL")
+    .reduce((sum, it) => sum + itemTotalSar(it), 0);
+}
+
+/* Hitung rincian per-pax berdasarkan variasi tipe kamar (Double / Triple / Quadruple) */
+function getRoomTypeBreakdowns() {
+  const hotelItems = items.filter(it => it.row.cat === "HOTEL");
+  const distinctTypes = uniq(hotelItems.map(it => it.row.sub));
+  if (distinctTypes.length <= 1) return [];
+
+  const payingPax = getPayingPax();
+  const nonHotelPerPayingPaxSar = nonHotelSarAll() / payingPax;
+
+  // Kelompokkan per tipe kamar (sub)
+  const grouped = {};
+  hotelItems.forEach(it => {
+    const t = it.row.sub;
+    if (!grouped[t]) {
+      grouped[t] = {
+        type: t,
+        capPerRoom: roomCapacity(t),
+        rooms: 0,
+        hotelSar: 0
+      };
+    }
+    grouped[t].rooms += it.qty;
+    grouped[t].hotelSar += itemTotalSar(it);
+  });
+
+  // Harga per-pax untuk tiap tipe kamar: porsi non-hotel (dibagi pax berbayar) + biaya kamar per bed/kapasitas kamar
+  return Object.values(grouped).map(g => {
+    const avgHotelPerBedSar = g.hotelSar / (g.rooms * g.capPerRoom);
+    const totalPerPaxSar = nonHotelPerPayingPaxSar + avgHotelPerBedSar;
+    return {
+      ...g,
+      hotelPerPaxSar: avgHotelPerBedSar,
+      totalPerPaxSar
+    };
+  });
+}
+
+/* Cek status akumulasi tiap grup hotel (Hotel + Tanggal + Malam) di keranjang */
+function getHotelGroupShortfalls() {
+  const pax = getPax();
+  const groups = {};
+  items.forEach(it => {
+    if (it.row.cat === "HOTEL") {
+      const k = `${it.row.prod}__${it.dateStr || ""}__${it.nights || 1}`;
+      if (!groups[k]) {
+        groups[k] = {
+          prod: it.row.prod,
+          dateStr: it.dateStr || "",
+          nights: it.nights || 1,
+          totalCap: 0
+        };
+      }
+      groups[k].totalCap += roomCapacity(it.row.sub) * it.qty;
+    }
+  });
+  return Object.values(groups).filter(g => g.totalCap < pax).map(g => ({
+    ...g,
+    missing: pax - g.totalCap
+  }));
+}
+
 function renderItems() {
   const box = $("items");
   const pax = getPax();
-  const divisor = calcMode === "PAX" ? pax : 1;
+  const payingPax = getPayingPax();
+  const divisor = calcMode === "PAX" ? payingPax : 1;
+  const shortfalls = getHotelGroupShortfalls();
 
   if (!items.length) {
     box.innerHTML = '<div class="empty">Belum ada komponen umrah dipilih.</div>';
@@ -1677,14 +1855,14 @@ function renderItems() {
       let warnBadge = "";
 
       if (r.cat === "HOTEL") {
-        const cap = roomCapacity(r.sub) * i.qty;
-        const unallocated = pax - cap;
         const dateLabel = i.dateStr
           ? new Date(i.dateStr + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })
           : "Tanggal fleksibel";
         detailLine = `${dateLabel} · ${i.qty} kamar × ${i.nights} malam × ${money(r)}`;
-        if (unallocated > 0) {
-          warnBadge = `<div class="warn-tag">⚠ ${unallocated} jamaah belum dapat kamar</div>`;
+
+        const sf = shortfalls.find(s => s.prod === r.prod && s.dateStr === (i.dateStr || "") && s.nights === (i.nights || 1));
+        if (sf) {
+          warnBadge = `<div class="warn-tag">⚠ Akumulasi ${esc(r.prod)}: kurang ${sf.missing} jamaah (kapasitas ${sf.totalCap}/${pax} pax)</div>`;
         }
       } else {
         detailLine = `${isTieredCat(r.cat) ? esc(r.sub) + " · " : ""}${i.qty} ${unitText(r)} × ${money(r)}`;
@@ -1711,14 +1889,31 @@ function renderItems() {
       b.onclick = () => {
         items.splice(+b.dataset.k, 1);
         renderItems();
+        refresh();
       };
     });
+  }
+
+  // Rincian harga satuan per-pax apabila terdapat variasi tipe kamar
+  const breakdowns = getRoomTypeBreakdowns();
+  if (items.length && breakdowns.length > 1) {
+    $("roomBreakdownBox").innerHTML = `<div class="room-breakdown-box">
+      <strong>Pembagian Harga /Pax per Tipe Kamar (${payingPax} Pax Bayar)</strong>
+      ${breakdowns.map(b => `<div class="room-breakdown-line">
+        <span>Kamar <b>${esc(b.type)}</b> (${b.rooms} kmr · ${b.capPerRoom} pax/kmr)</span>
+        <span><b>${moneyVal(b.totalPerPaxSar)}</b> /pax</span>
+      </div>`).join("")}
+    </div>`;
+  } else {
+    $("roomBreakdownBox").innerHTML = "";
   }
 
   const grandGroupSar = totalSarAll();
   const grandDisplaySar = grandGroupSar / divisor;
 
-  $("grandLabel").textContent = calcMode === "PAX" ? `Estimasi / Pax (${pax} Pax)` : "Estimasi Total Gabungan";
+  $("grandLabel").textContent = calcMode === "PAX"
+    ? `Estimasi / Pax (${payingPax} Pax Bayar)`
+    : "Estimasi Total Gabungan";
   $("grand").textContent = items.length ? moneyVal(grandDisplaySar) : "-";
   $("alt").textContent = items.length
     ? ["IDR", "SAR", "USD"].filter(c => c !== cur).map(c => moneyVal(grandDisplaySar, c)).join("  ·  ")
@@ -1726,19 +1921,19 @@ function renderItems() {
 
   if (items.length && calcMode === "PAX") {
     $("modeSubNote").style.display = "block";
-    $("modeSubNote").innerHTML = `Total Gabungan (${pax} Pax): <strong>${moneyVal(grandGroupSar)}</strong>`;
-  } else if (items.length && calcMode === "GROUP" && pax > 1) {
+    $("modeSubNote").innerHTML = `Total Gabungan (${pax} Pax · ${getFoc()} F.O.C): <strong>${moneyVal(grandGroupSar)}</strong>`;
+  } else if (items.length && calcMode === "GROUP" && payingPax > 0) {
     $("modeSubNote").style.display = "block";
-    $("modeSubNote").innerHTML = `Setara <strong>${moneyVal(grandGroupSar / pax)}</strong> / pax`;
+    $("modeSubNote").innerHTML = `Rata-rata <strong>${moneyVal(grandGroupSar / payingPax)}</strong> / pax (${payingPax} pax berbayar)`;
   } else {
     $("modeSubNote").style.display = "none";
   }
 }
 
-/* Sinkronisasi saat Total Pax diubah */
-function onPaxChanged() {
+function onPaxOrFocChanged() {
   const pax = getPax();
-  // Perbarui item tier otomatis (Full Handling & Transmitter) di keranjang agar selalu sinkron dengan jumlah pax terbaru
+  updatePaxAndFocUI();
+
   items.forEach(it => {
     if (isTieredCat(it.row.cat)) {
       const catRows = DB.filter(r => r.cat === it.row.cat && r.prod === it.row.prod);
@@ -1747,19 +1942,31 @@ function onPaxChanged() {
       it.qty = pax;
     }
   });
+
   applySmartDefaults();
   refresh();
   renderItems();
 }
 
-$("pax").oninput = onPaxChanged;
+$("pax").oninput = onPaxOrFocChanged;
 $("paxMinus").onclick = () => {
   $("pax").value = Math.max(1, getPax() - 1);
-  onPaxChanged();
+  onPaxOrFocChanged();
 };
 $("paxPlus").onclick = () => {
   $("pax").value = getPax() + 1;
-  onPaxChanged();
+  onPaxOrFocChanged();
+};
+
+$("foc").oninput = onPaxOrFocChanged;
+$("focMinus").onclick = () => {
+  $("foc").value = Math.max(0, getFoc() - 1);
+  onPaxOrFocChanged();
+};
+$("focPlus").onclick = () => {
+  const maxFoc = Math.max(0, getPax() - 1);
+  $("foc").value = Math.min(maxFoc, getFoc() + 1);
+  onPaxOrFocChanged();
 };
 
 $("cat").onchange = () => { fillProd(); };
@@ -1829,6 +2036,8 @@ $("send").onclick = () => {
   const nama = $("nama").value.trim();
   const wa = $("wa").value.trim();
   const pax = getPax();
+  const foc = getFoc();
+  const payingPax = getPayingPax();
   $("err2").textContent = "";
 
   if (!nama || !wa) {
@@ -1848,10 +2057,12 @@ $("send").onclick = () => {
   }
 
   const grandGroupSar = totalSarAll();
-  const grandPerPaxSar = grandGroupSar / pax;
+  const grandPerPayingPaxSar = grandGroupSar / payingPax;
+  const shortfalls = getHotelGroupShortfalls();
+  const breakdowns = getRoomTypeBreakdowns();
 
   let m = "Assalamu’alaikum Marhaba Umrah Service 🙏\nSaya ingin berkonsultasi & memesan *Personalized Umrah* dengan rincian berikut:\n\n*DATA PEMESAN & ROMBONGAN*\n";
-  m += `Nama: ${nama}\nNo. WhatsApp: ${wa}\nJumlah Jamaah: *${pax} Pax*\n`;
+  m += `Nama: ${nama}\nNo. WhatsApp: ${wa}\nTotal Jamaah: *${pax} Pax* (${foc} F.O.C · *${payingPax} Pax Berbayar*)\n`;
   if ($("travel").value.trim()) m += `Keluarga/Grup: ${$("travel").value.trim()}\n`;
   if ($("tiba").value) {
     const tgl = new Date($("tiba").value + "T00:00");
@@ -1865,26 +2076,36 @@ $("send").onclick = () => {
     const title = formatItemTitle(r);
 
     if (r.cat === "HOTEL") {
-      const cap = roomCapacity(r.sub) * i.qty;
-      const diff = pax - cap;
       const tglHotel = i.dateStr
         ? new Date(i.dateStr + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
         : "Belum ditentukan";
       m += `${k + 1}. ${title}\n`;
       m += `   Check-in: ${tglHotel} (${i.nights} malam)\n`;
       m += `   Jumlah: ${i.qty} kamar × ${money(r, "IDR")}/malam\n`;
-      if (diff > 0) m += `   ⚠️ Catatan kapasitas: ${diff} jamaah belum mendapatkan kamar\n`;
     } else {
       m += `${k + 1}. ${title}${isTieredCat(r.cat) ? " (" + r.sub + ")" : ""}\n`;
       m += `   Jumlah: ${i.qty} ${unitText(r)} × ${money(r, "IDR")}\n`;
     }
     if (i.note) m += `   Ket: ${i.note}\n`;
-    m += `   Subtotal Gabungan: ${moneyVal(subSar, "IDR")} (${moneyVal(subSar / pax, "IDR")}/pax)\n`;
+    m += `   Subtotal Gabungan: ${moneyVal(subSar, "IDR")} (${moneyVal(subSar / payingPax, "IDR")}/pax bayar)\n`;
   });
 
+  if (shortfalls.length) {
+    m += "\n*CATATAN AKUMULASI KAMAR*\n";
+    shortfalls.forEach(sf => {
+      m += `• ${sf.prod} (${sf.nights} malam): kapasitas ${sf.totalCap}/${pax} pax (kurang ${sf.missing} jamaah)\n`;
+    });
+  }
+
   m += `\n*ESTIMASI BIAYA*\n`;
-  m += `• Total Gabungan (${pax} Pax): *${moneyVal(grandGroupSar, "IDR")}*\n`;
-  m += `• Estimasi Satuan / Pax: *${moneyVal(grandPerPaxSar, "IDR")}* /pax\n`;
+  m += `• Total Gabungan (${pax} Pax · ${foc} F.O.C): *${moneyVal(grandGroupSar, "IDR")}*\n`;
+  m += `• Estimasi Satuan / Pax (${payingPax} Pax Bayar): *${moneyVal(grandPerPayingPaxSar, "IDR")}* /pax\n`;
+  if (breakdowns.length > 1) {
+    m += `• Rincian per Tipe Kamar:\n`;
+    breakdowns.forEach(b => {
+      m += `  - Kamar ${b.type}: *${moneyVal(b.totalPerPaxSar, "IDR")}* /pax\n`;
+    });
+  }
   m += `  (${moneyVal(grandGroupSar, "SAR")} / ${moneyVal(grandGroupSar, "USD")} total)\n`;
 
   if ($("tiketNote").value.trim()) {
@@ -1933,7 +2154,6 @@ async function sync() {
     const out = rows.map(r => {
       let startDate = "", endDate = "", sar, usd, idr, unit;
       if (hasDateCols) {
-        // Format 9 kolom: Kategori, Produk, Sub Produk, Tanggal Mulai, Tanggal Selesai, Harga SAR, Harga USD, Harga IDR, Keterangan
         startDate = (r[3] || "").trim();
         endDate = (r[4] || "").trim();
         sar = num(r[5]);
@@ -1941,7 +2161,6 @@ async function sync() {
         idr = num(r[7]);
         unit = (r[8] || "/pax").trim();
       } else {
-        // Kompatibel dengan format 7 kolom lama
         sar = num(r[3]);
         usd = num(r[4]);
         idr = num(r[5]);
@@ -1973,7 +2192,7 @@ async function sync() {
   }
 }
 
-/* Mobile Menu & Scroll Reveal (konsisten dengan indexhome.html) */
+/* Mobile Menu & Scroll Reveal */
 (function () {
   const hamburger = document.getElementById("hamburger");
   const mobileMenu = document.getElementById("mobileMenu");
