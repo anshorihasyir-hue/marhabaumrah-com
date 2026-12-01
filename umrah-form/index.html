@@ -398,6 +398,11 @@
         border-radius: 0;
         transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
+    input:read-only {
+        background: var(--gray-100);
+        color: var(--dark-green);
+        font-weight: 600;
+    }
     input:focus, select:focus, textarea:focus {
         outline: none;
         border-color: var(--gold);
@@ -763,6 +768,16 @@
         font-size: 11px;
         font-weight: 600;
     }
+    .item .ok-tag {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 2px 8px;
+        background: rgba(27, 67, 50, 0.08);
+        border: 1px solid rgba(27, 67, 50, 0.25);
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 600;
+    }
     .item .p {
         font-weight: 700;
         font-size: 14px;
@@ -788,6 +803,34 @@
     }
     .item button:hover {
         transform: scale(1.2);
+    }
+
+    .city-acc-box {
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        border-left: 3px solid var(--gold);
+        padding: 12px 14px;
+        margin-top: 12px;
+        font-size: 12.5px;
+        color: var(--dark-green);
+    }
+    .city-acc-box strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+    }
+    .city-acc-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 0;
+        border-bottom: 1px dashed rgba(15, 43, 35, 0.12);
+    }
+    .city-acc-line:last-child {
+        border-bottom: 0;
     }
 
     .room-breakdown-box {
@@ -1017,7 +1060,7 @@
         <div class="container hero-content">
             <div class="hero-badge">Umrah Private &amp; Personalized</div>
             <h1>Bangun Program <em>Umrah Impian</em> Bersama Marhaba</h1>
-            <p class="hero-desc">Sesuaikan jumlah jamaah, pilihan hotel berdasarkan tanggal menginap, transportasi private, muthawif, hingga kebutuhan tiket penerbangan dengan kalkulasi otomatis harga gabungan maupun per-pax.</p>
+            <p class="hero-desc">Sesuaikan jumlah jamaah, pilihan hotel Mekkah &amp; Madinah berdasarkan tanggal menginap, transportasi private, muthawif, hingga kebutuhan tiket penerbangan dengan kalkulasi otomatis harga gabungan maupun per-pax.</p>
         </div>
     </section>
 
@@ -1042,7 +1085,7 @@
                             <i class="fas fa-users"></i>
                             <div>
                                 <strong>Total Jamaah (Pax)</strong><br>
-                                <span>Otomatis menyesuaikan paket handling, akumulasi kapasitas kamar, armada, &amp; pembagian biaya per-pax.</span>
+                                <span>Otomatis menyesuaikan paket handling, visa, akumulasi kamar Mekkah &amp; Madinah, armada, &amp; biaya per-pax.</span>
                             </div>
                         </div>
                         <div class="pax-control">
@@ -1068,14 +1111,14 @@
                 <!-- STEP 2: PILIH KOMPONEN UMRAH -->
                 <section class="card reveal reveal-delay-1">
                     <h2><span class="step">2</span>Susun Komponen Umrah</h2>
-                    <p class="sub">Pilih hotel, transportasi, handling, muthawif, visa, atau transmitter sesuai kebutuhan rombongan Anda.</p>
+                    <p class="sub">Pilih hotel Mekkah, hotel Madinah, transportasi, handling, muthawif, visa, atau transmitter sesuai kebutuhan rombongan Anda.</p>
 
                     <div class="row">
                         <div class="f"><label for="cat">Kategori</label><select id="cat"></select></div>
                         <div class="f"><label for="prod">Produk / Hotel / Armada</label><select id="prod"></select></div>
                     </div>
 
-                    <!-- Dynamic Date Row for HOTEL -->
+                    <!-- Dynamic Date Row for HOTEL MEKKAH & HOTEL MADINAH -->
                     <div class="row" id="hotelDateWrap" style="display:none;">
                         <div class="f">
                             <label for="hotelCheckIn">Tanggal Check-in Hotel *</label>
@@ -1167,6 +1210,8 @@
                     </div>
 
                     <div id="items"></div>
+
+                    <div id="cityAccumulationBox"></div>
 
                     <div id="roomBreakdownBox"></div>
 
@@ -1366,25 +1411,53 @@ const EMBED = [
   ["VISA", "Visa", "Visa + Raudhah", 506.25, "/pax", "", ""],
   ["VISA", "Visa", "Visa + Bus", 506.25, "/pax", "", ""],
   ["VISA", "Visa", "Visa + Bus + Raudhah", 562.5, "/pax", "", ""],
-  ["HOTEL", "MED Anshar Golden Tulip", "Double", 800.0, "/malam", "", ""],
-  ["HOTEL", "MED Anshar Golden Tulip", "Triple", 850.0, "/malam", "", ""],
-  ["HOTEL", "MED Anshar Golden Tulip", "Quadruple", 900.0, "/malam", "", ""],
-  ["HOTEL", "MEC Pullman Zam Zam", "Double", 1800.0, "/malam", "", ""],
-  ["HOTEL", "MEC Pullman Zam Zam", "Triple", 2000.0, "/malam", "", ""],
-  ["HOTEL", "MEC Pullman Zam Zam", "Quadruple", 2250.0, "/malam", "", ""],
+  ["HOTEL MADINAH", "Anshar Golden Tulip", "Double", 800.0, "/malam", "", ""],
+  ["HOTEL MADINAH", "Anshar Golden Tulip", "Triple", 850.0, "/malam", "", ""],
+  ["HOTEL MADINAH", "Anshar Golden Tulip", "Quadruple", 900.0, "/malam", "", ""],
+  ["HOTEL MEKKAH", "Pullman Zam Zam", "Double", 1800.0, "/malam", "", ""],
+  ["HOTEL MEKKAH", "Pullman Zam Zam", "Triple", 2000.0, "/malam", "", ""],
+  ["HOTEL MEKKAH", "Pullman Zam Zam", "Quadruple", 2250.0, "/malam", "", ""],
 ];
 
-const mk = r => ({
-  cat: r[0],
-  prod: r[1],
-  sub: r[2],
-  sar: r[3],
-  usd: r[3] / SAR_USD,
-  idr: r[3] * SAR_IDR,
-  unit: r[4],
-  startDate: r[5] || "",
-  endDate: r[6] || ""
-});
+const HOTEL_CATS = ["HOTEL MEKKAH", "HOTEL MADINAH"];
+const isHotelCat = c => HOTEL_CATS.includes(String(c || "").toUpperCase());
+
+function normalizeCategoryAndProduct(rawCat, rawProd) {
+  const catTrim = String(rawCat || "").trim();
+  const prodTrim = String(rawProd || "").trim();
+  const catUpper = catTrim.toUpperCase();
+
+  if (catUpper === "HOTEL MEKKAH" || catUpper === "HOTEL MADINAH") {
+    const cleanProd = prodTrim.replace(/\s*\((?:MEC|MED)\)\s*/gi, "").trim();
+    return { cat: catUpper, prod: cleanProd || prodTrim };
+  }
+
+  if (catUpper === "HOTEL") {
+    const isMed = /\bMED\b|\(MED\)|MADINAH/i.test(prodTrim);
+    const isMec = /\bMEC\b|\(MEC\)|MEKKAH|MAKKAH/i.test(prodTrim);
+    const cleanProd = prodTrim.replace(/\s*\((?:MEC|MED)\)\s*/gi, "").trim();
+    if (isMed && !isMec) return { cat: "HOTEL MADINAH", prod: cleanProd || prodTrim };
+    if (isMec && !isMed) return { cat: "HOTEL MEKKAH", prod: cleanProd || prodTrim };
+    return { cat: "HOTEL MEKKAH", prod: cleanProd || prodTrim };
+  }
+
+  return { cat: catTrim, prod: prodTrim };
+}
+
+const mk = r => {
+  const norm = normalizeCategoryAndProduct(r[0], r[1]);
+  return {
+    cat: norm.cat,
+    prod: norm.prod,
+    sub: r[2],
+    sar: r[3],
+    usd: r[3] / SAR_USD,
+    idr: r[3] * SAR_IDR,
+    unit: r[4],
+    startDate: r[5] || "",
+    endDate: r[6] || ""
+  };
+};
 
 let DB = EMBED.map(mk);
 let cur = "IDR";
@@ -1428,6 +1501,7 @@ const uniq = a => [...new Set(a)];
 const TIERED_CATS = ["FULL HANDLING", "TRANSMITTER"];
 const isTieredCat = c => TIERED_CATS.includes(c);
 const isTiered = () => isTieredCat($("cat").value);
+const isVisaCat = c => String(c || "").toUpperCase() === "VISA";
 
 function tierMatch(sub, n) {
   let m;
@@ -1481,7 +1555,6 @@ function resolveSingleNight(candidates, nightDateStr) {
   const datedRows = candidates.filter(r => r.startDate || r.endDate);
   const openRows = candidates.filter(r => !r.startDate && !r.endDate);
 
-  // Jika belum ada tanggal check-in dipilih
   if (!nightDateStr) {
     if (openRows.length > 0) {
       const r = openRows[0];
@@ -1493,7 +1566,6 @@ function resolveSingleNight(candidates, nightDateStr) {
     return { available: !unavail, sar: unavail ? 0 : r.sar, row: r };
   }
 
-  // Jika ada entri berbasis rentang tanggal, prioritaskan rentang yang cocok dengan tanggal malam
   if (datedRows.length > 0) {
     const matched = datedRows.find(r => {
       const afterStart = !r.startDate || nightDateStr >= r.startDate;
@@ -1504,7 +1576,6 @@ function resolveSingleNight(candidates, nightDateStr) {
       const unavail = matched.sar <= 0 || matched.unit.toUpperCase().includes("TIDAK TERSEDIA");
       return { available: !unavail, sar: unavail ? 0 : matched.sar, row: matched };
     }
-    // Jika tidak cocok dengan rentang tanggal manapun, cek apakah ada tarif umum tanpa tanggal
     if (openRows.length > 0) {
       const r = openRows[0];
       const unavail = r.sar <= 0 || r.unit.toUpperCase().includes("TIDAK TERSEDIA");
@@ -1519,9 +1590,9 @@ function resolveSingleNight(candidates, nightDateStr) {
 }
 
 /* Evaluasi seluruh malam menginap untuk hotel (night-by-night) */
-function resolveHotelStay(prod, sub, checkInStr, nights) {
+function resolveHotelStay(cat, prod, sub, checkInStr, nights) {
   const safeNights = Math.max(1, Math.floor(Number(nights) || 1));
-  const candidates = DB.filter(r => r.cat === "HOTEL" && r.prod === prod && r.sub === sub);
+  const candidates = DB.filter(r => r.cat === cat && r.prod === prod && r.sub === sub);
   const nightsDetail = [];
 
   for (let idx = 0; idx < safeNights; idx++) {
@@ -1536,7 +1607,6 @@ function resolveHotelStay(prod, sub, checkInStr, nights) {
     });
   }
 
-  // Kelompokkan malam berurutan dengan status & harga yang sama
   const segments = [];
   nightsDetail.forEach(nd => {
     const prev = segments[segments.length - 1];
@@ -1590,7 +1660,7 @@ function formatSegmentLabel(seg, hasDate) {
 function unitText(row) {
   if (!row) return "pax";
   const u = row.unit.toLowerCase();
-  if (row.cat === "HOTEL") return "kamar";
+  if (isHotelCat(row.cat)) return "kamar";
   if (row.cat === "CHECK-IN/OUT") return "grup/hotel";
   if (u.includes("hari") || u.includes("muthawif")) return "hari";
   if (u.includes("vehicle")) return "kendaraan";
@@ -1601,8 +1671,9 @@ function unitText(row) {
 function quantityLabel(row) {
   if (!row) return "Jumlah";
   const u = row.unit.toLowerCase();
-  if (row.cat === "HOTEL") return "Jumlah kamar";
+  if (isHotelCat(row.cat)) return "Jumlah kamar";
   if (row.cat === "FULL HANDLING") return "Jumlah jamaah (pax)";
+  if (row.cat === "VISA") return "Jumlah visa (= total pax)";
   if (row.cat === "TRANSMITTER") return "Jumlah unit transmitter";
   if (row.cat === "CHECK-IN/OUT") return "Jumlah grup / hotel";
   if (u.includes("hari") || u.includes("muthawif")) return "Jumlah hari";
@@ -1611,7 +1682,7 @@ function quantityLabel(row) {
 }
 
 function fillCat() {
-  const preferredOrder = ["HOTEL", "FULL HANDLING", "TRANSPORT", "MUTHAWIF", "VISA", "TRANSMITTER", "CHECK-IN/OUT"];
+  const preferredOrder = ["HOTEL MEKKAH", "HOTEL MADINAH", "FULL HANDLING", "TRANSPORT", "MUTHAWIF", "VISA", "TRANSMITTER", "CHECK-IN/OUT"];
   const allCats = uniq(DB.map(r => r.cat));
   const sortedCats = [
     ...preferredOrder.filter(c => allCats.includes(c)),
@@ -1639,9 +1710,9 @@ function fillSub(preserveAutoQty = true) {
   const uniqueSubs = uniq(rows.map(r => r.sub));
   const prevSub = $("sub").value;
 
-  $("subLabel").textContent = selectedCat === "HOTEL" ? "Tipe kamar" : "Layanan / rute";
+  $("subLabel").textContent = isHotelCat(selectedCat) ? "Tipe kamar" : "Layanan / rute";
   $("subWrap").style.display = isTiered() ? "none" : "block";
-  $("hotelDateWrap").style.display = selectedCat === "HOTEL" ? "grid" : "none";
+  $("hotelDateWrap").style.display = isHotelCat(selectedCat) ? "grid" : "none";
 
   $("sub").innerHTML = uniqueSubs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
   if (prevSub && uniqueSubs.includes(prevSub)) $("sub").value = prevSub;
@@ -1658,17 +1729,25 @@ function applySmartDefaults() {
   const sub = $("sub").value;
   const pax = getPax();
 
-  if (cat === "HOTEL") {
+  if (isHotelCat(cat)) {
     const cap = roomCapacity(sub);
+    $("qty").readOnly = false;
     $("qty").value = Math.max(1, Math.floor(pax / cap));
     if (!$("hotelCheckIn").value && $("tiba").value) {
       $("hotelCheckIn").value = $("tiba").value;
     }
-  } else if (cat === "FULL HANDLING" || cat === "TRANSMITTER" || cat === "VISA") {
+  } else if (cat === "FULL HANDLING" || cat === "TRANSMITTER") {
+    $("qty").readOnly = false;
     $("qty").value = pax;
+  } else if (isVisaCat(cat)) {
+    // Visa selalu disamakan dengan total pax
+    $("qty").value = pax;
+    $("qty").readOnly = true;
   } else if (cat === "TRANSPORT") {
+    $("qty").readOnly = false;
     $("qty").value = recommendedVehicles(prod, pax);
   } else {
+    $("qty").readOnly = false;
     $("qty").value = 1;
   }
 }
@@ -1679,17 +1758,17 @@ function current() {
   const subVal = $("sub").value;
   const pax = getPax();
   const rows = DB.filter(r => r.cat === cat && r.prod === prod);
-  const qty = Math.max(1, Math.floor(Number($("qty").value) || 1));
+  const qty = isVisaCat(cat) ? pax : Math.max(1, Math.floor(Number($("qty").value) || 1));
 
   if (isTiered()) {
     const matched = rows.find(r => tierMatch(r.sub, pax)) || rows[0] || null;
     return { row: matched, qty, available: !!matched, nights: 1, stay: null };
   }
 
-  if (cat === "HOTEL") {
+  if (isHotelCat(cat)) {
     const dateStr = $("hotelCheckIn").value;
     const nights = Math.max(1, Math.floor(Number($("hotelNights").value) || 1));
-    const stay = resolveHotelStay(prod, subVal, dateStr, nights);
+    const stay = resolveHotelStay(cat, prod, subVal, dateStr, nights);
     return {
       row: stay.row,
       qty,
@@ -1704,30 +1783,31 @@ function current() {
   return { row: matched, qty, available: !!matched, nights: 1, stay: null };
 }
 
-function getAccumulatedHotelCapacity(prod, dateStr, nights, extraItem = null) {
-  const keyDate = dateStr || "";
-  const keyNights = nights || 1;
+/* Akumulasi kapasitas kamar per kota (HOTEL MEKKAH terpisah dari HOTEL MADINAH) */
+function getCityHotelAccumulation(cityCat, extraItem = null) {
   let totalCap = 0;
   let totalRooms = 0;
   const breakdown = [];
 
   items.forEach(it => {
-    if (it.row.cat === "HOTEL" && it.row.prod === prod && (it.dateStr || "") === keyDate && (it.nights || 1) === keyNights) {
+    if (it.row.cat === cityCat) {
       const cap = roomCapacity(it.row.sub) * it.qty;
       totalCap += cap;
       totalRooms += it.qty;
-      breakdown.push(`${it.qty} ${it.row.sub} (${cap} bed)`);
+      const dateInfo = it.dateStr ? ` · ${fmtShortDate(it.dateStr)} (${it.nights}m)` : ` (${it.nights}m)`;
+      breakdown.push(`${it.qty} ${it.row.sub} ${it.row.prod}${dateInfo} [${cap} bed]`);
     }
   });
 
-  if (extraItem && extraItem.row && extraItem.row.cat === "HOTEL" && extraItem.row.prod === prod && (extraItem.dateStr || "") === keyDate && (extraItem.nights || 1) === keyNights) {
+  if (extraItem && extraItem.row && extraItem.row.cat === cityCat) {
     const cap = roomCapacity(extraItem.row.sub) * extraItem.qty;
     totalCap += cap;
     totalRooms += extraItem.qty;
-    breakdown.push(`${extraItem.qty} ${extraItem.row.sub} (${cap} bed)`);
+    const dateInfo = extraItem.dateStr ? ` · ${fmtShortDate(extraItem.dateStr)} (${extraItem.nights}m)` : ` (${extraItem.nights}m)`;
+    breakdown.push(`${extraItem.qty} ${extraItem.row.sub} ${extraItem.row.prod}${dateInfo} [${cap} bed]`);
   }
 
-  return { totalCap, totalRooms, breakdown };
+  return { cityCat, totalCap, totalRooms, breakdown };
 }
 
 function updatePaxAndFocUI() {
@@ -1751,7 +1831,7 @@ function refresh() {
 
   updatePaxAndFocUI();
 
-  if (cat === "HOTEL") {
+  if (isHotelCat(cat)) {
     if (dateStr) {
       const dOut = addDaysYMD(dateStr, nights);
       $("hotelCheckoutHint").textContent = "Check-out: " + fmtShortDate(dOut);
@@ -1760,19 +1840,19 @@ function refresh() {
     }
   }
 
-  if (cat === "HOTEL" && stay) {
+  if (isHotelCat(cat) && stay) {
     $("qtyLabel").textContent = "Jumlah kamar";
     const capUnit = roomCapacity($("sub").value);
-    const acc = getAccumulatedHotelCapacity(prod, dateStr, nights, {
-      row: { cat: "HOTEL", prod, sub: $("sub").value },
+    const accCity = getCityHotelAccumulation(cat, {
+      row: { cat, prod, sub: $("sub").value },
       qty,
       dateStr,
       nights
     });
-    const diff = pax - acc.totalCap;
-    $("qtyHint").textContent = `1 kamar ${$("sub").value} = maks. ${capUnit} pax · Akumulasi ${esc(prod)} (${acc.breakdown.join(" + ")}): ${acc.totalCap} bed.`;
+    const diff = pax - accCity.totalCap;
+    const cityLabel = cat === "HOTEL MEKKAH" ? "Mekkah" : "Madinah";
+    $("qtyHint").textContent = `1 kamar ${$("sub").value} = maks. ${capUnit} pax · Akumulasi kamar ${cityLabel}: ${accCity.totalCap} bed.`;
 
-    // Notifikasi spesifik jika ada malam yang tidak tersedia
     if (stay.hasAnyUnavailable) {
       const unavailSegs = stay.segments.filter(s => !s.available);
       const availSegs = stay.segments.filter(s => s.available);
@@ -1792,7 +1872,6 @@ function refresh() {
       return;
     }
 
-    // Jika semua malam tersedia, tampilkan rincian per-malam (terutama jika beda harga antar-malam)
     const diffPrices = stay.segments.length > 1;
     if (diffPrices) {
       const segSummary = stay.segments.map(s => `<li><b>${esc(formatSegmentLabel(s, !!dateStr))}</b> → ${moneyVal(s.sar)} /kamar/malam</li>`).join("");
@@ -1803,11 +1882,11 @@ function refresh() {
     }
 
     if (diff > 0) {
-      alertBox.innerHTML += `<div class="alert-box warn"><i class="fas fa-triangle-exclamation"></i><div><strong>Akumulasi Kapasitas Kamar:</strong> Total rombongan <b>${pax} jamaah</b>, akumulasi kamar <b>${esc(prod)}</b> pada jadwal ini baru menampung <b>${acc.totalCap} jamaah</b> (${esc(acc.breakdown.join(" + "))}). Masih ada <b>${diff} jamaah belum mendapatkan kamar</b>.</div></div>`;
-    } else if (acc.totalCap > pax) {
-      alertBox.innerHTML += `<div class="alert-box info"><i class="fas fa-circle-info"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")} = <b>${acc.totalCap} bed</b>) mencukupi untuk <b>${pax} jamaah</b> (sisa ${acc.totalCap - pax} bed kosong).</div></div>`;
+      alertBox.innerHTML += `<div class="alert-box warn"><i class="fas fa-triangle-exclamation"></i><div><strong>Akumulasi Mandiri ${esc(cat)}:</strong> Total rombongan <b>${pax} jamaah</b>, akumulasi seluruh kamar <b>${esc(cityLabel)}</b> baru menampung <b>${accCity.totalCap} jamaah</b>. Masih ada <b>${diff} jamaah belum mendapatkan kamar di ${esc(cityLabel)}</b>.</div></div>`;
+    } else if (accCity.totalCap > pax) {
+      alertBox.innerHTML += `<div class="alert-box info"><i class="fas fa-circle-info"></i><div>Akumulasi mandiri kamar <b>${esc(cityLabel)}</b> (${accCity.totalCap} bed) mencukupi untuk <b>${pax} jamaah</b> (sisa ${accCity.totalCap - pax} bed kosong).</div></div>`;
     } else {
-      alertBox.innerHTML += `<div class="alert-box info"><i class="fas fa-circle-check"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")}) sudah pas <b>${pax} jamaah</b>.</div></div>`;
+      alertBox.innerHTML += `<div class="alert-box info"><i class="fas fa-circle-check"></i><div>Akumulasi mandiri kamar <b>${esc(cityLabel)}</b> (${accCity.totalCap} bed) sudah pas untuk <b>${pax} jamaah</b>.</div></div>`;
     }
 
     const totalSar = stay.totalSarPerRoom * qty;
@@ -1831,17 +1910,24 @@ function refresh() {
   $("add").disabled = false;
   $("qtyLabel").textContent = quantityLabel(row);
 
-  if (isTiered()) {
-    $("qtyHint").textContent = cat === "TRANSMITTER"
-      ? `Tier harga otomatis menyesuaikan total rombongan (${pax} pax): ${row.sub}.`
-      : `Tarif paket otomatis mengikuti total rombongan (${pax} pax): ${row.sub}.`;
-  } else if (cat === "TRANSPORT") {
-    const rec = recommendedVehicles(prod, pax);
-    $("qtyHint").textContent = `Rekomendasi untuk ${pax} jamaah: minimal ${rec} unit ${prod}.`;
-  } else if (cat === "CHECK-IN/OUT") {
-    $("qtyHint").textContent = "Isi jumlah grup atau hotel yang membutuhkan layanan check-in / check-out.";
+  if (isVisaCat(cat)) {
+    $("qty").value = pax;
+    $("qty").readOnly = true;
+    $("qtyHint").textContent = `Jumlah visa otomatis disamakan dengan total jamaah (${pax} pax).`;
   } else {
-    $("qtyHint").textContent = "";
+    $("qty").readOnly = false;
+    if (isTiered()) {
+      $("qtyHint").textContent = cat === "TRANSMITTER"
+        ? `Tier harga otomatis menyesuaikan total rombongan (${pax} pax): ${row.sub}.`
+        : `Tarif paket otomatis mengikuti total rombongan (${pax} pax): ${row.sub}.`;
+    } else if (cat === "TRANSPORT") {
+      const rec = recommendedVehicles(prod, pax);
+      $("qtyHint").textContent = `Rekomendasi untuk ${pax} jamaah: minimal ${rec} unit ${prod}.`;
+    } else if (cat === "CHECK-IN/OUT") {
+      $("qtyHint").textContent = "Isi jumlah grup atau hotel yang membutuhkan layanan check-in / check-out.";
+    } else {
+      $("qtyHint").textContent = "";
+    }
   }
 
   const u = unitText(row);
@@ -1873,7 +1959,8 @@ function renderMode() {
 }
 
 function formatItemTitle(r) {
-  if (r.cat === "HOTEL") return `Hotel · ${r.prod} (${r.sub})`;
+  if (r.cat === "HOTEL MEKKAH") return `Hotel Mekkah · ${r.prod} (${r.sub})`;
+  if (r.cat === "HOTEL MADINAH") return `Hotel Madinah · ${r.prod} (${r.sub})`;
   if (r.cat === "FULL HANDLING") return `Full Handling ${r.prod}`;
   if (r.cat === "TRANSMITTER") return `Transmitter · ${r.prod}`;
   if (r.cat === "TRANSPORT") return `${r.prod} · ${r.sub}`;
@@ -1882,7 +1969,7 @@ function formatItemTitle(r) {
 }
 
 function itemTotalSar(item) {
-  if (item.row.cat === "HOTEL") {
+  if (isHotelCat(item.row.cat)) {
     if (typeof item.sarPerRoom === "number") {
       return item.sarPerRoom * item.qty;
     }
@@ -1897,12 +1984,12 @@ function totalSarAll() {
 
 function nonHotelSarAll() {
   return items
-    .filter(it => it.row.cat !== "HOTEL")
+    .filter(it => !isHotelCat(it.row.cat))
     .reduce((sum, it) => sum + itemTotalSar(it), 0);
 }
 
 function getRoomTypeBreakdowns() {
-  const hotelItems = items.filter(it => it.row.cat === "HOTEL");
+  const hotelItems = items.filter(it => isHotelCat(it.row.cat));
   const distinctTypes = uniq(hotelItems.map(it => it.row.sub));
   if (distinctTypes.length <= 1) return [];
 
@@ -1935,27 +2022,21 @@ function getRoomTypeBreakdowns() {
   });
 }
 
-function getHotelGroupShortfalls() {
+function getCityAccumulationSummaries() {
   const pax = getPax();
-  const groups = {};
-  items.forEach(it => {
-    if (it.row.cat === "HOTEL") {
-      const k = `${it.row.prod}__${it.dateStr || ""}__${it.nights || 1}`;
-      if (!groups[k]) {
-        groups[k] = {
-          prod: it.row.prod,
-          dateStr: it.dateStr || "",
-          nights: it.nights || 1,
-          totalCap: 0
-        };
-      }
-      groups[k].totalCap += roomCapacity(it.row.sub) * it.qty;
-    }
-  });
-  return Object.values(groups).filter(g => g.totalCap < pax).map(g => ({
-    ...g,
-    missing: pax - g.totalCap
-  }));
+  return HOTEL_CATS.map(cityCat => {
+    const acc = getCityHotelAccumulation(cityCat);
+    return {
+      cityCat,
+      cityName: cityCat === "HOTEL MEKKAH" ? "Mekkah" : "Madinah",
+      totalRooms: acc.totalRooms,
+      totalCap: acc.totalCap,
+      pax,
+      missing: Math.max(0, pax - acc.totalCap),
+      extra: Math.max(0, acc.totalCap - pax),
+      breakdown: acc.breakdown
+    };
+  }).filter(c => c.totalRooms > 0);
 }
 
 function renderItems() {
@@ -1963,7 +2044,7 @@ function renderItems() {
   const pax = getPax();
   const payingPax = getPayingPax();
   const divisor = calcMode === "PAX" ? payingPax : 1;
-  const shortfalls = getHotelGroupShortfalls();
+  const citySummaries = getCityAccumulationSummaries();
 
   if (!items.length) {
     box.innerHTML = '<div class="empty">Belum ada komponen umrah dipilih.</div>';
@@ -1974,9 +2055,9 @@ function renderItems() {
       const displaySar = groupSar / divisor;
 
       let detailLine = "";
-      let warnBadge = "";
+      let statusBadge = "";
 
-      if (r.cat === "HOTEL") {
+      if (isHotelCat(r.cat)) {
         const dateLabel = i.dateStr
           ? `${fmtShortDate(i.dateStr)} (${i.nights} malam)`
           : `Tanggal fleksibel (${i.nights} malam)`;
@@ -1985,9 +2066,9 @@ function renderItems() {
           : "";
         detailLine = `${dateLabel} · ${i.qty} kamar${segDesc}`;
 
-        const sf = shortfalls.find(s => s.prod === r.prod && s.dateStr === (i.dateStr || "") && s.nights === (i.nights || 1));
-        if (sf) {
-          warnBadge = `<div class="warn-tag">⚠ Akumulasi ${esc(r.prod)}: kurang ${sf.missing} jamaah (kapasitas ${sf.totalCap}/${pax} pax)</div>`;
+        const cs = citySummaries.find(c => c.cityCat === r.cat);
+        if (cs && cs.missing > 0) {
+          statusBadge = `<div class="warn-tag">⚠ Akumulasi ${esc(cs.cityName)}: kurang ${cs.missing} jamaah (${cs.totalCap}/${pax} bed)</div>`;
         }
       } else {
         detailLine = `${isTieredCat(r.cat) ? esc(r.sub) + " · " : ""}${i.qty} ${unitText(r)} × ${money(r)}`;
@@ -2004,7 +2085,7 @@ function renderItems() {
       return `<div class="item">
         <div class="t">${esc(formatItemTitle(r))}</div>
         <div class="d">${detailLine}</div>
-        ${warnBadge}
+        ${statusBadge}
         <div class="p">${moneyVal(displaySar)}${perPaxNote}</div>
         <button type="button" data-k="${k}" aria-label="Hapus">×</button>
       </div>`;
@@ -2017,6 +2098,24 @@ function renderItems() {
         refresh();
       };
     });
+  }
+
+  /* Kotak Akumulasi Mandiri Hotel Mekkah & Hotel Madinah */
+  if (citySummaries.length > 0) {
+    $("cityAccumulationBox").innerHTML = `<div class="city-acc-box">
+      <strong>Akumulasi Kamar Mandiri per Kota (${pax} Pax)</strong>
+      ${citySummaries.map(cs => {
+        const statusTxt = cs.missing > 0
+          ? `<span style="color:var(--danger);font-weight:700;">${cs.totalCap}/${pax} bed (kurang ${cs.missing})</span>`
+          : `<span style="color:var(--green);font-weight:700;">${cs.totalCap}/${pax} bed (cukup)</span>`;
+        return `<div class="city-acc-line">
+          <span><b>${esc(cs.cityName)}</b> (${cs.totalRooms} kamar)</span>
+          <span>${statusTxt}</span>
+        </div>`;
+      }).join("")}
+    </div>`;
+  } else {
+    $("cityAccumulationBox").innerHTML = "";
   }
 
   const breakdowns = getRoomTypeBreakdowns();
@@ -2064,6 +2163,8 @@ function onPaxOrFocChanged() {
       const newTier = catRows.find(r => tierMatch(r.sub, pax)) || it.row;
       it.row = newTier;
       it.qty = pax;
+    } else if (isVisaCat(it.row.cat)) {
+      it.qty = pax;
     }
   });
 
@@ -2096,7 +2197,7 @@ $("focPlus").onclick = () => {
 $("cat").onchange = () => { fillProd(); };
 $("prod").onchange = () => { fillSub(true); };
 $("sub").onchange = () => {
-  if ($("cat").value === "HOTEL") {
+  if (isHotelCat($("cat").value)) {
     const cap = roomCapacity($("sub").value);
     $("qty").value = Math.max(1, Math.floor(getPax() / cap));
   }
@@ -2117,7 +2218,7 @@ $("hotelNights").oninput = () => { $("err1").textContent = ""; refresh(); };
 $("tiba").addEventListener("change", function () {
   if (this.value && !$("hotelCheckIn").value) {
     $("hotelCheckIn").value = this.value;
-    if ($("cat").value === "HOTEL") refresh();
+    if (isHotelCat($("cat").value)) refresh();
   }
 });
 
@@ -2125,18 +2226,18 @@ $("add").onclick = () => {
   const { row, qty, available, nights, dateStr, stay } = current();
   $("err1").textContent = "";
   if (!row || !available) {
-    $("err1").textContent = row && row.cat === "HOTEL"
+    $("err1").textContent = row && isHotelCat(row.cat)
       ? "Terdapat malam menginap yang tidak tersedia pada tanggal/durasi yang dipilih."
       : "Layanan atau kamar tidak tersedia untuk pilihan ini.";
     return;
   }
-  const rawQty = Number($("qty").value);
+  const rawQty = isVisaCat(row.cat) ? getPax() : Number($("qty").value);
   if (!Number.isFinite(rawQty) || rawQty < 1 || !Number.isInteger(rawQty)) {
     $("err1").textContent = "Jumlah harus berupa bilangan bulat minimal 1.";
     $("qty").focus();
     return;
   }
-  if (row.cat === "HOTEL") {
+  if (isHotelCat(row.cat)) {
     const rawNights = Number($("hotelNights").value);
     if (!Number.isFinite(rawNights) || rawNights < 1 || !Number.isInteger(rawNights)) {
       $("err1").textContent = "Jumlah malam harus berupa bilangan bulat minimal 1.";
@@ -2148,10 +2249,10 @@ $("add").onclick = () => {
   items.push({
     row,
     qty,
-    nights: row.cat === "HOTEL" ? nights : 1,
-    dateStr: row.cat === "HOTEL" ? dateStr : "",
-    sarPerRoom: row.cat === "HOTEL" && stay ? stay.totalSarPerRoom : row.sar,
-    segments: row.cat === "HOTEL" && stay ? stay.segments : null,
+    nights: isHotelCat(row.cat) ? nights : 1,
+    dateStr: isHotelCat(row.cat) ? dateStr : "",
+    sarPerRoom: isHotelCat(row.cat) && stay ? stay.totalSarPerRoom : row.sar,
+    segments: isHotelCat(row.cat) && stay ? stay.segments : null,
     note: $("itemNote").value.trim()
   });
 
@@ -2186,7 +2287,8 @@ $("send").onclick = () => {
 
   const grandGroupSar = totalSarAll();
   const grandPerPayingPaxSar = grandGroupSar / payingPax;
-  const shortfalls = getHotelGroupShortfalls();
+  const citySummaries = getCityAccumulationSummaries();
+  const shortfalls = citySummaries.filter(c => c.missing > 0);
   const breakdowns = getRoomTypeBreakdowns();
 
   let m = "Assalamu’alaikum Marhaba Umrah Service 🙏\nSaya ingin berkonsultasi & memesan *Personalized Umrah* dengan rincian berikut:\n\n*DATA PEMESAN & ROMBONGAN*\n";
@@ -2203,7 +2305,7 @@ $("send").onclick = () => {
     const subSar = itemTotalSar(i);
     const title = formatItemTitle(r);
 
-    if (r.cat === "HOTEL") {
+    if (isHotelCat(r.cat)) {
       const tglHotel = i.dateStr ? fmtShortDate(i.dateStr) : "Belum ditentukan";
       m += `${k + 1}. ${title}\n`;
       m += `   Check-in: ${tglHotel} (${i.nights} malam) · ${i.qty} kamar\n`;
@@ -2220,10 +2322,18 @@ $("send").onclick = () => {
     m += `   Subtotal Gabungan: ${moneyVal(subSar, "IDR")} (${moneyVal(subSar / payingPax, "IDR")}/pax bayar)\n`;
   });
 
+  if (citySummaries.length) {
+    m += "\n*AKUMULASI KAMAR PER KOTA*\n";
+    citySummaries.forEach(cs => {
+      const statusStr = cs.missing > 0 ? `kurang ${cs.missing} jamaah` : "mencukupi";
+      m += `• ${cs.cityName}: ${cs.totalRooms} kamar (${cs.totalCap}/${pax} bed · ${statusStr})\n`;
+    });
+  }
+
   if (shortfalls.length) {
-    m += "\n*CATATAN AKUMULASI KAMAR*\n";
+    m += "\n*CATATAN KEKURANGAN KAMAR*\n";
     shortfalls.forEach(sf => {
-      m += `• ${sf.prod} (${sf.nights} malam): kapasitas ${sf.totalCap}/${pax} pax (kurang ${sf.missing} jamaah)\n`;
+      m += `• ${sf.cityName}: kapasitas ${sf.totalCap}/${pax} bed (kurang ${sf.missing} jamaah)\n`;
     });
   }
 
@@ -2300,9 +2410,11 @@ async function sync() {
       if (isNaN(sar)) return null;
       if (isNaN(idr) || idr < sar * 100) idr = sar * SAR_IDR;
       if (isNaN(usd)) usd = sar / SAR_USD;
+
+      const norm = normalizeCategoryAndProduct(r[0], r[1]);
       return {
-        cat: r[0].trim(),
-        prod: r[1].trim(),
+        cat: norm.cat,
+        prod: norm.prod,
         sub: r[2].trim(),
         sar,
         usd,
