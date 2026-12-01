@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personalized Umrah Form — Marhaba Umrah Service</title>
+<meta name="description" content="Rancang paket Umrah Private &amp; Personalized bersama Marhaba — sesuaikan jumlah jamaah, akomodasi hotel per tanggal, transportasi, muthawif, dan tiket penerbangan.">
+<meta property="og:title" content="Marhaba Personalized Umrah Portal">
+<meta property="og:description" content="Rancang paket Umrah Private &amp; Personalized bersama Marhaba dengan kalkulasi otomatis per-pax maupun gabungan.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://marhabaumrah.com/umrah-form">
+<meta property="og:image" content="https://marhabaumrah.com/preview.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Marhaba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" href="https://marhabaumrah.com/marhabaicon.webp" type="image/x-icon">
+<style>
+    *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    :root {
+        --gold: #C9A84C;
+        --gold-light: #E8D5A3;
+        --dark: #1A1A1A;
+        --dark-green: #0F2B23;
+        --green: #1B4332;
+        --cream: #F9F6F0;
+        --white: #FFFFFF;
+        --gray-100: #F7F7F7;
+        --gray-200: #E8E8E8;
+        --gray-400: #999;
+        --gray-600: #666;
+        --gray-800: #333;
+        --danger: #B3402F;
+        --warn-bg: #FFF8E7;
+        --warn-border: #D99B26;
+        --warn-text: #8A5A00;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+    .container {
+        width: 88%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 0;
+    }
+    .navbar::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .nav-inner {
+        height: 72px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+    .nav-logo-icon img {
+        display: block;
+        height: 42px;
+        width: auto;
+    }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+    }
+    .nav-links a {
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--gray-600);
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+        position: relative;
+        white-space: nowrap;
+    }
+    .nav-links a:not(.nav-cta)::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--gold);
+        transition: width 0.3s ease;
+    }
+    .nav-links a:not(.nav-cta):hover::after,
+    .nav-links a:not(.nav-cta).active::after {
+        width: 100%;
+    }
+    .nav-links a:not(.nav-cta):hover,
+    .nav-links a:not(.nav-cta).active {
+        color: var(--dark);
+    }
+    .nav-cta {
+        padding: 10px 20px;
+        background: var(--gold);
+        color: var(--white) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease !important;
+    }
+    .nav-cta:hover {
+        background: #B8943F !important;
+        color: var(--white) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(184, 148, 63, 0.25);
+    }
+
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 1001;
+        background: none;
+        border: 0;
+    }
+    .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--dark);
+        transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ==================== MOBILE MENU ==================== */
+    .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+    }
+    .mobile-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background: var(--dark-green);
+        z-index: 999;
+        padding: 100px 40px 40px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.active {
+        right: 0;
+    }
+    .mobile-menu a {
+        display: block;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: color 0.3s ease;
+    }
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+        color: var(--gold);
+    }
+    .mobile-menu a.mobile-cta {
+        color: var(--gold);
+        border-bottom: 0;
+        margin-top: 16px;
+    }
+    @media (max-width: 1080px) {
+        .hamburger {
+            display: flex;
+        }
+        .nav-links {
+            display: none;
+        }
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url("https://marhabaumrah.com/marhabahead.webp") center/cover no-repeat;
+        background-color: var(--dark-green);
+    }
+    .hero-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            rgba(15, 43, 35, 0.9) 0%,
+            rgba(15, 43, 35, 0.7) 55%,
+            rgba(15, 43, 35, 0.55) 100%
+        );
+    }
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 150px 0 130px;
+        width: 100%;
+    }
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        background: rgba(201, 168, 76, 0.15);
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        color: var(--gold-light);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 26px;
+    }
+    .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(34px, 5.2vw, 60px);
+        font-weight: 600;
+        color: var(--white);
+        line-height: 1.15;
+        margin-bottom: 20px;
+        max-width: 780px;
+    }
+    .hero h1 em {
+        font-style: italic;
+        color: var(--gold-light);
+    }
+    .hero-desc {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 630px;
+    }
+
+    /* ==================== MAIN & CARDS ==================== */
+    main {
+        margin-top: -64px;
+        position: relative;
+        z-index: 2;
+        padding-bottom: 110px;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 28px;
+        align-items: start;
+    }
+    @media (max-width: 960px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        padding: 38px 36px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+        margin-bottom: 28px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gold);
+    }
+    .card:hover {
+        box-shadow: 0 24px 65px rgba(0, 0, 0, 0.09);
+    }
+    .card h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--dark-green);
+        line-height: 1.25;
+        margin-bottom: 6px;
+    }
+    .card .sub {
+        color: var(--gray-600);
+        font-size: 14.5px;
+        line-height: 1.75;
+        margin: 0 0 24px;
+    }
+    .step {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, rgba(201, 168, 76, 0.18), rgba(201, 168, 76, 0.06));
+        color: var(--gold);
+        font: 700 15px 'Playfair Display', serif;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        vertical-align: middle;
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    @media (max-width: 600px) {
+        .row {
+            grid-template-columns: 1fr;
+        }
+        .card {
+            padding: 30px 24px;
+        }
+    }
+
+    label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--dark-green);
+        margin: 0 0 8px;
+    }
+    .f {
+        margin-bottom: 18px;
+    }
+    input, select, textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        padding: 13px 14px;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        color: var(--dark);
+        border-radius: 0;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.18);
+    }
+    textarea {
+        min-height: 96px;
+        resize: vertical;
+    }
+    .hint {
+        font-size: 12.5px;
+        color: var(--gray-600);
+        margin-top: 6px;
+    }
+
+    input[type="date"] {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        min-height: 48px;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        padding: 8px;
+        transform: scale(1.2);
+    }
+
+    /* Pax Banner */
+    .pax-banner {
+        background: var(--dark-green);
+        color: var(--white);
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+        border-left: 4px solid var(--gold);
+    }
+    .pax-banner-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+    .pax-banner-info i {
+        color: var(--gold);
+        font-size: 18px;
+    }
+    .pax-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .pax-control button {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(201, 168, 76, 0.4);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--gold-light);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+    .pax-control button:hover {
+        background: var(--gold);
+        color: var(--white);
+    }
+    .pax-control input {
+        width: 72px;
+        text-align: center;
+        padding: 7px 8px;
+        font-weight: 700;
+        font-size: 16px;
+        background: var(--white);
+        color: var(--dark-green);
+        border: 0;
+    }
+
+    /* Alert & Info Boxes */
+    .alert-box {
+        padding: 14px 16px;
+        font-size: 13.5px;
+        line-height: 1.65;
+        margin: 10px 0 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .alert-box.warn {
+        background: var(--warn-bg);
+        border-left: 3px solid var(--warn-border);
+        color: var(--warn-text);
+    }
+    .alert-box.danger {
+        background: #FDF1EF;
+        border-left: 3px solid var(--danger);
+        color: var(--danger);
+    }
+    .alert-box.info {
+        background: rgba(15, 43, 35, 0.05);
+        border-left: 3px solid var(--dark-green);
+        color: var(--dark-green);
+    }
+    .alert-box i {
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+
+    .pricebox {
+        background: var(--cream);
+        border-left: 3px solid var(--gold);
+        padding: 15px 18px;
+        font-size: 14px;
+        margin: 6px 0 20px;
+        color: var(--dark-green);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .pricebox b {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    /* Flight / Ticket Box */
+    .ticket-box {
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        border-left: 3px solid var(--gold);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .ticket-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .ticket-icon {
+        width: 46px;
+        height: 46px;
+        background: var(--dark-green);
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+    .ticket-head h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 19px;
+        color: var(--dark-green);
+        margin-bottom: 4px;
+    }
+    .ticket-head p {
+        font-size: 13.5px;
+        color: var(--gray-600);
+        line-height: 1.65;
+    }
+    .ticket-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .btn-trip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 24px;
+        background: var(--dark-green);
+        color: var(--white);
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-trip:hover {
+        background: var(--green);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(15, 43, 35, 0.2);
+    }
+    .btn-trip i {
+        color: var(--gold);
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        padding: 16px 32px;
+        font: 500 14px 'Inter', sans-serif;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 0;
+    }
+    .btn.gold {
+        background: var(--gold);
+        color: var(--white);
+    }
+    .btn.gold:hover:not(:disabled) {
+        background: #B8943F;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(201, 168, 76, 0.3);
+    }
+    .btn.gold:disabled {
+        background: var(--gray-400);
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+    .btn.wa {
+        background: var(--dark-green);
+        color: var(--white);
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 14px;
+    }
+    .btn.wa i {
+        color: var(--gold);
+        font-size: 17px;
+    }
+    .btn.wa:hover {
+        background: var(--green);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(15, 43, 35, 0.25);
+    }
+
+    /* ==================== ORDER SUMMARY ==================== */
+    .aside {
+        position: sticky;
+        top: 92px;
+    }
+    @media (max-width: 960px) {
+        .aside {
+            position: static;
+        }
+    }
+
+    .toggle-group {
+        display: flex;
+        gap: 6px;
+        background: var(--cream);
+        padding: 4px;
+        margin-bottom: 12px;
+        border: 1px solid var(--gray-200);
+    }
+    .toggle-group button {
+        flex: 1;
+        border: 0;
+        background: transparent;
+        padding: 8px 6px;
+        font: 600 12px 'Inter', sans-serif;
+        letter-spacing: 0.6px;
+        color: var(--gray-600);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .toggle-group button:hover {
+        color: var(--dark-green);
+    }
+    .toggle-group button.on {
+        background: var(--dark-green);
+        color: var(--white);
+    }
+    .toggle-group.mode button.on {
+        background: var(--gold);
+        color: var(--white);
+    }
+
+    .summary-pax-pill {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        padding: 9px 14px;
+        font-size: 12.5px;
+        color: var(--dark-green);
+        margin-bottom: 14px;
+        font-weight: 600;
+    }
+    .summary-pax-pill span {
+        color: var(--gold);
+        font-family: 'Playfair Display', serif;
+        font-size: 15px;
+    }
+
+    .empty {
+        color: var(--gray-400);
+        font-size: 14px;
+        text-align: center;
+        padding: 22px 6px;
+        border: 1px dashed var(--gray-200);
+    }
+    .item {
+        border-bottom: 1px solid var(--gray-200);
+        padding: 14px 28px 14px 0;
+        position: relative;
+    }
+    .item:last-child {
+        border-bottom: 0;
+    }
+    .item .t {
+        font-weight: 600;
+        font-size: 14.5px;
+        color: var(--dark-green);
+    }
+    .item .d {
+        font-size: 12.5px;
+        color: var(--gray-600);
+        line-height: 1.55;
+        margin-top: 2px;
+    }
+    .item .warn-tag {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 2px 8px;
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-text);
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .item .p {
+        font-weight: 700;
+        font-size: 14px;
+        margin-top: 4px;
+        color: var(--dark);
+    }
+    .item .p small {
+        font-weight: 400;
+        font-size: 11.5px;
+        color: var(--gray-600);
+    }
+    .item button {
+        position: absolute;
+        right: 0;
+        top: 12px;
+        border: 0;
+        background: none;
+        color: var(--danger);
+        font-size: 20px;
+        cursor: pointer;
+        line-height: 1;
+        transition: transform 0.3s ease;
+    }
+    .item button:hover {
+        transform: scale(1.2);
+    }
+
+    .total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 2px solid var(--gold);
+        margin-top: 12px;
+        padding-top: 14px;
+        gap: 8px;
+    }
+    .total span {
+        font-weight: 600;
+        font-size: 12.5px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--dark-green);
+    }
+    .total b {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--dark-green);
+        text-align: right;
+    }
+    .alt {
+        font-size: 12.5px;
+        color: var(--gray-600);
+        text-align: right;
+        margin-top: 2px;
+    }
+    .sub-total-note {
+        font-size: 12px;
+        color: var(--dark-green);
+        background: rgba(201, 168, 76, 0.12);
+        padding: 8px 12px;
+        margin: 12px 0 18px;
+        text-align: right;
+    }
+    .note {
+        font-size: 12.5px;
+        color: var(--gray-600);
+        margin-top: 14px;
+        text-align: center;
+    }
+    .sync {
+        font-size: 12px;
+        color: var(--gray-600);
+        margin-top: 10px;
+    }
+    .err {
+        color: var(--danger);
+        font-size: 13px;
+        margin-top: 8px;
+        min-height: 18px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+        padding: 80px 0 0;
+        background: var(--dark);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+    }
+    .footer-top {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+        gap: 44px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-brand p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-top: 16px;
+        max-width: 320px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+    .footer-brand-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--white);
+    }
+    .footer-col h4 {
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+    .footer-col ul {
+        list-style: none;
+    }
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+        color: rgba(255, 255, 255, 0.55);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s ease;
+    }
+    .footer-col ul li a:hover {
+        color: var(--gold);
+    }
+    .sosmed-col ul li i {
+        margin-right: 8px;
+        color: var(--gold);
+        width: 16px;
+        text-align: center;
+    }
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 28px 0;
+        font-size: 13px;
+    }
+    .footer-bottom a {
+        color: var(--gold);
+        text-decoration: none;
+    }
+
+    /* ==================== SCROLL REVEAL ==================== */
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+        .footer-top {
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+        }
+    }
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: clamp(30px, 8vw, 44px);
+        }
+        .hero-content {
+            padding: 130px 0 110px;
+        }
+        .footer-top {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        .footer-bottom {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+    @media (max-width: 480px) {
+        .container {
+            width: 90%;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" aria-label="Navigasi Utama">
+        <div class="container nav-inner">
+            <a href="https://marhabaumrah.com" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <img src="https://marhabaumrah.com/marhabalogo.webp" alt="Marhaba Logo">
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a>
+            </ul>
+            <button class="hamburger" id="hamburger" type="button" aria-label="Buka atau tutup menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay & Menu -->
+   <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu" aria-label="Menu Mobile">
+        <a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a>
+    </div>
+	
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">Umrah Private &amp; Personalized</div>
+            <h1>Bangun Program <em>Umrah Impian</em> Bersama Marhaba</h1>
+            <p class="hero-desc">Sesuaikan jumlah jamaah, pilihan hotel berdasarkan tanggal menginap, transportasi private, muthawif, hingga kebutuhan tiket penerbangan dengan kalkulasi otomatis harga gabungan maupun per-pax.</p>
+        </div>
+    </section>
+
+    <main>
+        <div class="container grid">
+            <div>
+                <!-- STEP 1: IDENTITAS & JUMLAH PAX -->
+                <section class="card reveal">
+                    <h2><span class="step">1</span>Identitas &amp; Jumlah Jamaah</h2>
+                    <p class="sub">Tentukan identitas pemesan serta jumlah jamaah (pax) sebagai dasar kalkulasi seluruh layanan.</p>
+                    <div class="row">
+                        <div class="f"><label for="nama">Nama lengkap *</label><input id="nama" placeholder="Nama Anda"></div>
+                        <div class="f"><label for="wa">No. WhatsApp *</label><input id="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+                    </div>
+                    <div class="row">
+                        <div class="f"><label for="travel">Nama keluarga / grup</label><input id="travel" placeholder="Opsional (misal: Keluarga Bpk. Ahmad)"></div>
+                        <div class="f"><label for="tiba">Rencana tanggal keberangkatan</label><input id="tiba" type="date"></div>
+                    </div>
+
+                    <div class="pax-banner">
+                        <div class="pax-banner-info">	
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>Total Jamaah (Pax)</strong><br>
+                                <span>Otomatis menyesuaikan paket handling, kapasitas kamar, armada, &amp; pembagian biaya per-pax.</span>
+                            </div>
+                        </div>
+                        <div class="pax-control">
+                            <button type="button" id="paxMinus" aria-label="Kurangi jamaah">−</button>
+                            <input id="pax" type="number" min="1" step="1" value="4" inputmode="numeric" aria-label="Jumlah jamaah (pax)">
+                            <button type="button" id="paxPlus" aria-label="Tambah jamaah">+</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 2: PILIH KOMPONEN UMRAH -->
+                <section class="card reveal reveal-delay-1">
+                    <h2><span class="step">2</span>Susun Komponen Umrah</h2>
+                    <p class="sub">Pilih hotel, transportasi, handling, muthawif, visa, atau transmitter sesuai kebutuhan rombongan Anda.</p>
+
+                    <div class="row">
+                        <div class="f"><label for="cat">Kategori</label><select id="cat"></select></div>
+                        <div class="f"><label for="prod">Produk / Hotel / Armada</label><select id="prod"></select></div>
+                    </div>
+
+                    <!-- Dynamic Date Row for HOTEL -->
+                    <div class="row" id="hotelDateWrap" style="display:none;">
+                        <div class="f">
+                            <label for="hotelCheckIn">Tanggal Check-in Hotel *</label>
+                            <input id="hotelCheckIn" type="date">
+                            <div class="hint">Harga hotel menyesuaikan tanggal menginap.</div>
+                        </div>
+                        <div class="f">
+                            <label for="hotelNights">Jumlah Malam</label>
+                            <input id="hotelNights" type="number" min="1" step="1" value="3" inputmode="numeric">
+                            <div class="hint" id="hotelCheckoutHint"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="f" id="subWrap"><label for="sub" id="subLabel">Layanan / rute</label><select id="sub"></select></div>
+                        <div class="f" id="qtyWrap">
+                            <label for="qty" id="qtyLabel">Jumlah</label>
+                            <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+                            <div class="hint" id="qtyHint"></div>
+                        </div>
+                    </div>
+
+                    <div id="dynamicAlert"></div>
+
+                    <div class="f"><label for="itemNote">Catatan jadwal / permintaan khusus komponen ini</label><input id="itemNote" placeholder="Contoh: Rombongan keluarga 2 anak, dekat pintu masuk, dll."></div>
+
+                    <div class="pricebox">
+                        <span id="pbLabel">Harga</span>
+                        <b id="pbVal">-</b>
+                    </div>
+
+                    <button class="btn gold" id="add" type="button">
+                        <i class="fas fa-plus" style="font-size:12px;"></i> Tambah ke Rencana Umrah
+                    </button>
+                    <div class="err" id="err1"></div>
+                    <div class="sync" id="sync"></div>
+                </section>
+
+                <!-- STEP 3: KOMPONEN TIKET PENERBANGAN (TRIP.COM) -->
+                <section class="card reveal reveal-delay-1">
+                    <h2><span class="step">3</span>Tiket Penerbangan</h2>
+                    <p class="sub">Harga tiket pesawat bersifat fluktuatif mengikuti jadwal maskapai. Cek estimasi harga aktual langsung atau sertakan catatan rencana penerbangan Anda.</p>
+                    <div class="ticket-box">
+                        <div class="ticket-head">
+                            <div class="ticket-icon"><i class="fas fa-plane-departure"></i></div>
+                            <div>
+                                <h3>Cek &amp; Pesan Tiket Pesawat via Trip.com</h3>
+                                <p>Bandingkan jadwal penerbangan langsung maupun transit menuju Jeddah (JED) atau Madinah (MED) sesuai tanggal keberangkatan rombongan Anda.</p>
+                            </div>
+                        </div>
+                        <div class="ticket-actions">
+                            <a id="tripLink" href="https://www.trip.com/flights/" target="_blank" rel="noopener noreferrer" class="btn-trip">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Cek Harga Tiket di Trip.com
+                            </a>
+                        </div>
+                        <div class="f" style="margin-bottom:0;">
+                            <label for="tiketNote">Preferensi Maskapai / Rute / Estimasi Tiket (Opsional)</label>
+                            <input id="tiketNote" placeholder="Contoh: Saudia Airlines CGK-JED PP, atau sudah punya tiket mandiri">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 4: CATATAN TAMBAHAN -->
+                <section class="card reveal reveal-delay-2">
+                    <h2><span class="step">4</span>Catatan Tambahan</h2>
+                    <p class="sub">Opsional, tuliskan preferensi khusus seperti kebutuhan kursi roda, pendampingan lansia, atau agenda ziarah tambahan.</p>
+                    <div class="f" style="margin-bottom:0;"><textarea id="catatan" placeholder="Tulis catatan tambahan Anda di sini..."></textarea></div>
+                </section>
+            </div>
+
+            <!-- RINGKASAN ESTIMASI -->
+            <aside class="aside">
+                <section class="card reveal reveal-delay-1">
+                    <h2>Ringkasan Paket</h2>
+                    <p class="sub">Pilih mata uang &amp; mode tampilan biaya (Gabungan atau Satuan Per-Pax).</p>
+
+                    <div class="summary-pax-pill">
+                        <div><i class="fas fa-users" style="color:var(--gold);margin-right:6px;"></i> Kapasitas Rombongan</div>
+                        <span id="summaryPaxText">4 Pax</span>
+                    </div>
+
+                    <!-- Currency Toggle -->
+                    <div class="toggle-group" id="cur"></div>
+
+                    <!-- Mode Toggle: Gabungan vs Per-Pax -->
+                    <div class="toggle-group mode" id="calcMode">
+                        <button type="button" class="on" data-m="GROUP">Harga Gabungan</button>
+                        <button type="button" data-m="PAX">Harga Satuan (/Pax)</button>
+                    </div>
+
+                    <div id="items"></div>
+
+                    <div class="total">
+                        <span id="grandLabel">Total Gabungan</span>
+                        <b id="grand">-</b>
+                    </div>
+                    <div class="alt" id="alt"></div>
+                    <div class="sub-total-note" id="modeSubNote" style="display:none;"></div>
+
+                    <button class="btn wa" id="send" type="button">
+                        <i class="fab fa-whatsapp"></i> Konsultasi &amp; Kirim via WhatsApp
+                    </button>
+                    <div class="err" id="err2"></div>
+                    <p class="note">Harga bersifat estimasi di luar tiket pesawat dan akan dikonfirmasi kembali oleh konsultan Marhaba.</p>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-brand-name">Marhaba</div>
+                    <p>Menemani Tamu Allah di Setiap Langkah.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Tautan Utama</h4>
+                    <ul>
+                        <li><a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener">MAPS</a></li>
+                        <li><a href="https://marhabaumrah.com/handling-form">Ground Handling</a></li>
+                        <li><a href="https://marhabaumrah.com/umrah-form">Umrah Private</a></li>
+                        <li><a href="https://marhabaumrah.com/#layanan">Layanan Kami</a></li>
+                        <li><a href="https://marhabaumrah.com/#testimoni">Testimoni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col sosmed-col">
+                    <h4>Sosial Media</h4>
+                    <ul>
+                        <li><a href="https://instagram.com/marhabaumrah" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col sosmed-col">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><a href="https://wa.me/628211505052" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Marhaba Umrah Service. All Rights Reserved.</span>
+                <span><a href="https://anshorihasyir.my.canva.site" target="_blank" rel="noopener">Designed &amp; Developed by Hasyir</a></span>
+            </div>
+        </div>
+    </footer>
+
+<script>
+const WA_NUMBER = "628211505052";
+/* Ganti SHEET_ID di bawah ini dengan ID Google Spreadsheet "Marhaba Personalized Umrah Form Database" Anda */
+const SHEET_ID = "https://script.google.com/macros/s/AKfycbyVTBZBLw9g6nkxIz5lQgRRUkQaEVYYEVV-UmnL9Sx5fJVc5vNgcWW07rPyjZdqxXuAeg/exec";
+const SAR_USD = 3.75;
+const SAR_IDR = 4900;
+
+/* Format baris EMBED: [Kategori, Produk, Sub Produk, Harga SAR, Keterangan, Tanggal Mulai (YYYY-MM-DD), Tanggal Selesai (YYYY-MM-DD)] */
+const EMBED = [
+  ["FULL HANDLING", "Ekonomi", "1 PAX", 4087.5, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "2 PAX", 1837.5, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "3 PAX", 1275.0, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "4 PAX", 900.0, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "5-9 PAX", 712.5, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "10-14 PAX", 348.75, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "15-19 PAX", 273.75, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "20-24 PAX", 236.25, "/pax", "", ""],
+  ["FULL HANDLING", "Ekonomi", "25++ PAX", 217.5, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "1 PAX", 4125.0, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "2 PAX", 1875.0, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "3 PAX", 1312.5, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "4 PAX", 937.5, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "5-9 PAX", 750.0, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "10-14 PAX", 386.25, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "15-19 PAX", 311.25, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "20-24 PAX", 273.75, "/pax", "", ""],
+  ["FULL HANDLING", "Reguler", "25++ PAX", 255.0, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "1 PAX", 5325.0, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "2 PAX", 2062.5, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "3 PAX", 1462.5, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "4 PAX", 1087.5, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "5-9 PAX", 900.0, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "10-14 PAX", 498.75, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "15-19 PAX", 423.75, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "20-24 PAX", 386.25, "/pax", "", ""],
+  ["FULL HANDLING", "Eksklusif", "25++ PAX", 367.5, "/pax", "", ""],
+  ["TRANSMITTER", "Sewa Per-Event", "1-19 PAX", 8.0, "/unit", "", ""],
+  ["TRANSMITTER", "Sewa Per-Event", "20-50 PAX", 7.0, "/unit", "", ""],
+  ["TRANSMITTER", "Sewa Per-Event", "51-99 PAX", 6.0, "/unit", "", ""],
+  ["TRANSMITTER", "Sewa Per-Event", "100++ PAX", 5.0, "/unit", "", ""],
+  ["CHECK-IN/OUT", "Grup Kecil 1-4 Kamar", "Check-in Only", 150.0, "/group atau hotel", "", ""],
+  ["CHECK-IN/OUT", "Grup Kecil 1-4 Kamar", "Check-out Only", 100.0, "/group atau hotel", "", ""],
+  ["CHECK-IN/OUT", "Grup Kecil 1-4 Kamar", "Check-in + Out", 250.0, "/group atau hotel", "", ""],
+  ["CHECK-IN/OUT", "Grup Besar 5++ Kamar", "Check-in Only", 150.0, "/group atau hotel", "", ""],
+  ["CHECK-IN/OUT", "Grup Besar 5++ Kamar", "Check-out Only", 100.0, "/group atau hotel", "", ""],
+  ["CHECK-IN/OUT", "Grup Besar 5++ Kamar", "Check-in + Out", 250.0, "/group atau hotel", "", ""],
+  ["TRANSPORT", "HIACE", "Jeddah - Jeddah Airport", 250.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Jeddah Airport - Jeddah", 250.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Mekkah - Jeddah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Jeddah - Mekkah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Mekkah - Thaif", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Thaif - Mekkah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Mekkah - Madinah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Madinah - Mekkah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Jeddah - Madinah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Madinah - Jeddah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Madinah Airport - Madinah", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Madinah - Madinah Airport", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "City Tour Mekkah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "City Tour Madinah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Madinah - Madinah Train", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Mekkah - Mekkah Train", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Full Package", 3000.0, "/vehicle", "", ""],
+  ["TRANSPORT", "HIACE", "Full Package + Thaif", 3600.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Jeddah - Jeddah Airport", 200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Jeddah Airport - Jeddah", 200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Mekkah - Jeddah", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Jeddah - Mekkah", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Mekkah - Thaif", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Thaif - Mekkah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Mekkah - Madinah", 750.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Madinah - Mekkah", 750.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Jeddah - Madinah", 750.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Madinah - Jeddah", 750.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Madinah Airport - Madinah", 200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Madinah - Madinah Airport", 200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "City Tour Mekkah", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "City Tour Madinah", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Madinah - Madinah Train", 200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Mekkah - Mekkah Train", 200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Full Package", 2000.0, "/vehicle", "", ""],
+  ["TRANSPORT", "STARIA", "Full Package + Thaif", 2400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Jeddah - Jeddah Airport", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Jeddah Airport - Jeddah", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Mekkah - Jeddah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Jeddah - Mekkah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Mekkah - Thaif", 500.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Thaif - Mekkah", 500.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Mekkah - Madinah", 1200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Madinah - Mekkah", 1200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Jeddah - Madinah", 1200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Madinah - Jeddah", 1200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Madinah Airport - Madinah", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Madinah - Madinah Airport", 300.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "City Tour Mekkah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "City Tour Madinah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Madinah - Madinah Train", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Mekkah - Mekkah Train", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Full Package", 3600.0, "/vehicle", "", ""],
+  ["TRANSPORT", "GMC", "Full Package + Thaif", 4200.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Jeddah - Jeddah Airport", 250.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Jeddah Airport - Jeddah", 250.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Mekkah - Jeddah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Jeddah - Mekkah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Mekkah - Thaif", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Thaif - Mekkah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Mekkah - Madinah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Madinah - Mekkah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Jeddah - Madinah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Madinah - Jeddah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Madinah Airport - Madinah", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Madinah - Madinah Airport", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "City Tour Mekkah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "City Tour Madinah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Madinah - Madinah Train", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Mekkah - Mekkah Train", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Full Package", 3000.0, "/vehicle", "", ""],
+  ["TRANSPORT", "BUS", "Full Package + Thaif", 3600.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Jeddah - Jeddah Airport", 250.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Jeddah Airport - Jeddah", 250.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Mekkah - Jeddah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Jeddah - Mekkah", 400.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Mekkah - Thaif", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Thaif - Mekkah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Mekkah - Madinah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Madinah - Mekkah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Jeddah - Madinah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Madinah - Jeddah", 900.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Madinah Airport - Madinah", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Madinah - Madinah Airport", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "City Tour Mekkah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "City Tour Madinah", 450.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Madinah - Madinah Train", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Mekkah - Mekkah Train", 350.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Full Package", 3000.0, "/vehicle", "", ""],
+  ["TRANSPORT", "COASTER", "Full Package + Thaif", 3600.0, "/vehicle", "", ""],
+  ["MUTHAWIF", "Muthawif", "Full Pendamping", 350.0, "/hari", "", ""],
+  ["MUTHAWIF", "Muthawif", "Pengantaran Only", 350.0, "/hari", "", ""],
+  ["VISA", "Visa", "Visa Only", 468.75, "/pax", "", ""],
+  ["VISA", "Visa", "Visa + Raudhah", 506.25, "/pax", "", ""],
+  ["VISA", "Visa", "Visa + Bus", 506.25, "/pax", "", ""],
+  ["VISA", "Visa", "Visa + Bus + Raudhah", 562.5, "/pax", "", ""],
+  ["HOTEL", "MED Anshar Golden Tulip", "Double", 800.0, "/malam", "", ""],
+  ["HOTEL", "MED Anshar Golden Tulip", "Triple", 850.0, "/malam", "", ""],
+  ["HOTEL", "MED Anshar Golden Tulip", "Quadruple", 900.0, "/malam", "", ""],
+  ["HOTEL", "MED Triple One", "Double", 850.0, "/malam", "", ""],
+  ["HOTEL", "MED Triple One", "Triple", 900.0, "/malam", "", ""],
+  ["HOTEL", "MED Triple One", "Quadruple", 950.0, "/malam", "", ""],
+  ["HOTEL", "MED Dar Na'em", "Double", 700.0, "/malam", "", ""],
+  ["HOTEL", "MED Dar Na'em", "Triple", 750.0, "/malam", "", ""],
+  ["HOTEL", "MED Dar Na'em", "Quadruple", 800.0, "/malam", "", ""],
+  ["HOTEL", "MEC Pullman Zam Zam", "Double", 1800.0, "/malam", "", ""],
+  ["HOTEL", "MEC Pullman Zam Zam", "Triple", 2000.0, "/malam", "", ""],
+  ["HOTEL", "MEC Pullman Zam Zam", "Quadruple", 2250.0, "/malam", "", ""],
+  ["HOTEL", "MEC Olayan Ajyad", "Double", 1250.0, "/malam", "", ""],
+  ["HOTEL", "MEC Olayan Ajyad", "Triple", 1500.0, "/malam", "", ""],
+  ["HOTEL", "MEC Olayan Ajyad", "Quadruple", 1750.0, "/malam", "", ""],
+  ["HOTEL", "MEC Snood Ajyad", "Double", 700.0, "/malam", "", ""],
+  ["HOTEL", "MEC Snood Ajyad", "Triple", 750.0, "/malam", "", ""],
+  ["HOTEL", "MEC Snood Ajyad", "Quadruple", 800.0, "/malam", "", ""]
+];
+
+const mk = r => ({
+  cat: r[0],
+  prod: r[1],
+  sub: r[2],
+  sar: r[3],
+  usd: r[3] / SAR_USD,
+  idr: r[3] * SAR_IDR,
+  unit: r[4],
+  startDate: r[5] || "",
+  endDate: r[6] || ""
+});
+
+let DB = EMBED.map(mk);
+let cur = "IDR";
+let calcMode = "GROUP"; // "GROUP" = Harga Gabungan, "PAX" = Harga Satuan /Pax
+let items = [];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nf = new Intl.NumberFormat("id-ID");
+
+function getPax() {
+  return Math.max(1, Math.floor(Number($("pax").value) || 1));
+}
+
+const moneyVal = (sarVal, c = cur) => {
+  const idrVal = sarVal * SAR_IDR;
+  const usdVal = sarVal / SAR_USD;
+  if (c === "IDR") return "Rp " + nf.format(Math.round(idrVal));
+  if (c === "SAR") return "SAR " + nf.format(+sarVal.toFixed(2));
+  return "USD " + nf.format(+usdVal.toFixed(2));
+};
+
+const money = (r, c = cur) => c === "IDR"
+  ? "Rp " + nf.format(Math.round(r.idr))
+  : c === "SAR"
+    ? "SAR " + nf.format(+r.sar.toFixed(2))
+    : "USD " + nf.format(+r.usd.toFixed(2));
+
+const uniq = a => [...new Set(a)];
+
+/* Kategori bertingkat otomatis menyesuaikan Total Pax */
+const TIERED_CATS = ["FULL HANDLING", "TRANSMITTER"];
+const isTieredCat = c => TIERED_CATS.includes(c);
+const isTiered = () => isTieredCat($("cat").value);
+
+function tierMatch(sub, n) {
+  let m;
+  if ((m = sub.match(/(\d+)\s*-\s*(\d+)/))) return n >= +m[1] && n <= +m[2];
+  if ((m = sub.match(/(\d+)\s*\+\+/))) return n >= +m[1];
+  if ((m = sub.match(/^(\d+)/))) return n === +m[1];
+  return false;
+}
+
+/* Kapasitas tipe kamar hotel */
+function roomCapacity(sub) {
+  const s = String(sub || "").toLowerCase();
+  if (s.includes("single") || s.includes("1")) return 1;
+  if (s.includes("double") || s.includes("twin") || s.includes("2")) return 2;
+  if (s.includes("triple") || s.includes("3")) return 3;
+  if (s.includes("quad") || s.includes("4")) return 4;
+  if (s.includes("quint") || s.includes("5")) return 5;
+  return 2;
+}
+
+/* Rekomendasi jumlah armada berdasarkan Total Pax */
+function recommendedVehicles(prod, pax) {
+  const p = String(prod || "").toUpperCase();
+  let cap = 7;
+  if (p.includes("GMC")) cap = 5;
+  else if (p.includes("STARIA")) cap = 7;
+  else if (p.includes("HIACE")) cap = 10;
+  else if (p.includes("COASTER")) cap = 20;
+  else if (p.includes("BUS")) cap = 45;
+  return Math.max(1, Math.ceil(pax / cap));
+}
+
+/* Cek kecocokan baris database hotel dengan tanggal check-in */
+function resolveHotelRow(cat, prod, sub, dateStr) {
+  const candidates = DB.filter(r => r.cat === cat && r.prod === prod && r.sub === sub);
+  if (!candidates.length) return { status: "UNAVAILABLE", row: null };
+
+  const datedRows = candidates.filter(r => r.startDate || r.endDate);
+  const openRows = candidates.filter(r => !r.startDate && !r.endDate);
+
+  // Jika ada entri berbasis tanggal di database
+  if (datedRows.length > 0) {
+    if (!dateStr) {
+      // Jika user belum mengisi tanggal, pakai openRow jika ada, atau baris pertama
+      const fallback = openRows[0] || datedRows[0];
+      const unavail = fallback.sar <= 0 || fallback.unit.toUpperCase().includes("TIDAK TERSEDIA");
+      return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: fallback };
+    }
+    const matched = datedRows.find(r => {
+      const afterStart = !r.startDate || dateStr >= r.startDate;
+      const beforeEnd = !r.endDate || dateStr <= r.endDate;
+      return afterStart && beforeEnd;
+    });
+    if (matched) {
+      const unavail = matched.sar <= 0 || matched.unit.toUpperCase().includes("TIDAK TERSEDIA");
+      return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: matched };
+    }
+    // Jika tanggal di luar rentang yang terdaftar dan tidak ada tarif umum, tandai tidak tersedia
+    if (openRows.length === 0) {
+      return { status: "UNAVAILABLE", row: null };
+    }
+  }
+
+  const baseRow = openRows[0] || candidates[0];
+  const unavail = !baseRow || baseRow.sar <= 0 || baseRow.unit.toUpperCase().includes("TIDAK TERSEDIA");
+  return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: baseRow };
+}
+
+function unitText(row) {
+  if (!row) return "pax";
+  const u = row.unit.toLowerCase();
+  if (row.cat === "HOTEL") return "kamar";
+  if (row.cat === "CHECK-IN/OUT") return "grup/hotel";
+  if (u.includes("hari") || u.includes("muthawif")) return "hari";
+  if (u.includes("vehicle")) return "kendaraan";
+  if (u.includes("unit")) return "unit";
+  return "pax";
+}
+
+function quantityLabel(row) {
+  if (!row) return "Jumlah";
+  const u = row.unit.toLowerCase();
+  if (row.cat === "HOTEL") return "Jumlah kamar";
+  if (row.cat === "FULL HANDLING") return "Jumlah jamaah (pax)";
+  if (row.cat === "TRANSMITTER") return "Jumlah unit transmitter";
+  if (row.cat === "CHECK-IN/OUT") return "Jumlah grup / hotel";
+  if (u.includes("hari") || u.includes("muthawif")) return "Jumlah hari";
+  if (u.includes("vehicle")) return "Jumlah kendaraan";
+  return "Jumlah jamaah (pax)";
+}
+
+function fillCat() {
+  // Urutan kategori yang nyaman untuk Personalized Umrah
+  const preferredOrder = ["HOTEL", "FULL HANDLING", "TRANSPORT", "MUTHAWIF", "VISA", "TRANSMITTER", "CHECK-IN/OUT"];
+  const allCats = uniq(DB.map(r => r.cat));
+  const sortedCats = [
+    ...preferredOrder.filter(c => allCats.includes(c)),
+    ...allCats.filter(c => !preferredOrder.includes(c))
+  ];
+  $("cat").innerHTML = sortedCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  fillProd();
+}
+
+function fillProd() {
+  const selectedCat = $("cat").value;
+  const prods = uniq(DB.filter(r => r.cat === selectedCat).map(r => r.prod));
+  $("prod").innerHTML = prods.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+  fillSub();
+}
+
+function fillSub(preserveAutoQty = true) {
+  const selectedCat = $("cat").value;
+  const selectedProd = $("prod").value;
+  const pax = getPax();
+  const rows = DB.filter(r => r.cat === selectedCat && r.prod === selectedProd);
+  const uniqueSubs = uniq(rows.map(r => r.sub));
+
+  $("subLabel").textContent = selectedCat === "HOTEL" ? "Tipe kamar" : "Layanan / rute";
+  $("subWrap").style.display = isTiered() ? "none" : "block";
+  $("hotelDateWrap").style.display = selectedCat === "HOTEL" ? "grid" : "none";
+
+  $("sub").innerHTML = uniqueSubs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+
+  if (preserveAutoQty) {
+    applySmartDefaults();
+  }
+  refresh();
+}
+
+function applySmartDefaults() {
+  const cat = $("cat").value;
+  const prod = $("prod").value;
+  const sub = $("sub").value;
+  const pax = getPax();
+
+  if (cat === "HOTEL") {
+    const cap = roomCapacity(sub);
+    // Default jumlah kamar otomatis menyesuaikan jumlah pax (misal 5 pax Quad -> default 1 kamar agar peringatan sisa jamaah langsung terlihat, atau user bisa ubah)
+    $("qty").value = Math.max(1, Math.floor(pax / cap));
+    if (!$("hotelCheckIn").value && $("tiba").value) {
+      $("hotelCheckIn").value = $("tiba").value;
+    }
+  } else if (cat === "FULL HANDLING" || cat === "TRANSMITTER" || cat === "VISA") {
+    $("qty").value = pax;
+  } else if (cat === "TRANSPORT") {
+    $("qty").value = recommendedVehicles(prod, pax);
+  } else {
+    $("qty").value = 1;
+  }
+}
+
+function current() {
+  const cat = $("cat").value;
+  const prod = $("prod").value;
+  const subVal = $("sub").value;
+  const pax = getPax();
+  const rows = DB.filter(r => r.cat === cat && r.prod === prod);
+  const qty = Math.max(1, Math.floor(Number($("qty").value) || 1));
+
+  if (isTiered()) {
+    // Tier mengikuti Total Pax rombongan
+    const matched = rows.find(r => tierMatch(r.sub, pax)) || rows[0] || null;
+    return { row: matched, qty, available: !!matched, nights: 1 };
+  }
+
+  if (cat === "HOTEL") {
+    const dateStr = $("hotelCheckIn").value;
+    const nights = Math.max(1, Math.floor(Number($("hotelNights").value) || 1));
+    const res = resolveHotelRow(cat, prod, subVal, dateStr);
+    return {
+      row: res.row,
+      qty,
+      available: res.status === "AVAILABLE",
+      nights,
+      dateStr
+    };
+  }
+
+  const matched = rows.find(r => r.sub === subVal) || rows[0] || null;
+  return { row: matched, qty, available: !!matched, nights: 1 };
+}
+
+function refresh() {
+  const cat = $("cat").value;
+  const prod = $("prod").value;
+  const pax = getPax();
+  const { row, qty, available, nights, dateStr } = current();
+  const alertBox = $("dynamicAlert");
+  alertBox.innerHTML = "";
+
+  $("summaryPaxText").textContent = `${pax} Pax`;
+
+  // Update checkout hint untuk hotel
+  if (cat === "HOTEL") {
+    if (dateStr) {
+      const dIn = new Date(dateStr + "T00:00");
+      const dOut = new Date(dIn);
+      dOut.setDate(dOut.getDate() + nights);
+      $("hotelCheckoutHint").textContent = "Check-out: " + dOut.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    } else {
+      $("hotelCheckoutHint").textContent = "Pilih tanggal check-in untuk cek tarif & ketersediaan.";
+    }
+  }
+
+  if (!row || !available) {
+    $("qtyLabel").textContent = cat === "HOTEL" ? "Jumlah kamar" : "Jumlah";
+    $("qtyHint").textContent = "";
+    $("pbLabel").textContent = "Kamar tidak tersedia";
+    $("pbVal").textContent = "Tidak Tersedia";
+    $("add").disabled = true;
+
+    if (cat === "HOTEL") {
+      alertBox.innerHTML = `<div class="alert-box danger"><i class="fas fa-circle-exclamation"></i><div><strong>Kamar tidak tersedia</strong> untuk tipe <b>${esc($("sub").value)}</b> pada tanggal yang dipilih. Silakan pilih tanggal lain, tipe kamar berbeda, atau hubungi tim Marhaba untuk cek kuota khusus.</div></div>`;
+    }
+    return;
+  }
+
+  $("add").disabled = false;
+  $("qtyLabel").textContent = quantityLabel(row);
+
+  // Hint & validasi kapasitas sesuai jumlah pax
+  if (cat === "HOTEL") {
+    const cap = roomCapacity(row.sub);
+    const totalCap = qty * cap;
+    const diff = pax - totalCap;
+    $("qtyHint").textContent = `Kapasitas 1 kamar ${row.sub}: maks. ${cap} jamaah (Total kapasitas dipilih: ${totalCap} pax).`;
+
+    if (diff > 0) {
+      alertBox.innerHTML = `<div class="alert-box warn"><i class="fas fa-triangle-exclamation"></i><div><strong>Perhatian Kapasitas Kamar:</strong> Total rombongan <b>${pax} jamaah</b>, sedangkan ${qty} kamar <b>${esc(row.sub)}</b> hanya menampung <b>${totalCap} jamaah</b>. Terdeteksi <b>${diff} jamaah belum mendapatkan kamar</b> (silakan tambah jumlah kamar atau tambah tipe kamar lain).</div></div>`;
+    } else if (totalCap > pax) {
+      alertBox.innerHTML = `<div class="alert-box info"><i class="fas fa-circle-info"></i><div>Kapasitas ${qty} kamar <b>${esc(row.sub)}</b> (${totalCap} bed) mencukupi untuk <b>${pax} jamaah</b> (tersisa ${totalCap - pax} bed kosong).</div></div>`;
+    }
+
+    const totalSar = row.sar * qty * nights;
+    $("pbLabel").textContent = `${money(row)} /malam × ${qty} kamar × ${nights} malam`;
+    $("pbVal").textContent = moneyVal(totalSar);
+    return;
+  }
+
+  if (isTiered()) {
+    $("qtyHint").textContent = cat === "TRANSMITTER"
+      ? `Tier harga otomatis menyesuaikan total rombongan (${pax} pax): ${row.sub}.`
+      : `Tarif paket otomatis mengikuti total rombongan (${pax} pax): ${row.sub}.`;
+  } else if (cat === "TRANSPORT") {
+    const rec = recommendedVehicles(prod, pax);
+    $("qtyHint").textContent = `Rekomendasi untuk ${pax} jamaah: minimal ${rec} unit ${prod}.`;
+  } else if (cat === "CHECK-IN/OUT") {
+    $("qtyHint").textContent = "Isi jumlah grup atau hotel yang membutuhkan layanan check-in / check-out.";
+  } else {
+    $("qtyHint").textContent = "";
+  }
+
+  const u = unitText(row);
+  $("pbLabel").textContent = `${money(row)} ${row.unit.trim()} × ${qty} ${u}`;
+  $("pbVal").textContent = money({ idr: row.idr * qty, sar: row.sar * qty, usd: row.usd * qty });
+}
+
+function renderCur() {
+  $("cur").innerHTML = ["IDR", "SAR", "USD"].map(c => `<button type="button" class="${c === cur ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
+  $("cur").querySelectorAll("button").forEach(b => {
+    b.onclick = () => {
+      cur = b.dataset.c;
+      renderCur();
+      renderItems();
+      refresh();
+    };
+  });
+}
+
+function renderMode() {
+  $("calcMode").querySelectorAll("button").forEach(b => {
+    b.classList.toggle("on", b.dataset.m === calcMode);
+    b.onclick = () => {
+      calcMode = b.dataset.m;
+      renderMode();
+      renderItems();
+    };
+  });
+}
+
+function formatItemTitle(r) {
+  if (r.cat === "HOTEL") return `Hotel · ${r.prod} (${r.sub})`;
+  if (r.cat === "FULL HANDLING") return `Full Handling ${r.prod}`;
+  if (r.cat === "TRANSMITTER") return `Transmitter · ${r.prod}`;
+  if (r.cat === "TRANSPORT") return `${r.prod} · ${r.sub}`;
+  if (r.cat === "CHECK-IN/OUT") return `Check-in / Check-out · ${r.sub}`;
+  return r.sub;
+}
+
+function itemTotalSar(item) {
+  if (item.row.cat === "HOTEL") {
+    return item.row.sar * item.qty * (item.nights || 1);
+  }
+  return item.row.sar * item.qty;
+}
+
+function totalSarAll() {
+  return items.reduce((sum, it) => sum + itemTotalSar(it), 0);
+}
+
+function renderItems() {
+  const box = $("items");
+  const pax = getPax();
+  const divisor = calcMode === "PAX" ? pax : 1;
+
+  if (!items.length) {
+    box.innerHTML = '<div class="empty">Belum ada komponen umrah dipilih.</div>';
+  } else {
+    box.innerHTML = items.map((i, k) => {
+      const r = i.row;
+      const groupSar = itemTotalSar(i);
+      const displaySar = groupSar / divisor;
+
+      let detailLine = "";
+      let warnBadge = "";
+
+      if (r.cat === "HOTEL") {
+        const cap = roomCapacity(r.sub) * i.qty;
+        const unallocated = pax - cap;
+        const dateLabel = i.dateStr
+          ? new Date(i.dateStr + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })
+          : "Tanggal fleksibel";
+        detailLine = `${dateLabel} · ${i.qty} kamar × ${i.nights} malam × ${money(r)}`;
+        if (unallocated > 0) {
+          warnBadge = `<div class="warn-tag">⚠ ${unallocated} jamaah belum dapat kamar</div>`;
+        }
+      } else {
+        detailLine = `${isTieredCat(r.cat) ? esc(r.sub) + " · " : ""}${i.qty} ${unitText(r)} × ${money(r)}`;
+      }
+
+      if (i.note) {
+        detailLine += `<br>${esc(i.note)}`;
+      }
+
+      const perPaxNote = calcMode === "PAX"
+        ? ` <small>(Gabungan: ${moneyVal(groupSar)})</small>`
+        : "";
+
+      return `<div class="item">
+        <div class="t">${esc(formatItemTitle(r))}</div>
+        <div class="d">${detailLine}</div>
+        ${warnBadge}
+        <div class="p">${moneyVal(displaySar)}${perPaxNote}</div>
+        <button type="button" data-k="${k}" aria-label="Hapus">×</button>
+      </div>`;
+    }).join("");
+
+    box.querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        items.splice(+b.dataset.k, 1);
+        renderItems();
+      };
+    });
+  }
+
+  const grandGroupSar = totalSarAll();
+  const grandDisplaySar = grandGroupSar / divisor;
+
+  $("grandLabel").textContent = calcMode === "PAX" ? `Estimasi / Pax (${pax} Pax)` : "Estimasi Total Gabungan";
+  $("grand").textContent = items.length ? moneyVal(grandDisplaySar) : "-";
+  $("alt").textContent = items.length
+    ? ["IDR", "SAR", "USD"].filter(c => c !== cur).map(c => moneyVal(grandDisplaySar, c)).join("  ·  ")
+    : "";
+
+  if (items.length && calcMode === "PAX") {
+    $("modeSubNote").style.display = "block";
+    $("modeSubNote").innerHTML = `Total Gabungan (${pax} Pax): <strong>${moneyVal(grandGroupSar)}</strong>`;
+  } else if (items.length && calcMode === "GROUP" && pax > 1) {
+    $("modeSubNote").style.display = "block";
+    $("modeSubNote").innerHTML = `Setara <strong>${moneyVal(grandGroupSar / pax)}</strong> / pax`;
+  } else {
+    $("modeSubNote").style.display = "none";
+  }
+}
+
+/* Sinkronisasi saat Total Pax diubah */
+function onPaxChanged() {
+  const pax = getPax();
+  // Perbarui item tier otomatis (Full Handling & Transmitter) di keranjang agar selalu sinkron dengan jumlah pax terbaru
+  items.forEach(it => {
+    if (isTieredCat(it.row.cat)) {
+      const catRows = DB.filter(r => r.cat === it.row.cat && r.prod === it.row.prod);
+      const newTier = catRows.find(r => tierMatch(r.sub, pax)) || it.row;
+      it.row = newTier;
+      it.qty = pax;
+    }
+  });
+  applySmartDefaults();
+  refresh();
+  renderItems();
+}
+
+$("pax").oninput = onPaxChanged;
+$("paxMinus").onclick = () => {
+  $("pax").value = Math.max(1, getPax() - 1);
+  onPaxChanged();
+};
+$("paxPlus").onclick = () => {
+  $("pax").value = getPax() + 1;
+  onPaxChanged();
+};
+
+$("cat").onchange = () => { fillProd(); };
+$("prod").onchange = () => { fillSub(true); };
+$("sub").onchange = () => {
+  if ($("cat").value === "HOTEL") {
+    const cap = roomCapacity($("sub").value);
+    $("qty").value = Math.max(1, Math.floor(getPax() / cap));
+  }
+  refresh();
+};
+$("qty").oninput = () => { $("err1").textContent = ""; refresh(); };
+$("hotelCheckIn").onchange = () => { $("err1").textContent = ""; refresh(); };
+$("hotelNights").oninput = () => { $("err1").textContent = ""; refresh(); };
+
+["tiba", "hotelCheckIn"].forEach(id => {
+  $(id).addEventListener("click", function () {
+    if (typeof this.showPicker === "function") {
+      try { this.showPicker(); } catch (_) {}
+    }
+  });
+});
+
+$("tiba").addEventListener("change", function () {
+  if (this.value && !$("hotelCheckIn").value) {
+    $("hotelCheckIn").value = this.value;
+    if ($("cat").value === "HOTEL") refresh();
+  }
+});
+
+$("add").onclick = () => {
+  const { row, qty, available, nights, dateStr } = current();
+  $("err1").textContent = "";
+  if (!row || !available) {
+    $("err1").textContent = "Layanan atau kamar tidak tersedia untuk pilihan ini.";
+    return;
+  }
+  const rawQty = Number($("qty").value);
+  if (!Number.isFinite(rawQty) || rawQty < 1 || !Number.isInteger(rawQty)) {
+    $("err1").textContent = "Jumlah harus berupa bilangan bulat minimal 1.";
+    $("qty").focus();
+    return;
+  }
+  if (row.cat === "HOTEL") {
+    const rawNights = Number($("hotelNights").value);
+    if (!Number.isFinite(rawNights) || rawNights < 1 || !Number.isInteger(rawNights)) {
+      $("err1").textContent = "Jumlah malam harus berupa bilangan bulat minimal 1.";
+      $("hotelNights").focus();
+      return;
+    }
+  }
+
+  items.push({
+    row,
+    qty,
+    nights: row.cat === "HOTEL" ? nights : 1,
+    dateStr: row.cat === "HOTEL" ? dateStr : "",
+    note: $("itemNote").value.trim()
+  });
+
+  $("itemNote").value = "";
+  refresh();
+  renderItems();
+};
+
+$("send").onclick = () => {
+  const nama = $("nama").value.trim();
+  const wa = $("wa").value.trim();
+  const pax = getPax();
+  $("err2").textContent = "";
+
+  if (!nama || !wa) {
+    $("err2").textContent = "Mohon lengkapi nama dan nomor WhatsApp.";
+    (nama ? $("wa") : $("nama")).focus();
+    return;
+  }
+  const waDigits = wa.replace(/[^0-9]/g, "");
+  if (waDigits.length < 8 || waDigits.length > 15) {
+    $("err2").textContent = "Nomor WhatsApp tidak valid. Periksa kembali nomor yang dimasukkan.";
+    $("wa").focus();
+    return;
+  }
+  if (!items.length) {
+    $("err2").textContent = "Tambahkan minimal satu komponen umrah ke rencana pesanan.";
+    return;
+  }
+
+  const grandGroupSar = totalSarAll();
+  const grandPerPaxSar = grandGroupSar / pax;
+
+  let m = "Assalamu’alaikum Marhaba Umrah Service 🙏\nSaya ingin berkonsultasi & memesan *Personalized Umrah* dengan rincian berikut:\n\n*DATA PEMESAN & ROMBONGAN*\n";
+  m += `Nama: ${nama}\nNo. WhatsApp: ${wa}\nJumlah Jamaah: *${pax} Pax*\n`;
+  if ($("travel").value.trim()) m += `Keluarga/Grup: ${$("travel").value.trim()}\n`;
+  if ($("tiba").value) {
+    const tgl = new Date($("tiba").value + "T00:00");
+    m += `Rencana Keberangkatan: ${tgl.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}\n`;
+  }
+
+  m += "\n*RINCIAN KOMPONEN UMRAH*\n";
+  items.forEach((i, k) => {
+    const r = i.row;
+    const subSar = itemTotalSar(i);
+    const title = formatItemTitle(r);
+
+    if (r.cat === "HOTEL") {
+      const cap = roomCapacity(r.sub) * i.qty;
+      const diff = pax - cap;
+      const tglHotel = i.dateStr
+        ? new Date(i.dateStr + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+        : "Belum ditentukan";
+      m += `${k + 1}. ${title}\n`;
+      m += `   Check-in: ${tglHotel} (${i.nights} malam)\n`;
+      m += `   Jumlah: ${i.qty} kamar × ${money(r, "IDR")}/malam\n`;
+      if (diff > 0) m += `   ⚠️ Catatan kapasitas: ${diff} jamaah belum mendapatkan kamar\n`;
+    } else {
+      m += `${k + 1}. ${title}${isTieredCat(r.cat) ? " (" + r.sub + ")" : ""}\n`;
+      m += `   Jumlah: ${i.qty} ${unitText(r)} × ${money(r, "IDR")}\n`;
+    }
+    if (i.note) m += `   Ket: ${i.note}\n`;
+    m += `   Subtotal Gabungan: ${moneyVal(subSar, "IDR")} (${moneyVal(subSar / pax, "IDR")}/pax)\n`;
+  });
+
+  m += `\n*ESTIMASI BIAYA*\n`;
+  m += `• Total Gabungan (${pax} Pax): *${moneyVal(grandGroupSar, "IDR")}*\n`;
+  m += `• Estimasi Satuan / Pax: *${moneyVal(grandPerPaxSar, "IDR")}* /pax\n`;
+  m += `  (${moneyVal(grandGroupSar, "SAR")} / ${moneyVal(grandGroupSar, "USD")} total)\n`;
+
+  if ($("tiketNote").value.trim()) {
+    m += `\n*TIKET PENERBANGAN (Trip.com)*\n${$("tiketNote").value.trim()}\n`;
+  }
+  if ($("catatan").value.trim()) {
+    m += `\n*CATATAN TAMBAHAN*\n${$("catatan").value.trim()}\n`;
+  }
+  m += "\nMohon bantu cek ketersediaan kamar & konfirmasi rincian program umrah kami. Jazakumullahu khairan 🙏";
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`, "_blank", "noopener,noreferrer");
+};
+
+/* Sinkronisasi data otomatis langsung dari Google Sheet */
+function parseCSV(t) {
+  const rows = [];
+  let r = [], c = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) {
+      if (ch === '"') {
+        if (t[i + 1] === '"') { c += '"'; i++; }
+        else q = false;
+      } else c += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") { r.push(c); c = ""; }
+    else if (ch === "\n") { r.push(c); rows.push(r); r = []; c = ""; }
+    else if (ch !== "\r") c += ch;
+  }
+  if (c || r.length) { r.push(c); rows.push(r); }
+  return rows;
+}
+
+const num = s => parseFloat(String(s || "").replace(/,/g, "").replace(/[^0-9.\-]/g, ""));
+
+async function sync() {
+  try {
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`);
+    if (!res.ok) throw new Error("Gagal mengambil data dari Google Sheet");
+    const parsed = parseCSV(await res.text());
+    if (!parsed.length) throw new Error("CSV kosong");
+
+    const header = parsed[0].map(h => h.trim().toLowerCase());
+    const hasDateCols = header.includes("tanggal mulai") || header.includes("tanggal selesai");
+
+    const rows = parsed.slice(1).filter(r => r[0] && r[1] && r[2]);
+    const out = rows.map(r => {
+      let startDate = "", endDate = "", sar, usd, idr, unit;
+      if (hasDateCols) {
+        // Format 9 kolom: Kategori, Produk, Sub Produk, Tanggal Mulai, Tanggal Selesai, Harga SAR, Harga USD, Harga IDR, Keterangan
+        startDate = (r[3] || "").trim();
+        endDate = (r[4] || "").trim();
+        sar = num(r[5]);
+        usd = num(r[6]);
+        idr = num(r[7]);
+        unit = (r[8] || "/pax").trim();
+      } else {
+        // Kompatibel dengan format 7 kolom lama
+        sar = num(r[3]);
+        usd = num(r[4]);
+        idr = num(r[5]);
+        unit = (r[6] || "/pax").trim();
+      }
+      if (isNaN(sar) && !isNaN(usd)) sar = usd * SAR_USD;
+      if (isNaN(sar)) return null;
+      if (isNaN(idr) || idr < sar * 100) idr = sar * SAR_IDR;
+      if (isNaN(usd)) usd = sar / SAR_USD;
+      return {
+        cat: r[0].trim(),
+        prod: r[1].trim(),
+        sub: r[2].trim(),
+        sar,
+        usd,
+        idr,
+        unit,
+        startDate,
+        endDate
+      };
+    }).filter(Boolean);
+
+    if (out.length < 5) throw new Error("Format CSV tidak valid");
+    DB = out;
+    fillCat();
+    $("sync").textContent = "✓ Database Online.";
+  } catch (_) {
+    $("sync").textContent = "• Database Offline (Menggunakan Data Cadangan).";
+  }
+}
+
+/* Mobile Menu & Scroll Reveal (konsisten dengan indexhome.html) */
+(function () {
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const mobileOverlay = document.getElementById("mobileOverlay");
+  const mobileLinks = document.querySelectorAll(".mobile-link");
+
+  function setMenuState(open) {
+    hamburger.classList.toggle("active", open);
+    mobileMenu.classList.toggle("active", open);
+    mobileOverlay.classList.toggle("active", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  hamburger.addEventListener("click", () => {
+    setMenuState(!mobileMenu.classList.contains("active"));
+  });
+  mobileOverlay.addEventListener("click", () => setMenuState(false));
+  mobileLinks.forEach(link => {
+    link.addEventListener("click", () => setMenuState(false));
+  });
+
+  const reveals = document.querySelectorAll(".reveal");
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+  reveals.forEach(el => revealObserver.observe(el));
+})();
+
+fillCat();
+renderCur();
+renderMode();
+renderItems();
+sync();
+</script>
+</body>
+</html>
