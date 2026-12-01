@@ -531,6 +531,11 @@
         margin-top: 3px;
         flex-shrink: 0;
     }
+    .night-seg-list {
+        margin-top: 6px;
+        padding-left: 16px;
+        font-size: 12.5px;
+    }
 
     .pricebox {
         background: var(--cream);
@@ -1075,7 +1080,7 @@
                         <div class="f">
                             <label for="hotelCheckIn">Tanggal Check-in Hotel *</label>
                             <input id="hotelCheckIn" type="date">
-                            <div class="hint">Harga hotel menyesuaikan tanggal menginap.</div>
+                            <div class="hint">Harga dihitung per malam mengikuti tanggal menginap.</div>
                         </div>
                         <div class="f">
                             <label for="hotelNights">Jumlah Malam</label>
@@ -1364,21 +1369,9 @@ const EMBED = [
   ["HOTEL", "MED Anshar Golden Tulip", "Double", 800.0, "/malam", "", ""],
   ["HOTEL", "MED Anshar Golden Tulip", "Triple", 850.0, "/malam", "", ""],
   ["HOTEL", "MED Anshar Golden Tulip", "Quadruple", 900.0, "/malam", "", ""],
-  ["HOTEL", "MED Triple One", "Double", 850.0, "/malam", "", ""],
-  ["HOTEL", "MED Triple One", "Triple", 900.0, "/malam", "", ""],
-  ["HOTEL", "MED Triple One", "Quadruple", 950.0, "/malam", "", ""],
-  ["HOTEL", "MED Dar Na'em", "Double", 700.0, "/malam", "", ""],
-  ["HOTEL", "MED Dar Na'em", "Triple", 750.0, "/malam", "", ""],
-  ["HOTEL", "MED Dar Na'em", "Quadruple", 800.0, "/malam", "", ""],
   ["HOTEL", "MEC Pullman Zam Zam", "Double", 1800.0, "/malam", "", ""],
   ["HOTEL", "MEC Pullman Zam Zam", "Triple", 2000.0, "/malam", "", ""],
   ["HOTEL", "MEC Pullman Zam Zam", "Quadruple", 2250.0, "/malam", "", ""],
-  ["HOTEL", "MEC Olayan Ajyad", "Double", 1250.0, "/malam", "", ""],
-  ["HOTEL", "MEC Olayan Ajyad", "Triple", 1500.0, "/malam", "", ""],
-  ["HOTEL", "MEC Olayan Ajyad", "Quadruple", 1750.0, "/malam", "", ""],
-  ["HOTEL", "MEC Snood Ajyad", "Double", 700.0, "/malam", "", ""],
-  ["HOTEL", "MEC Snood Ajyad", "Triple", 750.0, "/malam", "", ""],
-  ["HOTEL", "MEC Snood Ajyad", "Quadruple", 800.0, "/malam", "", ""]
 ];
 
 const mk = r => ({
@@ -1465,36 +1458,133 @@ function recommendedVehicles(prod, pax) {
   return Math.max(1, Math.ceil(pax / cap));
 }
 
-function resolveHotelRow(cat, prod, sub, dateStr) {
-  const candidates = DB.filter(r => r.cat === cat && r.prod === prod && r.sub === sub);
-  if (!candidates.length) return { status: "UNAVAILABLE", row: null };
+function addDaysYMD(ymd, offsetDays) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + offsetDays));
+  const yy = dt.getUTCFullYear();
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(dt.getUTCDate()).padStart(2, "0");
+  return `${yy}-${mm}-${dd}`;
+}
+
+function fmtShortDate(ymd) {
+  if (!ymd) return "";
+  const [y, m, d] = ymd.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/* Cek ketersediaan dan tarif untuk 1 malam tertentu */
+function resolveSingleNight(candidates, nightDateStr) {
+  if (!candidates.length) return { available: false, sar: 0, row: null };
 
   const datedRows = candidates.filter(r => r.startDate || r.endDate);
   const openRows = candidates.filter(r => !r.startDate && !r.endDate);
 
-  if (datedRows.length > 0) {
-    if (!dateStr) {
-      const fallback = openRows[0] || datedRows[0];
-      const unavail = fallback.sar <= 0 || fallback.unit.toUpperCase().includes("TIDAK TERSEDIA");
-      return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: fallback };
+  // Jika belum ada tanggal check-in dipilih
+  if (!nightDateStr) {
+    if (openRows.length > 0) {
+      const r = openRows[0];
+      const unavail = r.sar <= 0 || r.unit.toUpperCase().includes("TIDAK TERSEDIA");
+      return { available: !unavail, sar: unavail ? 0 : r.sar, row: r };
     }
+    const r = datedRows[0];
+    const unavail = !r || r.sar <= 0 || r.unit.toUpperCase().includes("TIDAK TERSEDIA");
+    return { available: !unavail, sar: unavail ? 0 : r.sar, row: r };
+  }
+
+  // Jika ada entri berbasis rentang tanggal, prioritaskan rentang yang cocok dengan tanggal malam
+  if (datedRows.length > 0) {
     const matched = datedRows.find(r => {
-      const afterStart = !r.startDate || dateStr >= r.startDate;
-      const beforeEnd = !r.endDate || dateStr <= r.endDate;
+      const afterStart = !r.startDate || nightDateStr >= r.startDate;
+      const beforeEnd = !r.endDate || nightDateStr <= r.endDate;
       return afterStart && beforeEnd;
     });
     if (matched) {
       const unavail = matched.sar <= 0 || matched.unit.toUpperCase().includes("TIDAK TERSEDIA");
-      return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: matched };
+      return { available: !unavail, sar: unavail ? 0 : matched.sar, row: matched };
     }
-    if (openRows.length === 0) {
-      return { status: "UNAVAILABLE", row: null };
+    // Jika tidak cocok dengan rentang tanggal manapun, cek apakah ada tarif umum tanpa tanggal
+    if (openRows.length > 0) {
+      const r = openRows[0];
+      const unavail = r.sar <= 0 || r.unit.toUpperCase().includes("TIDAK TERSEDIA");
+      return { available: !unavail, sar: unavail ? 0 : r.sar, row: r };
     }
+    return { available: false, sar: 0, row: null };
   }
 
-  const baseRow = openRows[0] || candidates[0];
+  const baseRow = openRows[0];
   const unavail = !baseRow || baseRow.sar <= 0 || baseRow.unit.toUpperCase().includes("TIDAK TERSEDIA");
-  return { status: unavail ? "UNAVAILABLE" : "AVAILABLE", row: baseRow };
+  return { available: !unavail, sar: unavail ? 0 : baseRow.sar, row: baseRow };
+}
+
+/* Evaluasi seluruh malam menginap untuk hotel (night-by-night) */
+function resolveHotelStay(prod, sub, checkInStr, nights) {
+  const safeNights = Math.max(1, Math.floor(Number(nights) || 1));
+  const candidates = DB.filter(r => r.cat === "HOTEL" && r.prod === prod && r.sub === sub);
+  const nightsDetail = [];
+
+  for (let idx = 0; idx < safeNights; idx++) {
+    const nightDate = checkInStr ? addDaysYMD(checkInStr, idx) : "";
+    const res = resolveSingleNight(candidates, nightDate);
+    nightsDetail.push({
+      nightIndex: idx + 1,
+      dateStr: nightDate,
+      available: res.available,
+      sar: res.sar,
+      row: res.row
+    });
+  }
+
+  // Kelompokkan malam berurutan dengan status & harga yang sama
+  const segments = [];
+  nightsDetail.forEach(nd => {
+    const prev = segments[segments.length - 1];
+    const sameStatus = prev && prev.available === nd.available;
+    const samePrice = prev && prev.available && Math.abs(prev.sar - nd.sar) < 1e-6;
+    if (prev && sameStatus && samePrice) {
+      prev.count += 1;
+      prev.endNight = nd.nightIndex;
+      prev.endDate = nd.dateStr;
+      prev.dates.push(nd.dateStr);
+    } else {
+      segments.push({
+        available: nd.available,
+        sar: nd.sar,
+        count: 1,
+        startNight: nd.nightIndex,
+        endNight: nd.nightIndex,
+        startDate: nd.dateStr,
+        endDate: nd.dateStr,
+        dates: [nd.dateStr]
+      });
+    }
+  });
+
+  const unavailableNights = nightsDetail.filter(n => !n.available);
+  const totalSarPerRoom = nightsDetail.reduce((acc, n) => acc + (n.available ? n.sar : 0), 0);
+  const primaryRow = nightsDetail.find(n => n.row)?.row || candidates[0] || null;
+
+  return {
+    row: primaryRow,
+    nights: safeNights,
+    nightsDetail,
+    segments,
+    unavailableNights,
+    totalSarPerRoom,
+    hasAnyUnavailable: unavailableNights.length > 0
+  };
+}
+
+function formatSegmentLabel(seg, hasDate) {
+  const posText = seg.count > 1
+    ? `malam ke-${seg.startNight} s/d ke-${seg.endNight} (${seg.count} malam)`
+    : `malam ke-${seg.startNight} (1 malam)`;
+  if (!hasDate) return posText;
+  const dateText = seg.count > 1
+    ? `${fmtShortDate(seg.startDate)} – ${fmtShortDate(addDaysYMD(seg.endDate, 1))} check-out`
+    : fmtShortDate(seg.startDate);
+  return `${posText} · ${dateText}`;
 }
 
 function unitText(row) {
@@ -1593,27 +1683,27 @@ function current() {
 
   if (isTiered()) {
     const matched = rows.find(r => tierMatch(r.sub, pax)) || rows[0] || null;
-    return { row: matched, qty, available: !!matched, nights: 1 };
+    return { row: matched, qty, available: !!matched, nights: 1, stay: null };
   }
 
   if (cat === "HOTEL") {
     const dateStr = $("hotelCheckIn").value;
     const nights = Math.max(1, Math.floor(Number($("hotelNights").value) || 1));
-    const res = resolveHotelRow(cat, prod, subVal, dateStr);
+    const stay = resolveHotelStay(prod, subVal, dateStr, nights);
     return {
-      row: res.row,
+      row: stay.row,
       qty,
-      available: res.status === "AVAILABLE",
+      available: !stay.hasAnyUnavailable && !!stay.row,
       nights,
-      dateStr
+      dateStr,
+      stay
     };
   }
 
   const matched = rows.find(r => r.sub === subVal) || rows[0] || null;
-  return { row: matched, qty, available: !!matched, nights: 1 };
+  return { row: matched, qty, available: !!matched, nights: 1, stay: null };
 }
 
-/* Akumulasi kapasitas kamar per (Hotel + Tanggal Check-in + Malam) */
 function getAccumulatedHotelCapacity(prod, dateStr, nights, extraItem = null) {
   const keyDate = dateStr || "";
   const keyNights = nights || 1;
@@ -1655,7 +1745,7 @@ function refresh() {
   const cat = $("cat").value;
   const prod = $("prod").value;
   const pax = getPax();
-  const { row, qty, available, nights, dateStr } = current();
+  const { row, qty, available, nights, dateStr, stay } = current();
   const alertBox = $("dynamicAlert");
   alertBox.innerHTML = "";
 
@@ -1663,50 +1753,83 @@ function refresh() {
 
   if (cat === "HOTEL") {
     if (dateStr) {
-      const dIn = new Date(dateStr + "T00:00");
-      const dOut = new Date(dIn);
-      dOut.setDate(dOut.getDate() + nights);
-      $("hotelCheckoutHint").textContent = "Check-out: " + dOut.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+      const dOut = addDaysYMD(dateStr, nights);
+      $("hotelCheckoutHint").textContent = "Check-out: " + fmtShortDate(dOut);
     } else {
-      $("hotelCheckoutHint").textContent = "Pilih tanggal check-in untuk cek tarif & ketersediaan.";
+      $("hotelCheckoutHint").textContent = "Pilih tanggal check-in untuk cek tarif & ketersediaan per malam.";
     }
   }
 
-  if (!row || !available) {
-    $("qtyLabel").textContent = cat === "HOTEL" ? "Jumlah kamar" : "Jumlah";
-    $("qtyHint").textContent = "";
-    $("pbLabel").textContent = "Kamar tidak tersedia";
-    $("pbVal").textContent = "Tidak Tersedia";
-    $("add").disabled = true;
+  if (cat === "HOTEL" && stay) {
+    $("qtyLabel").textContent = "Jumlah kamar";
+    const capUnit = roomCapacity($("sub").value);
+    const acc = getAccumulatedHotelCapacity(prod, dateStr, nights, {
+      row: { cat: "HOTEL", prod, sub: $("sub").value },
+      qty,
+      dateStr,
+      nights
+    });
+    const diff = pax - acc.totalCap;
+    $("qtyHint").textContent = `1 kamar ${$("sub").value} = maks. ${capUnit} pax · Akumulasi ${esc(prod)} (${acc.breakdown.join(" + ")}): ${acc.totalCap} bed.`;
 
-    if (cat === "HOTEL") {
-      alertBox.innerHTML = `<div class="alert-box danger"><i class="fas fa-circle-exclamation"></i><div><strong>Kamar tidak tersedia</strong> untuk tipe <b>${esc($("sub").value)}</b> pada tanggal yang dipilih. Silakan pilih tanggal lain, tipe kamar berbeda, atau hubungi tim Marhaba untuk cek kuota khusus.</div></div>`;
+    // Notifikasi spesifik jika ada malam yang tidak tersedia
+    if (stay.hasAnyUnavailable) {
+      const unavailSegs = stay.segments.filter(s => !s.available);
+      const availSegs = stay.segments.filter(s => s.available);
+      const unavailText = unavailSegs.map(s => `<li><b>${esc(formatSegmentLabel(s, !!dateStr))}</b>: tidak tersedia</li>`).join("");
+      const availText = availSegs.length
+        ? `<div style="margin-top:6px;">Malam tersedia: ${availSegs.map(s => `<b>${esc(formatSegmentLabel(s, !!dateStr))}</b> (${moneyVal(s.sar)}/malam)`).join(" · ")}</div>`
+        : "";
+
+      alertBox.innerHTML += `<div class="alert-box danger"><i class="fas fa-circle-exclamation"></i><div>
+        <strong>Kamar Tidak Tersedia pada Sebagian/Seluruh Malam:</strong>
+        <ul class="night-seg-list">${unavailText}</ul>
+        ${availText}
+      </div></div>`;
+      $("pbLabel").textContent = "Sebagian/seluruh malam tidak tersedia";
+      $("pbVal").textContent = "Tidak Tersedia";
+      $("add").disabled = true;
+      return;
     }
+
+    // Jika semua malam tersedia, tampilkan rincian per-malam (terutama jika beda harga antar-malam)
+    const diffPrices = stay.segments.length > 1;
+    if (diffPrices) {
+      const segSummary = stay.segments.map(s => `<li><b>${esc(formatSegmentLabel(s, !!dateStr))}</b> → ${moneyVal(s.sar)} /kamar/malam</li>`).join("");
+      alertBox.innerHTML += `<div class="alert-box info"><i class="fas fa-calendar-days"></i><div>
+        <strong>Tarif Berbeda Antar-Malam (${nights} Malam):</strong>
+        <ul class="night-seg-list">${segSummary}</ul>
+      </div></div>`;
+    }
+
+    if (diff > 0) {
+      alertBox.innerHTML += `<div class="alert-box warn"><i class="fas fa-triangle-exclamation"></i><div><strong>Akumulasi Kapasitas Kamar:</strong> Total rombongan <b>${pax} jamaah</b>, akumulasi kamar <b>${esc(prod)}</b> pada jadwal ini baru menampung <b>${acc.totalCap} jamaah</b> (${esc(acc.breakdown.join(" + "))}). Masih ada <b>${diff} jamaah belum mendapatkan kamar</b>.</div></div>`;
+    } else if (acc.totalCap > pax) {
+      alertBox.innerHTML += `<div class="alert-box info"><i class="fas fa-circle-info"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")} = <b>${acc.totalCap} bed</b>) mencukupi untuk <b>${pax} jamaah</b> (sisa ${acc.totalCap - pax} bed kosong).</div></div>`;
+    } else {
+      alertBox.innerHTML += `<div class="alert-box info"><i class="fas fa-circle-check"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")}) sudah pas <b>${pax} jamaah</b>.</div></div>`;
+    }
+
+    const totalSar = stay.totalSarPerRoom * qty;
+    $("add").disabled = false;
+    $("pbLabel").textContent = diffPrices
+      ? `Akumulasi ${nights} malam × ${qty} kamar`
+      : `${moneyVal(stay.nightsDetail[0]?.sar || 0)} /malam × ${qty} kamar × ${nights} malam`;
+    $("pbVal").textContent = moneyVal(totalSar);
+    return;
+  }
+
+  if (!row || !available) {
+    $("qtyLabel").textContent = "Jumlah";
+    $("qtyHint").textContent = "";
+    $("pbLabel").textContent = "Harga";
+    $("pbVal").textContent = "-";
+    $("add").disabled = true;
     return;
   }
 
   $("add").disabled = false;
   $("qtyLabel").textContent = quantityLabel(row);
-
-  if (cat === "HOTEL") {
-    const capUnit = roomCapacity(row.sub);
-    const acc = getAccumulatedHotelCapacity(prod, dateStr, nights, { row, qty, dateStr, nights });
-    const diff = pax - acc.totalCap;
-    $("qtyHint").textContent = `1 kamar ${row.sub} = maks. ${capUnit} pax · Akumulasi ${esc(prod)} (${acc.breakdown.join(" + ")}): ${acc.totalCap} bed.`;
-
-    if (diff > 0) {
-      alertBox.innerHTML = `<div class="alert-box warn"><i class="fas fa-triangle-exclamation"></i><div><strong>Akumulasi Kapasitas Kamar:</strong> Total rombongan <b>${pax} jamaah</b>, akumulasi kamar <b>${esc(prod)}</b> pada jadwal ini baru menampung <b>${acc.totalCap} jamaah</b> (${esc(acc.breakdown.join(" + "))}). Masih ada <b>${diff} jamaah belum mendapatkan kamar</b>.</div></div>`;
-    } else if (acc.totalCap > pax) {
-      alertBox.innerHTML = `<div class="alert-box info"><i class="fas fa-circle-info"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")} = <b>${acc.totalCap} bed</b>) mencukupi untuk <b>${pax} jamaah</b> (sisa ${acc.totalCap - pax} bed kosong).</div></div>`;
-    } else {
-      alertBox.innerHTML = `<div class="alert-box info"><i class="fas fa-circle-check"></i><div>Akumulasi kamar <b>${esc(prod)}</b> (${acc.breakdown.join(" + ")}) sudah pas <b>${pax} jamaah</b>.</div></div>`;
-    }
-
-    const totalSar = row.sar * qty * nights;
-    $("pbLabel").textContent = `${money(row)} /malam × ${qty} kamar × ${nights} malam`;
-    $("pbVal").textContent = moneyVal(totalSar);
-    return;
-  }
 
   if (isTiered()) {
     $("qtyHint").textContent = cat === "TRANSMITTER"
@@ -1760,6 +1883,9 @@ function formatItemTitle(r) {
 
 function itemTotalSar(item) {
   if (item.row.cat === "HOTEL") {
+    if (typeof item.sarPerRoom === "number") {
+      return item.sarPerRoom * item.qty;
+    }
     return item.row.sar * item.qty * (item.nights || 1);
   }
   return item.row.sar * item.qty;
@@ -1775,7 +1901,6 @@ function nonHotelSarAll() {
     .reduce((sum, it) => sum + itemTotalSar(it), 0);
 }
 
-/* Hitung rincian per-pax berdasarkan variasi tipe kamar (Double / Triple / Quadruple) */
 function getRoomTypeBreakdowns() {
   const hotelItems = items.filter(it => it.row.cat === "HOTEL");
   const distinctTypes = uniq(hotelItems.map(it => it.row.sub));
@@ -1784,7 +1909,6 @@ function getRoomTypeBreakdowns() {
   const payingPax = getPayingPax();
   const nonHotelPerPayingPaxSar = nonHotelSarAll() / payingPax;
 
-  // Kelompokkan per tipe kamar (sub)
   const grouped = {};
   hotelItems.forEach(it => {
     const t = it.row.sub;
@@ -1800,7 +1924,6 @@ function getRoomTypeBreakdowns() {
     grouped[t].hotelSar += itemTotalSar(it);
   });
 
-  // Harga per-pax untuk tiap tipe kamar: porsi non-hotel (dibagi pax berbayar) + biaya kamar per bed/kapasitas kamar
   return Object.values(grouped).map(g => {
     const avgHotelPerBedSar = g.hotelSar / (g.rooms * g.capPerRoom);
     const totalPerPaxSar = nonHotelPerPayingPaxSar + avgHotelPerBedSar;
@@ -1812,7 +1935,6 @@ function getRoomTypeBreakdowns() {
   });
 }
 
-/* Cek status akumulasi tiap grup hotel (Hotel + Tanggal + Malam) di keranjang */
 function getHotelGroupShortfalls() {
   const pax = getPax();
   const groups = {};
@@ -1856,9 +1978,12 @@ function renderItems() {
 
       if (r.cat === "HOTEL") {
         const dateLabel = i.dateStr
-          ? new Date(i.dateStr + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })
-          : "Tanggal fleksibel";
-        detailLine = `${dateLabel} · ${i.qty} kamar × ${i.nights} malam × ${money(r)}`;
+          ? `${fmtShortDate(i.dateStr)} (${i.nights} malam)`
+          : `Tanggal fleksibel (${i.nights} malam)`;
+        const segDesc = (i.segments && i.segments.length > 1)
+          ? `<br><span style="color:var(--dark-green);">${i.segments.map(s => `${s.count}m @ ${moneyVal(s.sar)}`).join(" + ")}</span>`
+          : "";
+        detailLine = `${dateLabel} · ${i.qty} kamar${segDesc}`;
 
         const sf = shortfalls.find(s => s.prod === r.prod && s.dateStr === (i.dateStr || "") && s.nights === (i.nights || 1));
         if (sf) {
@@ -1894,7 +2019,6 @@ function renderItems() {
     });
   }
 
-  // Rincian harga satuan per-pax apabila terdapat variasi tipe kamar
   const breakdowns = getRoomTypeBreakdowns();
   if (items.length && breakdowns.length > 1) {
     $("roomBreakdownBox").innerHTML = `<div class="room-breakdown-box">
@@ -1998,10 +2122,12 @@ $("tiba").addEventListener("change", function () {
 });
 
 $("add").onclick = () => {
-  const { row, qty, available, nights, dateStr } = current();
+  const { row, qty, available, nights, dateStr, stay } = current();
   $("err1").textContent = "";
   if (!row || !available) {
-    $("err1").textContent = "Layanan atau kamar tidak tersedia untuk pilihan ini.";
+    $("err1").textContent = row && row.cat === "HOTEL"
+      ? "Terdapat malam menginap yang tidak tersedia pada tanggal/durasi yang dipilih."
+      : "Layanan atau kamar tidak tersedia untuk pilihan ini.";
     return;
   }
   const rawQty = Number($("qty").value);
@@ -2024,6 +2150,8 @@ $("add").onclick = () => {
     qty,
     nights: row.cat === "HOTEL" ? nights : 1,
     dateStr: row.cat === "HOTEL" ? dateStr : "",
+    sarPerRoom: row.cat === "HOTEL" && stay ? stay.totalSarPerRoom : row.sar,
+    segments: row.cat === "HOTEL" && stay ? stay.segments : null,
     note: $("itemNote").value.trim()
   });
 
@@ -2076,12 +2204,14 @@ $("send").onclick = () => {
     const title = formatItemTitle(r);
 
     if (r.cat === "HOTEL") {
-      const tglHotel = i.dateStr
-        ? new Date(i.dateStr + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
-        : "Belum ditentukan";
+      const tglHotel = i.dateStr ? fmtShortDate(i.dateStr) : "Belum ditentukan";
       m += `${k + 1}. ${title}\n`;
-      m += `   Check-in: ${tglHotel} (${i.nights} malam)\n`;
-      m += `   Jumlah: ${i.qty} kamar × ${money(r, "IDR")}/malam\n`;
+      m += `   Check-in: ${tglHotel} (${i.nights} malam) · ${i.qty} kamar\n`;
+      if (i.segments && i.segments.length > 1) {
+        i.segments.forEach(s => {
+          m += `   - ${formatSegmentLabel(s, !!i.dateStr)}: ${moneyVal(s.sar, "IDR")}/kamar/malam\n`;
+        });
+      }
     } else {
       m += `${k + 1}. ${title}${isTieredCat(r.cat) ? " (" + r.sub + ")" : ""}\n`;
       m += `   Jumlah: ${i.qty} ${unitText(r)} × ${money(r, "IDR")}\n`;
