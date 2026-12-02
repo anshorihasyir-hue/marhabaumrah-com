@@ -1,0 +1,27 @@
+{
+  "name": "Marhaba Umrah",
+  "short_name": "Marhaba",
+  "start_url": "https://marhabaumrah.com/",
+  "scope": "https://marhabaumrah.com/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/marhabaicon.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "/marhabaicon.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    },
+    {
+      "src": "/marhabaicon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
+    }
+  ]
+}
