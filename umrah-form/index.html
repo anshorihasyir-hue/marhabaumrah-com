@@ -1060,7 +1060,7 @@
         <div class="container hero-content">
             <div class="hero-badge">Umrah Private &amp; Personalized</div>
             <h1>Bangun Program <em>Umrah Impian</em> Bersama Marhaba</h1>
-            <p class="hero-desc">Sesuaikan jumlah jamaah, pilihan hotel Mekkah &amp; Madinah berdasarkan tanggal menginap, transportasi private, muthawif, hingga kebutuhan tiket penerbangan dengan kalkulasi otomatis harga gabungan maupun per-pax.</p>
+            <p class="hero-desc">Sesuaikan jumlah jamaah, pilihan Hotel Mekkah &amp; Madinah berdasarkan tanggal menginap, transportasi private, muthawif, hingga kebutuhan tiket penerbangan dengan kalkulasi otomatis harga gabungan maupun per-pax.</p>
         </div>
     </section>
 
@@ -1111,14 +1111,14 @@
                 <!-- STEP 2: PILIH KOMPONEN UMRAH -->
                 <section class="card reveal reveal-delay-1">
                     <h2><span class="step">2</span>Susun Komponen Umrah</h2>
-                    <p class="sub">Pilih hotel Mekkah, hotel Madinah, transportasi, handling, muthawif, visa, atau transmitter sesuai kebutuhan rombongan Anda.</p>
+                    <p class="sub">Pilih Hotel Mekkah, Hotel Madinah, transportasi, handling, muthawif, visa, atau transmitter sesuai kebutuhan rombongan Anda.</p>
 
                     <div class="row">
                         <div class="f"><label for="cat">Kategori</label><select id="cat"></select></div>
                         <div class="f"><label for="prod">Produk / Hotel / Armada</label><select id="prod"></select></div>
                     </div>
 
-                    <!-- Dynamic Date Row for HOTEL MEKKAH & HOTEL MADINAH -->
+                    <!-- Dynamic Date Row for Hotel Mekkah & Hotel Madinah -->
                     <div class="row" id="hotelDateWrap" style="display:none;">
                         <div class="f">
                             <label for="hotelCheckIn">Tanggal Check-in Hotel *</label>
@@ -1411,15 +1411,15 @@ const EMBED = [
   ["VISA", "Visa", "Visa + Raudhah", 506.25, "/pax", "", ""],
   ["VISA", "Visa", "Visa + Bus", 506.25, "/pax", "", ""],
   ["VISA", "Visa", "Visa + Bus + Raudhah", 562.5, "/pax", "", ""],
-  ["HOTEL MADINAH", "Anshar Golden Tulip", "Double", 800.0, "/malam", "", ""],
-  ["HOTEL MADINAH", "Anshar Golden Tulip", "Triple", 850.0, "/malam", "", ""],
-  ["HOTEL MADINAH", "Anshar Golden Tulip", "Quadruple", 900.0, "/malam", "", ""],
-  ["HOTEL MEKKAH", "Pullman Zam Zam", "Double", 1800.0, "/malam", "", ""],
-  ["HOTEL MEKKAH", "Pullman Zam Zam", "Triple", 2000.0, "/malam", "", ""],
-  ["HOTEL MEKKAH", "Pullman Zam Zam", "Quadruple", 2250.0, "/malam", "", ""],
+  ["Hotel Madinah", "Anshar Golden Tulip", "Double", 800.0, "/malam", "", ""],
+  ["Hotel Madinah", "Anshar Golden Tulip", "Triple", 850.0, "/malam", "", ""],
+  ["Hotel Madinah", "Anshar Golden Tulip", "Quadruple", 900.0, "/malam", "", ""],
+  ["Hotel Mekkah", "Pullman Zam Zam", "Double", 1800.0, "/malam", "", ""],
+  ["Hotel Mekkah", "Pullman Zam Zam", "Triple", 2000.0, "/malam", "", ""],
+  ["Hotel Mekkah", "Pullman Zam Zam", "Quadruple", 2250.0, "/malam", "", ""],
 ];
 
-const HOTEL_CATS = ["HOTEL MEKKAH", "HOTEL MADINAH"];
+const HOTEL_CATS = ["Hotel Mekkah", "Hotel Madinah"];
 const isHotelCat = c => HOTEL_CATS.includes(String(c || "").toUpperCase());
 
 function normalizeCategoryAndProduct(rawCat, rawProd) {
@@ -1427,7 +1427,7 @@ function normalizeCategoryAndProduct(rawCat, rawProd) {
   const prodTrim = String(rawProd || "").trim();
   const catUpper = catTrim.toUpperCase();
 
-  if (catUpper === "HOTEL MEKKAH" || catUpper === "HOTEL MADINAH") {
+  if (catUpper === "Hotel Mekkah" || catUpper === "Hotel Madinah") {
     const cleanProd = prodTrim.replace(/\s*\((?:MEC|MED)\)\s*/gi, "").trim();
     return { cat: catUpper, prod: cleanProd || prodTrim };
   }
@@ -1436,9 +1436,9 @@ function normalizeCategoryAndProduct(rawCat, rawProd) {
     const isMed = /\bMED\b|\(MED\)|MADINAH/i.test(prodTrim);
     const isMec = /\bMEC\b|\(MEC\)|MEKKAH|MAKKAH/i.test(prodTrim);
     const cleanProd = prodTrim.replace(/\s*\((?:MEC|MED)\)\s*/gi, "").trim();
-    if (isMed && !isMec) return { cat: "HOTEL MADINAH", prod: cleanProd || prodTrim };
-    if (isMec && !isMed) return { cat: "HOTEL MEKKAH", prod: cleanProd || prodTrim };
-    return { cat: "HOTEL MEKKAH", prod: cleanProd || prodTrim };
+    if (isMed && !isMec) return { cat: "Hotel Madinah", prod: cleanProd || prodTrim };
+    if (isMec && !isMed) return { cat: "Hotel Mekkah", prod: cleanProd || prodTrim };
+    return { cat: "Hotel Mekkah", prod: cleanProd || prodTrim };
   }
 
   return { cat: catTrim, prod: prodTrim };
@@ -1682,7 +1682,7 @@ function quantityLabel(row) {
 }
 
 function fillCat() {
-  const preferredOrder = ["HOTEL MEKKAH", "HOTEL MADINAH", "FULL HANDLING", "TRANSPORT", "MUTHAWIF", "VISA", "TRANSMITTER", "CHECK-IN/OUT"];
+  const preferredOrder = ["Hotel Mekkah", "Hotel Madinah", "FULL HANDLING", "TRANSPORT", "MUTHAWIF", "VISA", "TRANSMITTER", "CHECK-IN/OUT"];
   const allCats = uniq(DB.map(r => r.cat));
   const sortedCats = [
     ...preferredOrder.filter(c => allCats.includes(c)),
@@ -1783,7 +1783,7 @@ function current() {
   return { row: matched, qty, available: !!matched, nights: 1, stay: null };
 }
 
-/* Akumulasi kapasitas kamar per kota (HOTEL MEKKAH terpisah dari HOTEL MADINAH) */
+/* Akumulasi kapasitas kamar per kota (Hotel Mekkah terpisah dari Hotel Madinah) */
 function getCityHotelAccumulation(cityCat, extraItem = null) {
   let totalCap = 0;
   let totalRooms = 0;
@@ -1850,7 +1850,7 @@ function refresh() {
       nights
     });
     const diff = pax - accCity.totalCap;
-    const cityLabel = cat === "HOTEL MEKKAH" ? "Mekkah" : "Madinah";
+    const cityLabel = cat === "Hotel Mekkah" ? "Mekkah" : "Madinah";
     $("qtyHint").textContent = `1 kamar ${$("sub").value} = maks. ${capUnit} pax · Akumulasi kamar ${cityLabel}: ${accCity.totalCap} bed.`;
 
     if (stay.hasAnyUnavailable) {
@@ -1959,8 +1959,8 @@ function renderMode() {
 }
 
 function formatItemTitle(r) {
-  if (r.cat === "HOTEL MEKKAH") return `Hotel Mekkah · ${r.prod} (${r.sub})`;
-  if (r.cat === "HOTEL MADINAH") return `Hotel Madinah · ${r.prod} (${r.sub})`;
+  if (r.cat === "Hotel Mekkah") return `Hotel Mekkah · ${r.prod} (${r.sub})`;
+  if (r.cat === "Hotel Madinah") return `Hotel Madinah · ${r.prod} (${r.sub})`;
   if (r.cat === "FULL HANDLING") return `Full Handling ${r.prod}`;
   if (r.cat === "TRANSMITTER") return `Transmitter · ${r.prod}`;
   if (r.cat === "TRANSPORT") return `${r.prod} · ${r.sub}`;
@@ -2028,7 +2028,7 @@ function getCityAccumulationSummaries() {
     const acc = getCityHotelAccumulation(cityCat);
     return {
       cityCat,
-      cityName: cityCat === "HOTEL MEKKAH" ? "Mekkah" : "Madinah",
+      cityName: cityCat === "Hotel Mekkah" ? "Mekkah" : "Madinah",
       totalRooms: acc.totalRooms,
       totalCap: acc.totalCap,
       pax,
