@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marhaba Handling Form — Marhaba Umrah Service</title>
-<meta name="description" content="Pesan ground handling, check-in/out hotel, hotel, dan transportasi umrah bersama Marhaba.">
+<meta name="description" content="Pesan ground handling, check-in/out, transportasi, muthawif, visa, dan transmitter umrah bersama Marhaba.">
 <meta property="og:title" content="Marhaba Handling Portal">
-<meta property="og:description" content="Pesan ground handling, check-in/out hotel, hotel, dan transportasi umrah bersama Marhaba.">
+<meta property="og:description" content="Pesan layanan ground handling umrah bersama Marhaba dengan kalkulasi otomatis harga gabungan maupun per-pax.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://marhabaumrah.com/handling-form">
@@ -108,24 +108,6 @@
         transition: all 0.3s ease;
         position: relative;
         white-space: nowrap;
-    }
-    .nav-links a:not(.nav-cta)::after {
-        content: '';
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 0;
-        height: 1.5px;
-        background: var(--gold);
-        transition: width 0.3s ease;
-    }
-    .nav-links a:not(.nav-cta):hover::after,
-    .nav-links a:not(.nav-cta).active::after {
-        width: 100%;
-    }
-    .nav-links a:not(.nav-cta):hover,
-    .nav-links a:not(.nav-cta).active {
-        color: var(--dark);
     }
     .nav-cta {
         padding: 10px 20px;
@@ -287,7 +269,7 @@
         color: rgba(255, 255, 255, 0.8);
         font-size: 17px;
         line-height: 1.8;
-        max-width: 600px;
+        max-width: 620px;
     }
 
     /* ==================== MAIN & CARDS ==================== */
@@ -299,13 +281,16 @@
     }
     .grid {
         display: grid;
-        grid-template-columns: 1fr 380px;
+        grid-template-columns: 1fr 420px;
         gap: 28px;
         align-items: start;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
         .grid {
             grid-template-columns: 1fr;
+        }
+        main {
+            padding-bottom: 140px;
         }
     }
 
@@ -395,12 +380,17 @@
         border-radius: 0;
         transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
+    input:read-only {
+        background: var(--gray-100);
+        color: var(--dark-green);
+        font-weight: 600;
+    }
     input:focus, select:focus, textarea:focus {
         outline: none;
         border-color: var(--gold);
         box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.18);
     }
-    input:disabled, select:disabled {
+    input:disabled, select:disabled, textarea:disabled {
         background: var(--gray-100);
         color: var(--gray-400);
         cursor: not-allowed;
@@ -425,6 +415,83 @@
         cursor: pointer;
         padding: 8px;
         transform: scale(1.2);
+    }
+
+    /* Pax & FOC Banner */
+    .pax-banner {
+        background: var(--dark-green);
+        color: var(--white);
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+        border-left: 4px solid var(--gold);
+    }
+    .pax-banner-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+    .pax-banner-info i {
+        color: var(--gold);
+        font-size: 18px;
+    }
+    .pax-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .pax-control button {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(201, 168, 76, 0.4);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--gold-light);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+    .pax-control button:hover {
+        background: var(--gold);
+        color: var(--white);
+    }
+    .pax-control input {
+        width: 68px;
+        text-align: center;
+        padding: 7px 6px;
+        font-weight: 700;
+        font-size: 16px;
+        background: var(--white);
+        color: var(--dark-green);
+        border: 0;
+    }
+    .foc-row {
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        border-left: 4px solid var(--green);
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+    .foc-info {
+        font-size: 13px;
+        color: var(--dark-green);
+        line-height: 1.55;
+    }
+    .foc-info small {
+        display: block;
+        color: var(--gray-600);
+        font-size: 12px;
     }
 
     .pricebox {
@@ -460,12 +527,6 @@
         transition: all 0.3s ease;
         border-radius: 0;
     }
-    .btn:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        transform: none !important;
-        box-shadow: none !important;
-    }
     .btn.gold {
         background: var(--gold);
         color: var(--white);
@@ -474,6 +535,11 @@
         background: #B8943F;
         transform: translateY(-2px);
         box-shadow: 0 12px 30px rgba(201, 168, 76, 0.3);
+    }
+    .btn.gold:disabled {
+        background: var(--gray-400);
+        cursor: not-allowed;
+        opacity: 0.7;
     }
     .btn.wa {
         background: var(--dark-green);
@@ -492,42 +558,66 @@
         box-shadow: 0 12px 30px rgba(15, 43, 35, 0.25);
     }
 
-    /* ==================== ORDER SUMMARY ==================== */
+    /* ==================== ORDER SUMMARY & BREAKDOWN ==================== */
     .aside {
         position: sticky;
         top: 92px;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
         .aside {
             position: static;
         }
     }
 
-    .cur {
+    .toggle-group {
         display: flex;
         gap: 6px;
         background: var(--cream);
         padding: 4px;
-        margin-bottom: 18px;
+        margin-bottom: 12px;
         border: 1px solid var(--gray-200);
     }
-    .cur button {
+    .toggle-group button {
         flex: 1;
         border: 0;
         background: transparent;
-        padding: 8px;
-        font: 600 12.5px 'Inter', sans-serif;
-        letter-spacing: 1px;
+        padding: 8px 6px;
+        font: 600 12px 'Inter', sans-serif;
+        letter-spacing: 0.6px;
         color: var(--gray-600);
         cursor: pointer;
         transition: all 0.3s ease;
     }
-    .cur button:hover {
+    .toggle-group button:hover {
         color: var(--dark-green);
     }
-    .cur button.on {
+    .toggle-group button.on {
         background: var(--dark-green);
         color: var(--white);
+    }
+    .toggle-group.mode button.on {
+        background: var(--gold);
+        color: var(--white);
+    }
+
+    .summary-pax-pill {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        padding: 9px 14px;
+        font-size: 12.5px;
+        color: var(--dark-green);
+        margin-bottom: 14px;
+        font-weight: 600;
+        gap: 8px;
+    }
+    .summary-pax-pill span {
+        color: var(--gold);
+        font-family: 'Playfair Display', serif;
+        font-size: 14.5px;
+        text-align: right;
     }
 
     .empty {
@@ -551,16 +641,23 @@
         color: var(--dark-green);
     }
     .item .d {
-        font-size: 13px;
+        font-size: 12.5px;
         color: var(--gray-600);
+        line-height: 1.55;
+        margin-top: 2px;
     }
     .item .p {
-        font-weight: 600;
+        font-weight: 700;
         font-size: 14px;
-        margin-top: 2px;
+        margin-top: 4px;
         color: var(--dark);
     }
-    .item button {
+    .item .p small {
+        font-weight: 400;
+        font-size: 11.5px;
+        color: var(--gray-600);
+    }
+    .item button.del-btn {
         position: absolute;
         right: 0;
         top: 12px;
@@ -572,7 +669,7 @@
         line-height: 1;
         transition: transform 0.3s ease;
     }
-    .item button:hover {
+    .item button.del-btn:hover {
         transform: scale(1.2);
     }
 
@@ -583,25 +680,35 @@
         border-top: 2px solid var(--gold);
         margin-top: 12px;
         padding-top: 14px;
+        gap: 8px;
     }
     .total span {
         font-weight: 600;
-        font-size: 13px;
-        letter-spacing: 1px;
+        font-size: 12.5px;
+        letter-spacing: 0.8px;
         text-transform: uppercase;
         color: var(--dark-green);
     }
     .total b {
         font-family: 'Playfair Display', serif;
-        font-size: 26px;
+        font-size: 24px;
         font-weight: 600;
         color: var(--dark-green);
+        text-align: right;
     }
     .alt {
         font-size: 12.5px;
         color: var(--gray-600);
         text-align: right;
-        margin-bottom: 20px;
+        margin-top: 2px;
+    }
+    .sub-total-note {
+        font-size: 12px;
+        color: var(--dark-green);
+        background: rgba(201, 168, 76, 0.12);
+        padding: 8px 12px;
+        margin: 12px 0 18px;
+        text-align: right;
     }
     .note {
         font-size: 12.5px;
@@ -610,19 +717,182 @@
         text-align: center;
     }
     .sync {
-        font-size: 12.5px;
+        font-size: 12px;
         color: var(--gray-600);
         margin-top: 10px;
     }
-    .sync.offline {
+    .sync.err-sync {
         color: var(--danger);
-        font-weight: 500;
+        font-weight: 600;
     }
     .err {
         color: var(--danger);
         font-size: 13px;
         margin-top: 8px;
         min-height: 18px;
+    }
+
+    /* ==================== MOBILE FLOATING CART BAR & DRAWER ==================== */
+    .mobile-cart-bar {
+        display: none;
+    }
+    .cart-drawer-backdrop {
+        display: none;
+    }
+    .cart-drawer {
+        display: none;
+    }
+
+    @media (max-width: 960px) {
+        .mobile-cart-bar {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 950;
+            background: var(--dark-green);
+            color: var(--white);
+            border-top: 2px solid var(--gold);
+            padding: 12px 16px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+        }
+        .mcart-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .mcart-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+        .mcart-badge {
+            background: var(--gold);
+            color: var(--white);
+            padding: 1px 7px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 999px;
+        }
+        .mcart-total {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mcart-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.75);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mcart-open-btn {
+            background: var(--gold);
+            color: var(--white);
+            border: 0;
+            padding: 11px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .cart-drawer-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1050;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .cart-drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .cart-drawer {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-height: 86vh;
+            background: var(--white);
+            z-index: 1060;
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .cart-drawer.open {
+            transform: translateY(0);
+        }
+        .cart-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            background: var(--cream);
+        }
+        .cart-drawer-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--dark-green);
+        }
+        .cart-drawer-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            color: var(--dark);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .cart-drawer-body {
+            padding: 16px 20px 24px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+
+    /* Toast Feedback */
+    .toast-pill {
+        position: fixed;
+        top: 84px;
+        right: 20px;
+        z-index: 1100;
+        background: var(--dark-green);
+        color: var(--white);
+        border-left: 4px solid var(--gold);
+        padding: 12px 16px;
+        font-size: 13px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: all 0.25s ease;
+    }
+    .toast-pill.show {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     /* ==================== FOOTER ==================== */
@@ -706,7 +976,6 @@
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
 
-    /* ==================== RESPONSIVE ==================== */
     @media (max-width: 1024px) {
         .footer-top {
             grid-template-columns: 1fr 1fr;
@@ -748,7 +1017,7 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a>
+                <li><a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a></li>
             </ul>
             <button class="hamburger" id="hamburger" type="button" aria-label="Buka atau tutup menu">
                 <span></span>
@@ -764,22 +1033,26 @@
         <a href="https://marhabaumrah.com" class="mobile-link mobile-cta active">Kembali ke Beranda</a>
     </div>
 
+    <!-- Toast Notification -->
+    <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
+
     <!-- Hero -->
     <section class="hero">
         <div class="hero-bg"></div>
         <div class="container hero-content">
             <div class="hero-badge">Portal Ground Handling</div>
             <h1>Pesan Layanan <em>Ground Handling</em> dengan Mudah</h1>
-            <p class="hero-desc">Pilih layanan, jumlah jamaah, dan jadwal. Estimasi biaya dihitung otomatis, lalu pesanan Anda langsung terkirim lewat WhatsApp ke tim Marhaba.</p>
+            <p class="hero-desc">Pilih layanan handling, check-in/out, transportasi, muthawif, visa, atau transmitter sesuai jumlah jamaah. Estimasi biaya dihitung otomatis, lalu pesanan Anda langsung terkirim lewat WhatsApp ke tim Marhaba.</p>
         </div>
     </section>
 
     <main>
         <div class="container grid">
             <div>
+                <!-- STEP 1: DATA PEMESAN & JUMLAH JAMAAH -->
                 <section class="card reveal">
-                    <h2><span class="step">1</span>Data Pemesan</h2>
-                    <p class="sub">Informasi untuk kami hubungi kembali.</p>
+                    <h2><span class="step">1</span>Data Pemesan &amp; Jumlah Jamaah</h2>
+                    <p class="sub">Informasi kontak serta jumlah jamaah (pax) sebagai acuan kalkulasi tier handling, armada, dan biaya per-pax.</p>
                     <div class="row">
                         <div class="f"><label for="nama">Nama lengkap *</label><input id="nama" placeholder="Nama Anda"></div>
                         <div class="f"><label for="wa">No. WhatsApp *</label><input id="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
@@ -788,24 +1061,52 @@
                         <div class="f"><label for="travel">Nama travel / grup</label><input id="travel" placeholder="Opsional"></div>
                         <div class="f"><label for="tiba">Tanggal tiba di Arab Saudi</label><input id="tiba" type="date"></div>
                     </div>
+
+                    <div class="pax-banner">
+                        <div class="pax-banner-info">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>Total Jamaah (Pax)</strong><br>
+                                <span>Dasar kalkulasi tier handling, visa, rekomendasi armada, &amp; biaya per-pax.</span>
+                            </div>
+                        </div>
+                        <div class="pax-control">
+                            <button type="button" id="paxMinus" aria-label="Kurangi jamaah">−</button>
+                            <input id="pax" type="number" min="1" step="1" value="15" inputmode="numeric" aria-label="Jumlah jamaah (pax)">
+                            <button type="button" id="paxPlus" aria-label="Tambah jamaah">+</button>
+                        </div>
+                    </div>
+
+                    <div class="foc-row">
+                        <div class="foc-info">
+                            <strong><i class="fas fa-gift" style="color:var(--green);margin-right:6px;"></i>F.O.C (Free of Charge / Gratis TL atau Pembimbing)</strong>
+                            <small id="focSummaryHint">0 F.O.C — 15 pax berbayar dari total 15 pax rombongan.</small>
+                        </div>
+                        <div class="pax-control">
+                            <button type="button" id="focMinus" aria-label="Kurangi F.O.C">−</button>
+                            <input id="foc" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="Jumlah F.O.C">
+                            <button type="button" id="focPlus" aria-label="Tambah F.O.C">+</button>
+                        </div>
+                    </div>
                 </section>
 
+                <!-- STEP 2: PILIH LAYANAN GROUND HANDLING -->
                 <section class="card reveal reveal-delay-1">
-                    <h2><span class="step">2</span>Pilih Layanan</h2>
+                    <h2><span class="step">2</span>Pilih Layanan Ground Handling</h2>
                     <p class="sub">Tambahkan satu atau beberapa layanan ke pesanan Anda.</p>
                     <div class="row">
-                        <div class="f"><label for="cat">Kategori</label><select id="cat" disabled></select></div>
-                        <div class="f"><label for="prod">Produk</label><select id="prod" disabled></select></div>
+                        <div class="f"><label for="cat">Kategori</label><select id="cat" disabled><option>Memuat database...</option></select></div>
+                        <div class="f"><label for="prod">Produk / Layanan</label><select id="prod" disabled><option>Memuat database...</option></select></div>
                     </div>
                     <div class="row">
-                        <div class="f" id="subWrap"><label for="sub">Layanan / rute</label><select id="sub" disabled></select></div>
+                        <div class="f" id="subWrap"><label for="sub" id="subLabel">Layanan / rute</label><select id="sub" disabled></select></div>
                         <div class="f">
                             <label for="qty" id="qtyLabel">Jumlah</label>
                             <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric" disabled>
                             <div class="hint" id="qtyHint"></div>
                         </div>
                     </div>
-                    <div class="f"><label for="itemNote">Tanggal / jam / keterangan layanan</label><input id="itemNote" placeholder="Contoh: 12 Desember 2026, 14.00 WSA, Hotel Anjum" disabled></div>
+                    <div class="f"><label for="itemNote">Tanggal / jam / keterangan layanan</label><input id="itemNote" placeholder="Contoh: 12 Desember 2026, 14.00 WSA, Terminal Haji" disabled></div>
                     <div class="pricebox"><span id="pbLabel">Harga</span><b id="pbVal">-</b></div>
                     <button class="btn gold" id="add" type="button" disabled>
                         <i class="fas fa-plus" style="font-size:12px;"></i> Tambah ke Pesanan
@@ -814,30 +1115,79 @@
                     <div class="sync" id="sync">Memuat database harga...</div>
                 </section>
 
+                <!-- STEP 3: CATATAN TAMBAHAN -->
                 <section class="card reveal reveal-delay-2">
                     <h2><span class="step">3</span>Catatan Tambahan</h2>
-                    <p class="sub">Opsional, misalnya detail penerbangan, hotel, atau permintaan khusus.</p>
-                    <div class="f"><textarea id="catatan" placeholder="Tulis catatan Anda di sini"></textarea></div>
+                    <p class="sub">Opsional, misalnya nomor penerbangan, nama hotel untuk titik jemput/check-in, atau permintaan khusus.</p>
+                    <div class="f" style="margin-bottom:0;"><textarea id="catatan" placeholder="Tulis catatan Anda di sini"></textarea></div>
                 </section>
             </div>
 
+            <!-- RINGKASAN PESANAN -->
             <aside class="aside">
                 <section class="card reveal reveal-delay-1">
                     <h2>Ringkasan Pesanan</h2>
-                    <p class="sub">Estimasi biaya sesuai database harga Marhaba.</p>
-                    <div class="cur" id="cur"></div>
-                    <div id="items"></div>
-                    <div class="total"><span>Estimasi Total</span><b id="grand">-</b></div>
-                    <div class="alt" id="alt"></div>
-                    <button class="btn wa" id="send" type="button">
-                        <i class="fab fa-whatsapp"></i> Kirim Pesanan via WhatsApp
-                    </button>
-                    <div class="err" id="err2"></div>
-                    <p class="note">Harga bersifat estimasi dan akan dikonfirmasi oleh tim Marhaba.</p>
+                    <p class="sub">Pilih mata uang &amp; mode tampilan biaya (Gabungan atau Satuan Per-Pax).</p>
+                    <div id="summaryMountDesktop"></div>
                 </section>
             </aside>
         </div>
     </main>
+
+    <!-- Sticky Mobile Bottom Cart Bar -->
+    <div class="mobile-cart-bar" id="mobileCartBar" role="region" aria-label="Ringkasan Keranjang Mobile">
+        <div class="mcart-meta">
+            <div class="mcart-top">
+                <span class="mcart-badge" id="mcartCount">0 Item</span>
+                <span id="mcartModeLabel">Gabungan · IDR</span>
+            </div>
+            <div class="mcart-total" id="mcartTotal">Belum ada item</div>
+            <div class="mcart-sub" id="mcartSubInfo">15 Pax</div>
+        </div>
+        <button type="button" class="mcart-open-btn" id="openCartDrawerBtn">
+            <i class="fas fa-shopping-bag"></i> Keranjang
+        </button>
+    </div>
+
+    <!-- Mobile Cart Drawer -->
+    <div class="cart-drawer-backdrop" id="cartDrawerBackdrop"></div>
+    <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Keranjang Layanan Handling">
+        <div class="cart-drawer-header">
+            <h3>Keranjang Layanan Handling</h3>
+            <button type="button" class="cart-drawer-close" id="closeCartDrawerBtn" aria-label="Tutup keranjang">×</button>
+        </div>
+        <div class="cart-drawer-body" id="summaryMountMobile"></div>
+    </div>
+
+    <!-- Shared Summary Template -->
+    <template id="summaryTemplate">
+        <div class="summary-pax-pill">
+            <div><i class="fas fa-users" style="color:var(--gold);margin-right:6px;"></i> Rombongan</div>
+            <span data-ref="paxText">15 Pax</span>
+        </div>
+
+        <div class="toggle-group" data-ref="curGroup"></div>
+
+        <div class="toggle-group mode" data-ref="modeGroup">
+            <button type="button" class="on" data-m="GROUP">Harga Gabungan</button>
+            <button type="button" data-m="PAX">Harga Satuan (/Pax)</button>
+        </div>
+
+        <div data-ref="itemsBox"></div>
+
+        <div class="total">
+            <span data-ref="grandLabel">Estimasi Total Gabungan</span>
+            <b data-ref="grandVal">-</b>
+        </div>
+        <div class="alt" data-ref="altVal"></div>
+        <div class="sub-total-note" data-ref="subNote" style="display:none;"></div>
+
+        <button class="btn wa" data-ref="waBtn" type="button">
+            <i class="fab fa-whatsapp"></i> Kirim Pesanan via WhatsApp
+        </button>
+        <div class="err" data-ref="errBox"></div>
+        <p class="note">Harga bersifat estimasi dan akan dikonfirmasi kembali oleh tim Marhaba.</p>
+    </template>
 
     <!-- Footer -->
     <footer>
@@ -851,8 +1201,8 @@
                     <h4>Tautan Utama</h4>
                     <ul>
                         <li><a href="https://maps.marhabaumrah.com" target="_blank" rel="noopener">MAPS</a></li>
-                        <li><a href="https://marhabaumrah.com/handling-form/" target="_blank" rel="noopener">Ground Handling</a></li>
-                        <li><a href="https://marhabaumrah.com/umrah-form/" target="_blank" rel="noopener">Umrah Private</a></li>
+                        <li><a href="https://marhabaumrah.com/handling-form">Ground Handling</a></li>
+                        <li><a href="https://marhabaumrah.com/umrah-form">Umrah Private</a></li>
                     </ul>
                 </div>
                 <div class="footer-col sosmed-col">
@@ -870,7 +1220,7 @@
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 Marhaba Umrah Service. All Rights Reserved.</span>
-                <span><a href="https://anshorihasyir.my.canva.site" target="_blank" rel="noopener" class="inline-flex items-center gap-2 transition hover:text-cream">Designed &amp; Developed by Hasyir</a></span>
+                <span><a href="https://anshorihasyir.my.canva.site" target="_blank" rel="noopener">Designed &amp; Developed by Hasyir</a></span>
             </div>
         </div>
     </footer>
@@ -883,13 +1233,47 @@ const SAR_USD = 3.75;
 const SAR_IDR = 4900;
 
 let DB = [];
+let isOnline = false;
 let cur = "IDR";
+let calcMode = "GROUP"; // "GROUP" | "PAX"
 let items = [];
+let userEditedQty = false;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const norm = s => String(s || "").trim().toUpperCase();
+const normKey = s => String(s || "").trim().toUpperCase();
 const nf = new Intl.NumberFormat("id-ID");
+
+function showToast(msg) {
+  const pill = $("toastPill");
+  if (!pill) return;
+  pill.textContent = msg;
+  pill.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => pill.classList.remove("show"), 2000);
+}
+
+function getPax() {
+  return Math.max(1, Math.floor(Number($("pax").value) || 1));
+}
+
+function getFoc() {
+  const pax = getPax();
+  const raw = Math.floor(Number($("foc").value) || 0);
+  return Math.max(0, Math.min(Math.max(0, pax - 1), raw));
+}
+
+function getPayingPax() {
+  return Math.max(1, getPax() - getFoc());
+}
+
+const moneyVal = (sarVal, c = cur) => {
+  const idrVal = sarVal * SAR_IDR;
+  const usdVal = sarVal / SAR_USD;
+  if (c === "IDR") return "Rp " + nf.format(Math.round(idrVal));
+  if (c === "SAR") return "SAR " + nf.format(+sarVal.toFixed(2));
+  return "USD " + nf.format(+usdVal.toFixed(2));
+};
 
 const money = (r, c = cur) => c === "IDR"
   ? "Rp " + nf.format(Math.round(r.idr))
@@ -897,18 +1281,15 @@ const money = (r, c = cur) => c === "IDR"
     ? "SAR " + nf.format(+r.sar.toFixed(2))
     : "USD " + nf.format(+r.usd.toFixed(2));
 
-const totalOf = () => items.reduce((a, i) => ({
-  idr: a.idr + i.row.idr * i.qty,
-  sar: a.sar + i.row.sar * i.qty,
-  usd: a.usd + i.row.usd * i.qty
-}), { idr: 0, sar: 0, usd: 0 });
-
 const uniq = a => [...new Set(a)];
 
-/* Kategori dengan harga bertingkat (tidak sensitif huruf besar/kecil) */
 const TIERED_CATS = ["FULL HANDLING", "TRANSMITTER"];
-const isTieredCat = c => TIERED_CATS.includes(norm(c));
+const isTieredCat = c => TIERED_CATS.includes(normKey(c));
 const isTiered = () => isTieredCat($("cat").value);
+const isVisaCat = c => normKey(c) === "VISA";
+const isTransportCat = c => normKey(c) === "TRANSPORT";
+const isCheckInOutCat = c => normKey(c) === "CHECK-IN/OUT";
+const isExcludedHotelRow = c => normKey(c).includes("HOTEL");
 
 function setServiceFormEnabled(enabled) {
   ["cat", "prod", "sub", "qty", "itemNote", "add"].forEach(id => {
@@ -924,12 +1305,22 @@ function tierMatch(sub, n) {
   return false;
 }
 
+function recommendedVehicles(prod, pax) {
+  const p = normKey(prod);
+  let cap = 7;
+  if (p.includes("GMC")) cap = 5;
+  else if (p.includes("STARIA")) cap = 7;
+  else if (p.includes("HIACE")) cap = 10;
+  else if (p.includes("COASTER")) cap = 20;
+  else if (p.includes("BUS")) cap = 45;
+  return Math.max(1, Math.ceil(pax / cap));
+}
+
 function unitText(row) {
   if (!row) return "pax";
-  const c = norm(row.cat);
+  const c = normKey(row.cat);
   const u = row.unit.toLowerCase();
   if (c === "CHECK-IN/OUT") return "grup/hotel";
-  if (u.includes("malam") || u.includes("night")) return "malam";
   if (u.includes("hari") || u.includes("muthawif")) return "hari";
   if (u.includes("vehicle")) return "kendaraan";
   if (u.includes("unit")) return "unit";
@@ -939,12 +1330,12 @@ function unitText(row) {
 
 function quantityLabel(row) {
   if (!row) return "Jumlah";
-  const c = norm(row.cat);
+  const c = normKey(row.cat);
   const u = row.unit.toLowerCase();
   if (c === "FULL HANDLING") return "Jumlah jamaah (pax)";
+  if (c === "VISA") return "Jumlah visa (= total pax)";
   if (c === "TRANSMITTER") return "Jumlah unit transmitter";
   if (c === "CHECK-IN/OUT") return "Jumlah grup / hotel";
-  if (u.includes("malam") || u.includes("night")) return "Jumlah malam";
   if (u.includes("hari") || u.includes("muthawif")) return "Jumlah hari";
   if (u.includes("vehicle")) return "Jumlah kendaraan";
   return "Jumlah jamaah (pax)";
@@ -952,123 +1343,363 @@ function quantityLabel(row) {
 
 function fillCat() {
   if (!DB.length) {
-    $("cat").innerHTML = "";
-    $("prod").innerHTML = "";
+    $("cat").innerHTML = "<option>Database tidak terhubung</option>";
+    $("prod").innerHTML = "<option>Database tidak terhubung</option>";
     $("sub").innerHTML = "";
+    setServiceFormEnabled(false);
     refresh();
     return;
   }
-  const cats = uniq(DB.map(r => r.cat));
-  $("cat").innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-  fillProd();
+
+  const preferredOrder = ["FULL HANDLING", "CHECK-IN/OUT", "TRANSPORT", "MUTHAWIF", "VISA", "TRANSMITTER"];
+  const allCats = uniq(DB.map(r => r.cat));
+  const sortedCats = [
+    ...preferredOrder.map(p => allCats.find(c => normKey(c) === p)).filter(Boolean),
+    ...allCats.filter(c => !preferredOrder.includes(normKey(c)))
+  ];
+  const prevCat = $("cat").value;
+  $("cat").innerHTML = sortedCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  if (prevCat && sortedCats.includes(prevCat)) $("cat").value = prevCat;
+  fillProd(true);
 }
 
-function fillProd() {
+function fillProd(resetSelectionState = true) {
   const selectedCat = $("cat").value;
   const prods = uniq(DB.filter(r => r.cat === selectedCat).map(r => r.prod));
+  const prevProd = $("prod").value;
   $("prod").innerHTML = prods.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-  fillSub();
+  if (prevProd && prods.includes(prevProd)) $("prod").value = prevProd;
+  fillSub(resetSelectionState);
 }
 
-function fillSub() {
+function fillSub(resetSelectionState = true) {
   const selectedCat = $("cat").value;
   const selectedProd = $("prod").value;
   const rows = DB.filter(r => r.cat === selectedCat && r.prod === selectedProd);
-  const subLabel = $("subWrap").querySelector("label");
-  if (subLabel) {
-    subLabel.textContent = norm(selectedCat) === "HOTEL" ? "Tipe kamar" : "Layanan / rute";
-  }
+  const uniqueSubs = uniq(rows.map(r => r.sub));
+  const prevSub = $("sub").value;
+
+  $("subLabel").textContent = "Layanan / rute";
   $("subWrap").style.display = isTiered() ? "none" : "block";
-  $("sub").innerHTML = rows.map((r, i) => `<option value="${i}">${esc(r.sub)}</option>`).join("");
+  $("sub").innerHTML = uniqueSubs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  if (prevSub && uniqueSubs.includes(prevSub)) $("sub").value = prevSub;
+
+  if (resetSelectionState) {
+    userEditedQty = false;
+    applySmartDefaults();
+  }
   refresh();
 }
 
+function applySmartDefaults() {
+  const cat = $("cat").value;
+  const catU = normKey(cat);
+  const prod = $("prod").value;
+  const pax = getPax();
+
+  if (userEditedQty && !isVisaCat(cat)) return;
+
+  if (catU === "FULL HANDLING" || catU === "TRANSMITTER") {
+    $("qty").readOnly = false;
+    $("qty").value = pax;
+  } else if (isVisaCat(cat)) {
+    $("qty").value = pax;
+    $("qty").readOnly = true;
+  } else if (isTransportCat(cat)) {
+    $("qty").readOnly = false;
+    $("qty").value = recommendedVehicles(prod, pax);
+  } else {
+    $("qty").readOnly = false;
+    $("qty").value = 1;
+  }
+}
+
 function current() {
-  const rows = DB.filter(r => r.cat === $("cat").value && r.prod === $("prod").value);
-  const qty = Math.max(1, Math.floor(Number($("qty").value) || 1));
-  if (isTiered()) return { row: rows.find(r => tierMatch(r.sub, qty)) || rows[0] || null, qty, rows };
-  return { row: rows[+$("sub").value] || rows[0] || null, qty, rows };
+  if (!isOnline || !DB.length) {
+    return { row: null, qty: 1, available: false };
+  }
+
+  const cat = $("cat").value;
+  const prod = $("prod").value;
+  const subVal = $("sub").value;
+  const pax = getPax();
+  const rows = DB.filter(r => r.cat === cat && r.prod === prod);
+  const qty = isVisaCat(cat) ? pax : Math.max(1, Math.floor(Number($("qty").value) || 1));
+
+  if (isTiered()) {
+    const matched = rows.find(r => tierMatch(r.sub, pax)) || rows[0] || null;
+    const valid = !!matched && matched.sar > 0 && !normKey(matched.unit).includes("TIDAK TERSEDIA");
+    return { row: matched, qty, available: valid };
+  }
+
+  const matched = rows.find(r => r.sub === subVal) || rows[0] || null;
+  const valid = !!matched && matched.sar > 0 && !normKey(matched.unit).includes("TIDAK TERSEDIA");
+  return { row: matched, qty, available: valid };
+}
+
+function updatePaxAndFocUI() {
+  const pax = getPax();
+  const foc = getFoc();
+  const payingPax = getPayingPax();
+  $("foc").value = foc;
+  $("focSummaryHint").textContent = `${foc} F.O.C — ${payingPax} pax berbayar dari total ${pax} pax rombongan.`;
+  document.querySelectorAll('[data-ref="paxText"]').forEach(el => {
+    el.textContent = foc > 0
+      ? `${pax} Pax (${foc} F.O.C · Bayar ${payingPax})`
+      : `${pax} Pax`;
+  });
 }
 
 function refresh() {
-  const { row, qty } = current();
-  const tiered = isTiered();
-  if (!row) {
+  const cat = $("cat").value;
+  const catU = normKey(cat);
+  const prod = $("prod").value;
+  const pax = getPax();
+  const { row, qty, available } = current();
+
+  updatePaxAndFocUI();
+
+  if (!isOnline || !DB.length || !row) {
     $("qtyLabel").textContent = "Jumlah";
     $("qtyHint").textContent = "";
-    $("pbLabel").textContent = "Harga";
+    $("pbLabel").textContent = isOnline ? "Harga" : "Database tidak terhubung";
     $("pbVal").textContent = "-";
+    $("add").disabled = true;
     return;
   }
 
-  const c = norm(row.cat);
+  if (!available) {
+    $("qtyLabel").textContent = quantityLabel(row);
+    $("qtyHint").textContent = "";
+    $("pbLabel").textContent = "Layanan tidak tersedia";
+    $("pbVal").textContent = "Tidak Tersedia";
+    $("add").disabled = true;
+    return;
+  }
+
+  $("add").disabled = false;
   $("qtyLabel").textContent = quantityLabel(row);
-  $("qtyHint").textContent = c === "CHECK-IN/OUT"
-    ? "Isi jumlah grup atau hotel yang membutuhkan layanan check-in / check-out."
-    : row.unit.toLowerCase().includes("malam")
-      ? "Isi jumlah malam menginap untuk hotel yang dipilih."
-      : tiered
-        ? (c === "TRANSMITTER" ? "Harga otomatis menyesuaikan jumlah unit: " : "Paket otomatis berdasarkan jumlah jamaah: ") + row.sub
-        : "";
+
+  if (isVisaCat(cat)) {
+    $("qty").value = pax;
+    $("qty").readOnly = true;
+    $("qtyHint").textContent = `Jumlah visa otomatis disamakan dengan total jamaah (${pax} pax).`;
+  } else {
+    $("qty").readOnly = false;
+    if (isTiered()) {
+      $("qtyHint").textContent = catU === "TRANSMITTER"
+        ? `Tier harga otomatis menyesuaikan total rombongan (${pax} pax): ${row.sub}.`
+        : `Tarif paket otomatis mengikuti total rombongan (${pax} pax): ${row.sub}.`;
+    } else if (isTransportCat(cat)) {
+      const rec = recommendedVehicles(prod, pax);
+      $("qtyHint").textContent = `Rekomendasi untuk ${pax} jamaah: minimal ${rec} unit ${prod}.`;
+    } else if (isCheckInOutCat(cat)) {
+      $("qtyHint").textContent = "Isi jumlah grup atau hotel yang membutuhkan layanan check-in / check-out.";
+    } else {
+      $("qtyHint").textContent = "";
+    }
+  }
 
   const u = unitText(row);
   $("pbLabel").textContent = `${money(row)} ${row.unit.trim()} × ${qty} ${u}`;
   $("pbVal").textContent = money({ idr: row.idr * qty, sar: row.sar * qty, usd: row.usd * qty });
 }
 
-function renderCur() {
-  $("cur").innerHTML = ["IDR", "SAR", "USD"].map(c => `<button type="button" class="${c === cur ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
-  $("cur").querySelectorAll("button").forEach(b => {
-    b.onclick = () => {
-      cur = b.dataset.c;
-      renderCur();
-      renderItems();
-      refresh();
-    };
-  });
-}
-
 function formatItemTitle(r) {
-  const c = norm(r.cat);
+  const c = normKey(r.cat);
   if (c === "FULL HANDLING") return `Full Handling ${r.prod}`;
   if (c === "TRANSMITTER") return `Transmitter · ${r.prod}`;
   if (c === "TRANSPORT") return `${r.prod} · ${r.sub}`;
   if (c === "CHECK-IN/OUT") return `Check-in / Check-out · ${r.sub}`;
-  if (c === "HOTEL") return `Hotel · ${r.prod} (${r.sub})`;
   return r.sub;
 }
 
-function renderItems() {
-  const box = $("items");
+function totalSarAll() {
+  return items.reduce((sum, it) => sum + it.row.sar * it.qty, 0);
+}
+
+function renderSummaryInto(container, isMobileDrawer = false) {
+  const tpl = $("summaryTemplate");
+  const frag = tpl.content.cloneNode(true);
+
+  const pax = getPax();
+  const foc = getFoc();
+  const payingPax = getPayingPax();
+  const divisor = calcMode === "PAX" ? payingPax : 1;
+
+  const paxTextEl = frag.querySelector('[data-ref="paxText"]');
+  paxTextEl.textContent = foc > 0
+    ? `${pax} Pax (${foc} F.O.C · Bayar ${payingPax})`
+    : `${pax} Pax`;
+
+  const curGroup = frag.querySelector('[data-ref="curGroup"]');
+  curGroup.innerHTML = ["IDR", "SAR", "USD"].map(c =>
+    `<button type="button" class="${c === cur ? "on" : ""}" data-c="${c}">${c}</button>`
+  ).join("");
+  curGroup.querySelectorAll("button").forEach(b => {
+    b.onclick = () => {
+      cur = b.dataset.c;
+      renderAllSummaries();
+      refresh();
+    };
+  });
+
+  const modeGroup = frag.querySelector('[data-ref="modeGroup"]');
+  modeGroup.querySelectorAll("button").forEach(b => {
+    b.classList.toggle("on", b.dataset.m === calcMode);
+    b.onclick = () => {
+      calcMode = b.dataset.m;
+      renderAllSummaries();
+    };
+  });
+
+  const itemsBox = frag.querySelector('[data-ref="itemsBox"]');
   if (!items.length) {
-    box.innerHTML = '<div class="empty">Belum ada layanan dipilih.</div>';
+    itemsBox.innerHTML = '<div class="empty">Belum ada layanan dipilih.</div>';
   } else {
-    box.innerHTML = items.map((i, k) => {
+    itemsBox.innerHTML = items.map((i, k) => {
       const r = i.row;
-      const sub = { idr: r.idr * i.qty, sar: r.sar * i.qty, usd: r.usd * i.qty };
+      const groupSar = r.sar * i.qty;
+      const displaySar = groupSar / divisor;
+      let detailLine = `${isTieredCat(r.cat) ? esc(r.sub) + " · " : ""}${i.qty} ${unitText(r)} × ${money(r)}`;
+      if (i.note) {
+        detailLine += `<br>${esc(i.note)}`;
+      }
+      const perPaxNote = calcMode === "PAX"
+        ? ` <small>(Gabungan: ${moneyVal(groupSar)})</small>`
+        : "";
+
       return `<div class="item">
         <div class="t">${esc(formatItemTitle(r))}</div>
-        <div class="d">${isTieredCat(r.cat) ? esc(r.sub) + " · " : ""}${i.qty} ${unitText(r)} × ${money(r)}${i.note ? "<br>" + esc(i.note) : ""}</div>
-        <div class="p">${money(sub)}</div>
-        <button type="button" data-k="${k}" aria-label="Hapus">×</button>
+        <div class="d">${detailLine}</div>
+        <div class="p">${moneyVal(displaySar)}${perPaxNote}</div>
+        <button type="button" class="del-btn" data-k="${k}" aria-label="Hapus">×</button>
       </div>`;
     }).join("");
-    box.querySelectorAll("button").forEach(b => {
+
+    itemsBox.querySelectorAll("button.del-btn").forEach(b => {
       b.onclick = () => {
         items.splice(+b.dataset.k, 1);
-        renderItems();
+        renderAllSummaries();
+        refresh();
       };
     });
   }
-  const t = totalOf();
-  $("grand").textContent = items.length ? money(t) : "-";
-  $("alt").textContent = items.length ? ["IDR", "SAR", "USD"].filter(c => c !== cur).map(c => money(t, c)).join("  ·  ") : "";
+
+  const grandGroupSar = totalSarAll();
+  const grandDisplaySar = grandGroupSar / divisor;
+
+  frag.querySelector('[data-ref="grandLabel"]').textContent = calcMode === "PAX"
+    ? `Estimasi / Pax (${payingPax} Pax Bayar)`
+    : "Estimasi Total Gabungan";
+  frag.querySelector('[data-ref="grandVal"]').textContent = items.length ? moneyVal(grandDisplaySar) : "-";
+  frag.querySelector('[data-ref="altVal"]').textContent = items.length
+    ? ["IDR", "SAR", "USD"].filter(c => c !== cur).map(c => moneyVal(grandDisplaySar, c)).join("  ·  ")
+    : "";
+
+  const subNote = frag.querySelector('[data-ref="subNote"]');
+  if (items.length && calcMode === "PAX") {
+    subNote.style.display = "block";
+    subNote.innerHTML = `Total Gabungan (${pax} Pax · ${foc} F.O.C): <strong>${moneyVal(grandGroupSar)}</strong>`;
+  } else if (items.length && calcMode === "GROUP" && payingPax > 0) {
+    subNote.style.display = "block";
+    subNote.innerHTML = `Rata-rata <strong>${moneyVal(grandGroupSar / payingPax)}</strong> / pax (${payingPax} pax berbayar)`;
+  } else {
+    subNote.style.display = "none";
+  }
+
+  const errBox = frag.querySelector('[data-ref="errBox"]');
+  const waBtn = frag.querySelector('[data-ref="waBtn"]');
+  waBtn.onclick = () => submitWhatsApp(errBox, isMobileDrawer);
+
+  container.innerHTML = "";
+  container.appendChild(frag);
 }
 
-$("cat").onchange = () => { fillProd(); };
-$("prod").onchange = () => { fillSub(); };
+function updateMobileCartBar() {
+  const count = items.length;
+  const pax = getPax();
+  const foc = getFoc();
+  const payingPax = getPayingPax();
+  const divisor = calcMode === "PAX" ? payingPax : 1;
+  const grandDisplaySar = totalSarAll() / divisor;
+
+  $("mcartCount").textContent = `${count} Item`;
+  $("mcartModeLabel").textContent = `${calcMode === "PAX" ? "/Pax" : "Gabungan"} · ${cur}`;
+  $("mcartTotal").textContent = count ? moneyVal(grandDisplaySar) : "Belum ada item";
+  $("mcartSubInfo").textContent = foc > 0
+    ? `${pax} Pax (${foc} F.O.C · Bayar ${payingPax})`
+    : `${pax} Pax`;
+}
+
+function renderAllSummaries() {
+  renderSummaryInto($("summaryMountDesktop"), false);
+  renderSummaryInto($("summaryMountMobile"), true);
+  updateMobileCartBar();
+}
+
+function setCartDrawerOpen(open) {
+  $("cartDrawerBackdrop").classList.toggle("open", open);
+  $("cartDrawer").classList.toggle("open", open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+
+$("openCartDrawerBtn").onclick = () => {
+  renderAllSummaries();
+  setCartDrawerOpen(true);
+};
+$("closeCartDrawerBtn").onclick = () => setCartDrawerOpen(false);
+$("cartDrawerBackdrop").onclick = () => setCartDrawerOpen(false);
+
+function onPaxOrFocChanged() {
+  const pax = getPax();
+  updatePaxAndFocUI();
+
+  items.forEach(it => {
+    if (isTieredCat(it.row.cat)) {
+      const catRows = DB.filter(r => r.cat === it.row.cat && r.prod === it.row.prod);
+      const newTier = catRows.find(r => tierMatch(r.sub, pax)) || it.row;
+      it.row = newTier;
+      it.qty = pax;
+    } else if (isVisaCat(it.row.cat)) {
+      it.qty = pax;
+    }
+  });
+
+  applySmartDefaults();
+  refresh();
+  renderAllSummaries();
+}
+
+$("pax").oninput = onPaxOrFocChanged;
+$("paxMinus").onclick = () => {
+  $("pax").value = Math.max(1, getPax() - 1);
+  onPaxOrFocChanged();
+};
+$("paxPlus").onclick = () => {
+  $("pax").value = getPax() + 1;
+  onPaxOrFocChanged();
+};
+
+$("foc").oninput = onPaxOrFocChanged;
+$("focMinus").onclick = () => {
+  $("foc").value = Math.max(0, getFoc() - 1);
+  onPaxOrFocChanged();
+};
+$("focPlus").onclick = () => {
+  const maxFoc = Math.max(0, getPax() - 1);
+  $("foc").value = Math.min(maxFoc, getFoc() + 1);
+  onPaxOrFocChanged();
+};
+
+$("cat").onchange = () => { fillProd(true); };
+$("prod").onchange = () => { fillSub(true); };
 $("sub").onchange = () => { refresh(); };
-$("qty").oninput = () => { $("err1").textContent = ""; refresh(); };
+$("qty").oninput = () => {
+  userEditedQty = true;
+  $("err1").textContent = "";
+  refresh();
+};
 $("tiba").addEventListener("click", function () {
   if (typeof this.showPicker === "function") {
     try { this.showPicker(); } catch (_) {}
@@ -1076,77 +1707,107 @@ $("tiba").addEventListener("click", function () {
 });
 
 $("add").onclick = () => {
-  const { row, qty } = current();
-  $("err1").textContent = "";
-  if (!row) {
-    $("err1").textContent = "Database tidak terhubung atau layanan tidak ditemukan.";
+  if (!isOnline || !DB.length) {
+    $("err1").textContent = "Database tidak terhubung. Pastikan koneksi internet aktif lalu muat ulang halaman.";
     return;
   }
-  const rawQty = Number($("qty").value);
+
+  const { row, qty, available } = current();
+  $("err1").textContent = "";
+
+  if (!row || !available) {
+    $("err1").textContent = "Layanan tidak tersedia untuk pilihan ini.";
+    return;
+  }
+  const rawQty = isVisaCat(row.cat) ? getPax() : Number($("qty").value);
   if (!Number.isFinite(rawQty) || rawQty < 1 || !Number.isInteger(rawQty)) {
     $("err1").textContent = "Jumlah harus berupa bilangan bulat minimal 1.";
     $("qty").focus();
     return;
   }
+
   items.push({ row, qty, note: $("itemNote").value.trim() });
   $("itemNote").value = "";
-  $("qty").value = 1;
   refresh();
-  renderItems();
+  renderAllSummaries();
+  showToast("Layanan ditambahkan ke keranjang");
 };
 
-$("send").onclick = () => {
+/* Template WhatsApp Ringkas & Tanpa Emoji */
+function submitWhatsApp(errEl, fromMobileDrawer = false) {
   const nama = $("nama").value.trim();
   const wa = $("wa").value.trim();
-  $("err2").textContent = "";
+  const pax = getPax();
+  const foc = getFoc();
+  const payingPax = getPayingPax();
+  if (errEl) errEl.textContent = "";
+
   if (!nama || !wa) {
-    $("err2").textContent = "Mohon lengkapi nama dan nomor WhatsApp.";
+    if (errEl) errEl.textContent = "Mohon lengkapi nama dan nomor WhatsApp pada Bagian 1.";
+    if (fromMobileDrawer) setCartDrawerOpen(false);
     (nama ? $("wa") : $("nama")).focus();
     return;
   }
   const waDigits = wa.replace(/[^0-9]/g, "");
   if (waDigits.length < 8 || waDigits.length > 15) {
-    $("err2").textContent = "Nomor WhatsApp tidak valid. Periksa kembali nomor yang dimasukkan.";
+    if (errEl) errEl.textContent = "Nomor WhatsApp tidak valid. Periksa kembali nomor yang dimasukkan.";
+    if (fromMobileDrawer) setCartDrawerOpen(false);
     $("wa").focus();
     return;
   }
   if (!items.length) {
-    $("err2").textContent = "Tambahkan minimal satu layanan ke pesanan.";
+    if (errEl) errEl.textContent = "Tambahkan minimal satu layanan ke pesanan.";
     return;
   }
-  const t = totalOf();
-  let m = "Assalamu’alaikum Marhaba Umrah Service 🙏\nSaya ingin melakukan pemesanan layanan berikut:\n\n*DATA PEMESAN*\n";
-  m += `Nama: ${nama}\nNo. WhatsApp: ${wa}\n`;
-  if ($("travel").value.trim()) m += `Travel/Grup: ${$("travel").value.trim()}\n`;
+
+  const grandGroupSar = totalSarAll();
+  const grandPerPayingPaxSar = grandGroupSar / payingPax;
+
+  const lines = [
+    "Assalamu'alaikum Marhaba Umrah Service,",
+    "Mohon bantuan cek ketersediaan dan konfirmasi estimasi *Ground Handling* berikut:",
+    "",
+    "*DATA PEMESAN*",
+    `Nama: ${nama}`,
+    `WhatsApp: ${wa}`,
+    `Jamaah: ${pax} Pax (${foc} F.O.C | ${payingPax} Pax Bayar)`
+  ];
+
+  if ($("travel").value.trim()) {
+    lines.push(`Travel/Grup: ${$("travel").value.trim()}`);
+  }
   if ($("tiba").value) {
     const tgl = new Date($("tiba").value + "T00:00");
-    m += `Tanggal tiba: ${tgl.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}\n`;
+    lines.push(`Tanggal Tiba: ${tgl.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}`);
   }
-  m += "\n*DETAIL PESANAN*\n";
+
+  lines.push("", "*DETAIL LAYANAN*");
   items.forEach((i, k) => {
     const r = i.row;
-    const c = norm(r.cat);
-    const sub = { idr: r.idr * i.qty, sar: r.sar * i.qty, usd: r.usd * i.qty };
-    const title = c === "FULL HANDLING"
-      ? `Full Handling ${r.prod} (${r.sub})`
-      : c === "TRANSMITTER"
-        ? `Transmitter ${r.prod} (${r.sub})`
-        : c === "TRANSPORT"
-          ? `Transport ${r.prod}: ${r.sub}`
-          : c === "CHECK-IN/OUT"
-            ? `Check-in / Check-out: ${r.sub}`
-            : c === "HOTEL"
-              ? `Hotel ${r.prod}: ${r.sub}`
-              : `${r.cat}: ${r.sub}`;
-    m += `${k + 1}. ${title}\n   Jumlah: ${i.qty} ${unitText(r)} × ${money(r, "IDR")}\n`;
-    if (i.note) m += `   Jadwal/Ket: ${i.note}\n`;
-    m += `   Subtotal: ${money(sub, "IDR")}\n`;
+    const subSar = r.sar * i.qty;
+    const title = formatItemTitle(r);
+    const tierStr = isTieredCat(r.cat) ? ` (${r.sub})` : "";
+    lines.push(`${k + 1}. ${title}${tierStr} | ${i.qty} ${unitText(r)} x ${money(r, "IDR")} = *${moneyVal(subSar, "IDR")}*`);
+    if (i.note) {
+      lines.push(`   Ket: ${i.note}`);
+    }
   });
-  m += `\n*ESTIMASI TOTAL*\n${money(t, "IDR")}\n(${money(t, "SAR")} / ${money(t, "USD")})\n`;
-  if ($("catatan").value.trim()) m += `\n*Catatan:*\n${$("catatan").value.trim()}\n`;
-  m += "\nMohon konfirmasi ketersediaan dan langkah selanjutnya. Jazakumullahu khairan 🙏";
-  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`, "_blank", "noopener,noreferrer");
-};
+
+  lines.push(
+    "",
+    "*ESTIMASI BIAYA*",
+    `- Total Gabungan (${pax} Pax): *${moneyVal(grandGroupSar, "IDR")}* (${moneyVal(grandGroupSar, "SAR")} / ${moneyVal(grandGroupSar, "USD")})`,
+    `- Rata-rata /Pax (${payingPax} Pax Bayar): *${moneyVal(grandPerPayingPaxSar, "IDR")}* /pax`
+  );
+
+  if ($("catatan").value.trim()) {
+    lines.push("", `*CATATAN*: ${$("catatan").value.trim()}`);
+  }
+
+  lines.push("", "Terima kasih.");
+  const msg = lines.join("\n");
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+}
 
 /* Sinkronisasi data full online langsung dari Google Sheet */
 function parseCSV(t) {
@@ -1172,7 +1833,7 @@ const num = s => parseFloat(String(s || "").replace(/,/g, "").replace(/[^0-9.\-]
 
 async function sync() {
   const syncEl = $("sync");
-  syncEl.classList.remove("offline");
+  syncEl.classList.remove("err-sync");
   syncEl.textContent = "Memuat database harga...";
   setServiceFormEnabled(false);
 
@@ -1181,35 +1842,60 @@ async function sync() {
       cache: "no-store"
     });
     if (!res.ok) throw new Error("Gagal terhubung ke Google Sheet");
-    const rows = parseCSV(await res.text()).slice(1).filter(r => r[0] && r[1] && r[2]);
+    const parsed = parseCSV(await res.text());
+    if (!parsed.length) throw new Error("CSV kosong");
+
+    const header = parsed[0].map(h => h.trim().toLowerCase());
+    const hasDateCols = header.includes("tanggal mulai") || header.includes("tanggal selesai");
+
+    const rows = parsed.slice(1).filter(r => r[0] && r[1] && r[2]);
     const out = rows.map(r => {
-      let sar = num(r[3]), usd = num(r[4]), idr = num(r[5]);
+      const cat = r[0].trim();
+      if (isExcludedHotelRow(cat)) return null;
+
+      let sar, usd, idr, unit;
+      if (hasDateCols) {
+        sar = num(r[5]);
+        usd = num(r[6]);
+        idr = num(r[7]);
+        unit = (r[8] || "/pax").trim();
+      } else {
+        sar = num(r[3]);
+        usd = num(r[4]);
+        idr = num(r[5]);
+        unit = (r[6] || "/pax").trim();
+      }
       if (isNaN(sar) && !isNaN(usd)) sar = usd * SAR_USD;
       if (isNaN(sar)) return null;
+      if (isNaN(idr) || idr < sar * 100) idr = sar * SAR_IDR;
       if (isNaN(usd)) usd = sar / SAR_USD;
-      if (isNaN(idr)) idr = sar * SAR_IDR;
+
       return {
-        cat: r[0].trim(),
+        cat,
         prod: r[1].trim(),
         sub: r[2].trim(),
         sar,
         usd,
         idr,
-        unit: (r[6] || "/pax").trim()
+        unit
       };
     }).filter(Boolean);
 
     if (!out.length) throw new Error("Data kosong atau format tidak sesuai");
 
     DB = out;
-    fillCat();
+    isOnline = true;
     setServiceFormEnabled(true);
-    syncEl.textContent = "✓ Database Online.";
+    fillCat();
+    renderAllSummaries();
+    syncEl.textContent = "✓ Database Online Terhubung.";
   } catch (_) {
     DB = [];
+    isOnline = false;
     fillCat();
     setServiceFormEnabled(false);
-    syncEl.classList.add("offline");
+    renderAllSummaries();
+    syncEl.classList.add("err-sync");
     syncEl.textContent = "✕ Database tidak terhubung. Periksa koneksi internet Anda lalu muat ulang halaman.";
   }
 }
@@ -1248,8 +1934,7 @@ async function sync() {
   reveals.forEach(el => revealObserver.observe(el));
 })();
 
-renderCur();
-renderItems();
+renderAllSummaries();
 sync();
 </script>
 </body>
