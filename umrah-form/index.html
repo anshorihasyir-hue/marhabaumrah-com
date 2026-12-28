@@ -1284,6 +1284,108 @@
             width: 90%;
         }
     }
+/* Full Handling Include / Exclude Panel */
+    .handling-detail-panel {
+        background: var(--cream);
+        border: 1px solid var(--gray-200);
+        border-left: 4px solid var(--green);
+        padding: 18px 20px;
+        margin: 4px 0 20px;
+    }
+    .handling-detail-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(15, 43, 35, 0.16);
+    }
+    .handling-detail-head strong {
+        font-family: 'Playfair Display', serif;
+        font-size: 17px;
+        color: var(--dark-green);
+    }
+    .handling-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 2px;
+    }
+    .handling-badge.inc {
+        background: rgba(27, 67, 50, 0.12);
+        color: var(--green);
+    }
+    .handling-badge.sep {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-text);
+    }
+    .handling-cols {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 16px;
+    }
+    @media (max-width: 680px) {
+        .handling-cols {
+            grid-template-columns: 1fr;
+        }
+    }
+    .handling-col {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        padding: 14px 16px;
+    }
+    .handling-col.exclude {
+        background: #FFF9F8;
+        border-color: rgba(179, 64, 47, 0.22);
+    }
+    .handling-col h4 {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+    .handling-col.include h4 {
+        color: var(--green);
+    }
+    .handling-col.exclude h4 {
+        color: var(--danger);
+    }
+    .handling-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--gray-800);
+    }
+    .handling-col ul li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .handling-col.include ul li i {
+        color: var(--green);
+        margin-top: 4px;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+    .handling-col.exclude ul li i {
+        color: var(--danger);
+        margin-top: 4px;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
 </style>
 </head>
 <body>
@@ -1458,7 +1560,7 @@
                     </div>
 
                     <div id="dynamicAlert"></div>
-
+                    <div id="handlingDetailWrap" style="display:none;"></div>
                     <div class="f"><label for="itemNote">Catatan jadwal / permintaan khusus komponen ini</label><input id="itemNote" placeholder="Contoh: Rombongan keluarga 2 anak, dekat pintu masuk, dll."></div>
 
                     <div class="pricebox">
@@ -1717,7 +1819,127 @@ const isTiered = () => isTieredCat($("cat").value);
 const isVisaCat = c => normKey(c) === "VISA";
 const isTransportCat = c => normKey(c) === "TRANSPORT";
 const isCheckInOutCat = c => normKey(c) === "CHECK-IN/OUT";
+const HANDLING_DETAILS = {
+  EKONOMI: {
+    title: "Full Handling Ekonomi",
+    transmitterIncluded: false,
+    transmitterNote: "Transmitter tidak termasuk (disewa terpisah)",
+    include: [
+      "Meal Box (Kedatangan & Kepulangan)",
+      "Airport Handling (Kedatangan & Kepulangan) + Porter & Penimbang Barang",
+      "Hotel Handling di Mekkah & Madinah (Check-in & Check-out + Tip Bellboy)",
+      "Snack + Air Mineral 4 Program (City Tour Madinah & City Tour Makkah, Madinah - Mekkah, Mekkah - Jeddah)",
+      "Air Zam Zam 5 Liter/pax",
+      "Operasional Muthawwif (Biaya Mandub)"
+    ],
+    exclude: [
+      "Gaji Muthawwif",
+      "Kelebihan Bagasi (Sesuai Ketentuan Penerbangan)",
+      "Tour / Makan / Minum Tambahan (di Luar Program)",
+      "Telephone Bill, Payview TV, Mini Bar & Semua Pemakaian Fasilitas / Layanan di Hotel",
+      "Biaya Pribadi Tambahan Lainnya"
+    ]
+  },
+  REGULER: {
+    title: "Full Handling Reguler",
+    transmitterIncluded: true,
+    transmitterNote: "Sudah termasuk Audio Umrah / Transmitter",
+    include: [
+      "Meal Box (Kedatangan & Kepulangan)",
+      "Welcome Drink Zam Zam & Kurma (Kedatangan)",
+      "Makan Siang / Malam di Resto Garuda Cornich (Apabila Tidak Memungkinkan, Akan Digantikan Dengan Meal Box Premium)",
+      "Welcome Banner, Greeting Card & Snack Travel Bag",
+      "Peminjaman Audio Umrah / Transmitter",
+      "Airport Handling (Kedatangan & Kepulangan) + Porter & Penimbang Barang",
+      "Hotel Handling di Mekkah & Madinah (Check-in & Check-out + Tip Bellboy)",
+      "Snack + Air Mineral 4 Program (City Tour Madinah & City Tour Makkah, Madinah - Mekkah, Mekkah - Jeddah)",
+      "Air Zam Zam 5 Liter/pax",
+      "Operasional Muthawwif/ah (Biaya Mandub)"
+    ],
+    exclude: [
+      "Gaji Muthawwif",
+      "Kelebihan Bagasi (Sesuai Ketentuan Penerbangan)",
+      "Tour / Makan / Minum Tambahan (di Luar Program)",
+      "Telephone Bill, Payview TV, Mini Bar & Semua Pemakaian Fasilitas / Layanan di Hotel",
+      "Biaya Pribadi Tambahan Lainnya"
+    ]
+  },
+  EKSKLUSIF: {
+    title: "Full Handling Eksklusif",
+    transmitterIncluded: true,
+    transmitterNote: "Sudah termasuk Audio Umrah / Transmitter",
+    include: [
+      "Meal Box (Kedatangan & Kepulangan)",
+      "Welcome Drink Zam Zam & Kurma (Kedatangan)",
+      "Makan Siang / Malam di Resto Keraton, Jeddah (Apabila Tidak Memungkinkan, Akan Digantikan Dengan Meal Box Premium)",
+      "Welcome Banner, Greeting Card & Snack Travel Bag",
+      "Peminjaman Audio Umrah / Transmitter",
+      "Airport Handling (Kedatangan & Kepulangan) + Porter & Penimbang Barang",
+      "Hotel Handling di Mekkah & Madinah (Check-in & Check-out + Tip Bellboy)",
+      "Fruit Basket, Air Zam Zam 5 Liter & Kurma Ajwa di Hotel Madinah/Makkah (Salah Satu)",
+      "Snack + Air Mineral 4 Program (City Tour Madinah & City Tour Makkah, Madinah - Mekkah, Mekkah - Jeddah)",
+      "Air Zam Zam 5 Liter/pax",
+      "Operasional Muthawwif/ah (Biaya Mandub)"
+    ],
+    exclude: [
+      "Gaji Muthawwif",
+      "Kelebihan Bagasi (Sesuai Ketentuan Penerbangan)",
+      "Tour / Makan / Minum Tambahan (di Luar Program)",
+      "Telephone Bill, Payview TV, Mini Bar & Semua Pemakaian Fasilitas / Layanan di Hotel",
+      "Biaya Pribadi Tambahan Lainnya"
+    ]
+  }
+};
 
+function renderHandlingDetails(cat, prod) {
+  const wrap = $("handlingDetailWrap");
+  if (!wrap) return;
+  if (normKey(cat) !== "FULL HANDLING") {
+    wrap.style.display = "none";
+    wrap.innerHTML = "";
+    return;
+  }
+
+  const p = normKey(prod);
+  let key = "";
+  if (p.includes("EKONOMI")) key = "EKONOMI";
+  else if (p.includes("REGULER") || p.includes("REGULAR")) key = "REGULER";
+  else if (p.includes("EKSKLUSIF") || p.includes("EXCLUSIVE")) key = "EKSKLUSIF";
+
+  const data = HANDLING_DETAILS[key];
+  if (!data) {
+    wrap.style.display = "none";
+    wrap.innerHTML = "";
+    return;
+  }
+
+  wrap.style.display = "block";
+  wrap.innerHTML = `
+    <div class="handling-detail-panel">
+      <div class="handling-detail-head">
+        <strong><i class="fas fa-clipboard-list" style="color:var(--gold);margin-right:8px;"></i>${esc(data.title)}</strong>
+        <span class="handling-badge ${data.transmitterIncluded ? "inc" : "sep"}">
+          <i class="fas ${data.transmitterIncluded ? "fa-check-circle" : "fa-circle-info"}"></i>
+          ${esc(data.transmitterNote)}
+        </span>
+      </div>
+      <div class="handling-cols">
+        <div class="handling-col include">
+          <h4><i class="fas fa-circle-check"></i> Harga Termasuk (Include)</h4>
+          <ul>
+            ${data.include.map(item => `<li><i class="fas fa-check"></i><span>${esc(item)}</span></li>`).join("")}
+          </ul>
+        </div>
+        <div class="handling-col exclude">
+          <h4><i class="fas fa-circle-xmark"></i> Tidak Termasuk (Exclude)</h4>
+          <ul>
+            ${data.exclude.map(item => `<li><i class="fas fa-xmark"></i><span>${esc(item)}</span></li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
 function tierMatch(sub, n) {
   let m;
   if ((m = sub.match(/(\d+)\s*-\s*(\d+)/))) return n >= +m[1] && n <= +m[2];
@@ -2354,6 +2576,7 @@ function refresh() {
   const { row, qty, available, nights, dateStr, hotelEval } = current();
   const alertBox = $("dynamicAlert");
   alertBox.innerHTML = "";
+  renderHandlingDetails(cat, prod);
 
   updatePaxAndFocUI();
 
